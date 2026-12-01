@@ -20,7 +20,11 @@ const items = [
   ['default-equipment.svg', 'Handaan Equipment', '#D95D39', 'Community Rental'],
 ];
 
+const escapeXml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 for (const [file, label, color, sub] of items) {
+  const safeLabel = escapeXml(label);
+  const safeSub = escapeXml(sub);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -33,8 +37,8 @@ for (const [file, label, color, sub] of items) {
   <circle cx="320" cy="148" r="56" fill="${color}" fill-opacity="0.13"/>
   <circle cx="320" cy="148" r="32" fill="${color}" fill-opacity="0.22"/>
   <path d="M306 148h28M320 134v28" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
-  <text x="320" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#22252A" text-anchor="middle">${label}</text>
-  <text x="320" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="${color}" text-anchor="middle">${sub}</text>
+  <text x="320" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#22252A" text-anchor="middle">${safeLabel}</text>
+  <text x="320" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="${color}" text-anchor="middle">${safeSub}</text>
   <text x="320" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#646B75" text-anchor="middle">Handaan Hub • Tanauan City, Batangas</text>
 </svg>`;
   fs.writeFileSync(path.join(dir, file), svg, 'utf8');

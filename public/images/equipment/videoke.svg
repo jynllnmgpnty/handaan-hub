@@ -11,6 +11,6 @@
   <circle cx="320" cy="148" r="32" fill="#2C4A3E" fill-opacity="0.22"/>
   <path d="M306 148h28M320 134v28" stroke="#2C4A3E" stroke-width="4" stroke-linecap="round"/>
   <text x="320" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#22252A" text-anchor="middle">Videoke System</text>
-  <text x="320" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#2C4A3E" text-anchor="middle">Audio & Entertainment</text>
+  <text x="320" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#2C4A3E" text-anchor="middle">Audio &amp; Entertainment</text>
   <text x="320" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#646B75" text-anchor="middle">Handaan Hub • Tanauan City, Batangas</text>
 </svg>
