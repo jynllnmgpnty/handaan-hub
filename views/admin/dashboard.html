@@ -463,9 +463,19 @@
       HHUI.setHtml('eqGrid', list.length
         ? list.map((e) => {
             const actions = [];
-            if (e.listing_status !== 'approved') actions.push(B('Approve', 'success', `moderateEquipment('${e.id}','approved')`, 'check-lg'));
-            if (e.listing_status !== 'rejected') actions.push(B('Reject', 'danger', `moderateEquipment('${e.id}','rejected')`, 'x-lg'));
-            if (e.listing_status !== 'inactive') actions.push(B('Deactivate', 'ghost', `moderateEquipment('${e.id}','inactive')`, 'pause'));
+            if (e.listing_status === 'pending') {
+              actions.push(B('Approve', 'success', `moderateEquipment('${e.id}','approved')`, 'check-lg'));
+              actions.push(B('Reject', 'danger', `moderateEquipment('${e.id}','rejected')`, 'x-lg'));
+            } else if (e.listing_status === 'approved') {
+              actions.push(B('Reject', 'danger', `moderateEquipment('${e.id}','rejected')`, 'x-lg'));
+              actions.push(B('Deactivate', 'ghost', `moderateEquipment('${e.id}','inactive')`, 'pause'));
+            } else if (e.listing_status === 'rejected') {
+              actions.push(B('Approve', 'success', `moderateEquipment('${e.id}','approved')`, 'check-lg'));
+              actions.push(B('Deactivate', 'ghost', `moderateEquipment('${e.id}','inactive')`, 'pause'));
+            } else {
+              actions.push(B('Approve', 'success', `moderateEquipment('${e.id}','approved')`, 'check-lg'));
+              actions.push(B('Reject', 'danger', `moderateEquipment('${e.id}','rejected')`, 'x-lg'));
+            }
             return HHUI.equipmentCard(e, { showOwner: true, actions });
           }).join('')
         : HHUI.empty('box-seam', 'No equipment found', 'Adjust your filter or search query to see listings.'));

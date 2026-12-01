@@ -207,6 +207,13 @@
   }
 
   async function logout() {
+    const confirmed = await confirmAction(
+      'Log out of Handaan Hub?',
+      'Are you sure you want to end your current session?',
+      'Yes, Log Out',
+      'btn-danger'
+    );
+    if (!confirmed) return;
     try {
       await apiFetch('/api/auth/logout', { method: 'POST' });
     } catch {
