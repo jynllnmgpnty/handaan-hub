@@ -55,17 +55,8 @@
             <button type="submit" id="loginBtn" class="btn dash-cta-btn w-100 py-2 mb-3">Sign In</button>
           </form>
 
-          <div class="text-center small mb-4">
+          <div class="text-center small">
             New to Handaan Hub? <a href="/register" class="text-terracotta fw-semibold">Create an account</a>
-          </div>
-
-          <div class="border-top pt-3" style="border-color: var(--hh-border) !important;">
-            <div class="small fw-semibold text-secondary mb-2">Demo Accounts (Password: <code>Handaan2026!</code>)</div>
-            <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-sm rounded-pill demo-btn" style="background: var(--hh-pink); color: #161314; font-weight: 600;" data-email="maria.host@handaanhub.ph">Host Demo</button>
-              <button type="button" class="btn btn-sm rounded-pill demo-btn" style="background: var(--hh-mint); color: #161314; font-weight: 600;" data-email="reyes.rentals@handaanhub.ph">Lender Demo</button>
-              <button type="button" class="btn btn-sm rounded-pill demo-btn" style="background: var(--hh-mustard); color: #161314; font-weight: 600;" data-email="admin@handaanhub.ph">Admin Demo</button>
-            </div>
           </div>
         </div>
       </div>
@@ -81,13 +72,6 @@
       const show = p.type === 'password';
       p.type = show ? 'text' : 'password';
       icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
-    });
-
-    document.querySelectorAll('.demo-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('email').value = btn.dataset.email;
-        document.getElementById('password').value = 'Handaan2026!';
-      });
     });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
