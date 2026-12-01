@@ -44,25 +44,31 @@
     </div>
 
     <!-- Filters -->
-    <form id="filterForm" class="hh-card p-3 mb-4">
+    <form id="filterForm" class="dash-panel mb-4">
       <div class="row g-2 align-items-end">
         <div class="col-md-4">
-          <label class="form-label small fw-semibold mb-1">Search Equipment</label>
-          <input type="text" id="searchInput" class="form-control" placeholder="e.g. Monoblock, Tent, Videoke..." />
+          <label class="form-label small fw-semibold mb-1 text-secondary">Search Equipment</label>
+          <div class="dash-search-wrap">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchInput" class="form-control rounded-3" placeholder="e.g. Monoblock, Tent, Videoke..." />
+          </div>
         </div>
         <div class="col-md-3">
-          <label class="form-label small fw-semibold mb-1">Category</label>
-          <select id="categorySelect" class="form-select">
+          <label class="form-label small fw-semibold mb-1 text-secondary">Category</label>
+          <select id="categorySelect" class="form-select rounded-3">
             <option value="">All Categories</option>
           </select>
         </div>
         <div class="col-md-2">
-          <label class="form-label small fw-semibold mb-1">Barangay / Location</label>
-          <input type="text" id="barangayInput" class="form-control" placeholder="e.g. Darasa" />
+          <label class="form-label small fw-semibold mb-1 text-secondary">Barangay / Location</label>
+          <div class="dash-search-wrap">
+            <i class="bi bi-geo-alt"></i>
+            <input type="text" id="barangayInput" class="form-control rounded-3" placeholder="e.g. Darasa" />
+          </div>
         </div>
         <div class="col-md-2">
-          <label class="form-label small fw-semibold mb-1">Sort By</label>
-          <select id="sortSelect" class="form-select">
+          <label class="form-label small fw-semibold mb-1 text-secondary">Sort By</label>
+          <select id="sortSelect" class="form-select rounded-3">
             <option value="newest">Newest</option>
             <option value="price_asc">Price: Low to High</option>
             <option value="price_desc">Price: High to Low</option>
@@ -70,7 +76,7 @@
           </select>
         </div>
         <div class="col-md-1 d-grid">
-          <button type="submit" class="btn btn-terracotta">Filter</button>
+          <button type="submit" class="btn dash-cta-btn py-2">Filter</button>
         </div>
       </div>
     </form>

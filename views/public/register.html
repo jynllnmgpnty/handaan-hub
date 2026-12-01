@@ -62,36 +62,54 @@
             <div class="row g-3 mb-3">
               <div class="col-md-6">
                 <label class="form-label fw-semibold small">Full Name / Business Name *</label>
-                <input type="text" id="fullName" class="form-control" required minlength="2" placeholder="Juan Dela Cruz" />
+                <div class="input-group input-icon-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input type="text" id="fullName" class="form-control" required minlength="2" placeholder="Juan Dela Cruz" />
+                </div>
               </div>
               <div class="col-md-6">
                 <label class="form-label fw-semibold small">Phone Number</label>
-                <input type="text" id="phone" class="form-control" placeholder="0917-000-0000" />
+                <div class="input-group input-icon-group">
+                  <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                  <input type="text" id="phone" class="form-control" placeholder="0917-000-0000" />
+                </div>
               </div>
             </div>
 
             <div class="mb-3">
               <label class="form-label fw-semibold small">Email Address *</label>
-              <input type="email" id="email" class="form-control" required placeholder="you@example.com" />
+              <div class="input-group input-icon-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" id="email" class="form-control" required placeholder="you@example.com" />
+              </div>
             </div>
 
             <div class="mb-3">
               <label class="form-label fw-semibold small">Barangay / City *</label>
-              <input type="text" id="barangay" class="form-control" required placeholder="e.g. Brgy. Darasa, Tanauan City, Batangas" />
+              <div class="input-group input-icon-group">
+                <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                <input type="text" id="barangay" class="form-control" required placeholder="e.g. Brgy. Darasa, Tanauan City, Batangas" />
+              </div>
             </div>
 
             <div class="row g-3 mb-4">
               <div class="col-md-6">
                 <label class="form-label fw-semibold small">Password (min 8 chars) *</label>
-                <input type="password" id="password" class="form-control" required minlength="8" />
+                <div class="input-group input-icon-group">
+                  <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                  <input type="password" id="password" class="form-control" required minlength="8" />
+                </div>
               </div>
               <div class="col-md-6">
                 <label class="form-label fw-semibold small">Confirm Password *</label>
-                <input type="password" id="confirmPassword" class="form-control" required minlength="8" />
+                <div class="input-group input-icon-group">
+                  <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                  <input type="password" id="confirmPassword" class="form-control" required minlength="8" />
+                </div>
               </div>
             </div>
 
-            <button type="submit" id="registerBtn" class="btn btn-terracotta w-100 py-2 mb-3">Create Account</button>
+            <button type="submit" id="registerBtn" class="btn dash-cta-btn w-100 py-2 mb-3">Create Account</button>
           </form>
 
           <div class="text-center small">
