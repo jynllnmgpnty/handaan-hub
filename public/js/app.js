@@ -263,6 +263,65 @@
     }
   }
 
+  function avatarHtml(name) {
+    const colors = ['#3b82f6', '#f4729b', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+    const str = String(name || 'U').trim();
+    const parts = str.split(/\s+/);
+    const initials = (parts[0]?.[0] || 'U') + (parts[1]?.[0] || '');
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    const bg = colors[Math.abs(hash) % colors.length];
+    return `<span class="dash-avatar" style="background:${bg};">${escapeHtml(initials.toUpperCase())}</span>`;
+  }
+
+  function renderAreaChart(containerId, points = [], labels = []) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const vals = points.length ? points : [120, 240, 210, 390, 610, 560, 780];
+    const lbls = labels.length ? labels : ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const max = Math.max(...vals, 1);
+    const w = 520;
+    const h = 175;
+    const padX = 24;
+    const padY = 18;
+    const stepX = (w - padX * 2) / Math.max(vals.length - 1, 1);
+
+    const coords = vals.map((v, i) => {
+      const x = padX + i * stepX;
+      const y = h - padY - ((v / max) * (h - padY * 2));
+      return [x, y];
+    });
+
+    const linePath = coords.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${h - padY} L${coords[0][0].toFixed(1)},${h - padY} Z`;
+
+    const gridLines = [0.25, 0.5, 0.75, 1].map((r) => {
+      const gy = h - padY - r * (h - padY * 2);
+      return `<line x1="${padX}" y1="${gy}" x2="${w - padX}" y2="${gy}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+    }).join('');
+
+    const xLabels = lbls.map((l, i) => {
+      const x = padX + i * stepX;
+      return `<text x="${x}" y="${h - 2}" fill="#6b7280" font-size="10" text-anchor="middle">${escapeHtml(l)}</text>`;
+    }).join('');
+
+    el.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="hhChartGrad-${containerId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4729b" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#f4729b" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        <path d="${areaPath}" fill="url(#hhChartGrad-${containerId})" />
+        <path d="${linePath}" fill="none" stroke="#ff6b8b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        ${coords.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#fff" stroke="#ff6b8b" stroke-width="2" />`).join('')}
+        ${xLabels}
+      </svg>
+    `;
+  }
+
   window.HH = {
     getToken,
     getUser,
@@ -272,6 +331,8 @@
     formatPeso,
     formatDate,
     statusBadge,
+    avatarHtml,
+    renderAreaChart,
     apiFetch,
     showToast,
     confirmAction,

@@ -4,46 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Host Dashboard — Handaan Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/images/handaan-hub-mark.svg" />
   <link href="/css/style.css" rel="stylesheet" />
 </head>
-<body>
+<body class="dash-body">
   <div class="dashboard-wrapper">
-    <!-- Sidebar -->
-    <aside class="dashboard-sidebar p-3">
-      <a class="brand-mark mb-4" href="/">
-        <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub Logo" style="height: 34px; width: auto;" />
+    <!-- Sleek Sidebar -->
+    <aside class="dash-sidebar-v2">
+      <a class="brand-mark mb-3 px-2" href="/">
+        <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub Logo" style="height: 30px; width: auto;" />
         <span class="font-display fs-5">HANDAAN HUB</span>
       </a>
-      <div class="small text-uppercase text-muted fw-bold px-2 mb-2">Host Menu</div>
+
       <nav class="nav flex-column flex-grow-1" id="sidebarNav">
-        <a class="nav-link active" href="#" data-section="overview"><i class="bi bi-speedometer2"></i> Overview</a>
-        <a class="nav-link" href="#" data-section="bookings"><i class="bi bi-calendar-check"></i> My Bookings</a>
-        <a class="nav-link" href="#" data-section="payments"><i class="bi bi-credit-card"></i> Payments</a>
-        <a class="nav-link" href="#" data-section="notifications"><i class="bi bi-bell"></i> Notifications <span class="badge bg-danger ms-auto d-none" id="notifBadge">0</span></a>
-        <a class="nav-link" href="#" data-section="profile"><i class="bi bi-person-circle"></i> Profile</a>
-        <hr />
+        <div class="dash-nav-group">Overview</div>
+        <a class="nav-link active" href="#" data-section="overview"><i class="bi bi-house-door"></i> Host Overview</a>
+        <a class="nav-link" href="#" data-section="bookings"><i class="bi bi-calendar-check"></i> My Bookings <span class="dash-nav-badge" id="navBookingsCount">0</span></a>
+
+        <div class="dash-nav-group">Explore &amp; Payments</div>
         <a class="nav-link" href="/marketplace"><i class="bi bi-shop-window"></i> Explore Marketplace</a>
+        <a class="nav-link" href="#" data-section="payments"><i class="bi bi-credit-card"></i> Payments</a>
+
+        <div class="dash-nav-group">Account</div>
+        <a class="nav-link" href="#" data-section="notifications"><i class="bi bi-bell"></i> Notifications <span class="dash-nav-badge d-none" id="notifBadge">0</span></a>
+        <a class="nav-link" href="#" data-section="profile"><i class="bi bi-person-circle"></i> Profile</a>
       </nav>
-      <button type="button" id="sidebarLogoutBtn" class="btn btn-outline-danger btn-sm w-100 mt-3">
+
+      <div class="dash-user-card mt-3 mb-2 d-flex align-items-center gap-2">
+        <div id="sidebarAvatar"></div>
+        <div class="min-w-0">
+          <div class="fw-semibold small text-truncate text-white" id="sidebarUserName">Host</div>
+          <div class="text-secondary" style="font-size: 0.72rem;">Event Host</div>
+        </div>
+      </div>
+      <button type="button" id="sidebarLogoutBtn" class="btn btn-outline-secondary btn-sm w-100 rounded-3">
         <i class="bi bi-box-arrow-right me-1"></i> Logout
       </button>
     </aside>
 
     <!-- Main -->
     <div class="dashboard-main">
-      <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+      <header class="dash-topbar d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div>
-          <h1 class="h5 fw-bold mb-0">Host Dashboard</h1>
+          <h1 class="h5 fw-bold mb-0 text-white">Host Dashboard</h1>
           <small class="text-secondary" id="welcomeText">Loading account...</small>
         </div>
-        <div class="d-flex gap-2">
-          <a href="/marketplace" class="btn btn-terracotta btn-sm"><i class="bi bi-plus-lg me-1"></i> New Booking</a>
+        <div class="d-flex align-items-center gap-2">
+          <span class="dash-sync-pill"><span class="dash-sync-dot"></span> Live</span>
+          <a href="/marketplace" class="btn dash-cta-btn"><i class="bi bi-plus-lg me-1"></i> New Booking</a>
           <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
             <i class="bi bi-list"></i>
           </button>
@@ -51,80 +61,99 @@
       </header>
 
       <main class="p-4 flex-grow-1">
-        <!-- Overview Section -->
+        <!-- Overview -->
         <section id="sec-overview" class="dash-section">
           <div class="row g-3 mb-4">
-            <div class="col-6 col-md-4 col-xl">
-              <div class="stat-card">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="small text-secondary fw-semibold">Total Bookings</span>
-                  <span class="stat-icon"><i class="bi bi-collection"></i></span>
+            <div class="col-md-6 col-xl-3">
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-label">Total Bookings</div>
+                <div class="dash-kpi-value mb-2" id="statTotal">0</div>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="dash-chip dash-chip-amber" id="statPendingChip">0 Pending</span>
+                  <span class="dash-chip dash-chip-blue" id="statApprovedChip">0 Approved</span>
                 </div>
-                <div class="fs-3 fw-bold" id="statTotal">0</div>
               </div>
             </div>
-            <div class="col-6 col-md-4 col-xl">
-              <div class="stat-card">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="small text-secondary fw-semibold">Pending</span>
-                  <span class="stat-icon"><i class="bi bi-hourglass-split"></i></span>
-                </div>
-                <div class="fs-3 fw-bold text-warning" id="statPending">0</div>
+            <div class="col-md-6 col-xl-3">
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-label">Active Rentals</div>
+                <div class="dash-kpi-value text-info mb-2" id="statActive">0</div>
+                <div class="small text-secondary">Pickup, delivery &amp; ongoing</div>
               </div>
             </div>
-            <div class="col-6 col-md-4 col-xl">
-              <div class="stat-card">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="small text-secondary fw-semibold">Approved</span>
-                  <span class="stat-icon"><i class="bi bi-check2-circle"></i></span>
-                </div>
-                <div class="fs-3 fw-bold text-info" id="statApproved">0</div>
+            <div class="col-md-6 col-xl-3">
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-label">Completed Rentals</div>
+                <div class="dash-kpi-value text-success mb-2" id="statCompleted">0</div>
+                <div class="small text-secondary">Eligible for host reviews</div>
               </div>
             </div>
-            <div class="col-6 col-md-6 col-xl">
-              <div class="stat-card">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="small text-secondary fw-semibold">Active Rentals</span>
-                  <span class="stat-icon"><i class="bi bi-truck"></i></span>
-                </div>
-                <div class="fs-3 fw-bold text-primary" id="statActive">0</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6 col-xl">
-              <div class="stat-card">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="small text-secondary fw-semibold">Completed</span>
-                  <span class="stat-icon"><i class="bi bi-patch-check"></i></span>
-                </div>
-                <div class="fs-3 fw-bold text-success" id="statCompleted">0</div>
+            <div class="col-md-6 col-xl-3">
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-label">Total Rental Spend</div>
+                <div class="dash-kpi-value text-pink mb-2" id="statTotalSpend">₱0.00</div>
+                <div class="small text-secondary">Across active &amp; completed bookings</div>
               </div>
             </div>
           </div>
 
-          <div class="hh-card p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold mb-0">Recent Booking Activity</h5>
-              <button class="btn btn-outline-terracotta btn-sm" onclick="switchSection('bookings')">View All Bookings</button>
+          <div class="row g-3">
+            <div class="col-lg-7">
+              <div class="dash-panel mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h6 class="fw-bold mb-0">Celebration Spending Trend</h6>
+                  <span class="small text-secondary">Your Bookings</span>
+                </div>
+                <div id="hostTrendChart"></div>
+              </div>
+
+              <div class="dash-panel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0">Recent Booking Activity</h6>
+                  <a href="#" onclick="switchSection('bookings'); return false;" class="small text-pink text-decoration-none">View all</a>
+                </div>
+                <div class="table-responsive">
+                  <table class="table dash-table mb-0">
+                    <thead><tr><th>Equipment</th><th>Dates</th><th>Amount</th><th>Status</th><th>Payment</th></tr></thead>
+                    <tbody id="recentBookingsBody"></tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-            <div class="table-responsive">
-              <table class="table align-middle mb-0">
-                <thead><tr><th>Equipment</th><th>Dates</th><th>Amount</th><th>Status</th><th>Payment</th></tr></thead>
-                <tbody id="recentBookingsBody"></tbody>
-              </table>
+
+            <div class="col-lg-5">
+              <div class="dash-panel mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0">Action Required</h6>
+                  <a href="#" onclick="switchSection('bookings'); return false;" class="small text-pink text-decoration-none">All bookings</a>
+                </div>
+                <div id="hostActionQueue"></div>
+              </div>
+
+              <div class="dash-panel">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h6 class="fw-bold mb-0">Recent Notifications</h6>
+                  <a href="#" onclick="switchSection('notifications'); return false;" class="small text-pink text-decoration-none">View all</a>
+                </div>
+                <div id="overviewNotifFeed"></div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Bookings Section -->
+        <!-- Bookings -->
         <section id="sec-bookings" class="dash-section d-none">
-          <div class="hh-card p-4">
+          <div class="dash-panel">
+            <h5 class="fw-bold mb-3">My Booking History</h5>
             <div class="row g-2 align-items-center mb-3">
-              <div class="col-md-5"><h5 class="fw-bold mb-0">My Booking History</h5></div>
-              <div class="col-md-4">
-                <input type="text" id="bookingSearch" class="form-control form-control-sm" placeholder="Search equipment or event..." />
+              <div class="col-md-7">
+                <div class="dash-search-wrap">
+                  <i class="bi bi-search"></i>
+                  <input type="text" id="bookingSearch" class="form-control form-control-sm rounded-3" placeholder="Search equipment or event..." />
+                </div>
               </div>
-              <div class="col-md-3">
-                <select id="bookingStatusFilter" class="form-select form-select-sm">
+              <div class="col-md-5">
+                <select id="bookingStatusFilter" class="form-select form-select-sm rounded-3">
                   <option value="">All Statuses</option>
                   <option value="Pending">Pending</option>
                   <option value="Approved">Approved</option>
@@ -138,11 +167,11 @@
               </div>
             </div>
             <div class="table-responsive">
-              <table class="table align-middle mb-0">
+              <table class="table dash-table mb-0">
                 <thead>
                   <tr>
-                    <th>Equipment & Lender</th>
-                    <th>Dates & Qty</th>
+                    <th>Equipment &amp; Lender</th>
+                    <th>Dates &amp; Qty</th>
                     <th>Event</th>
                     <th>Total</th>
                     <th>Booking Status</th>
@@ -156,13 +185,13 @@
           </div>
         </section>
 
-        <!-- Payments Section -->
+        <!-- Payments -->
         <section id="sec-payments" class="dash-section d-none">
-          <div class="hh-card p-4">
+          <div class="dash-panel">
             <h5 class="fw-bold mb-1">My Payment Records</h5>
             <p class="small text-secondary mb-3">Payments are manually recorded (Cash, GCash, Maya, Bank Transfer) and verified by the Lender or Admin.</p>
             <div class="table-responsive">
-              <table class="table align-middle mb-0">
+              <table class="table dash-table mb-0">
                 <thead><tr><th>Equipment</th><th>Method</th><th>Reference #</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
                 <tbody id="paymentsBody"></tbody>
               </table>
@@ -170,39 +199,27 @@
           </div>
         </section>
 
-        <!-- Notifications Section -->
+        <!-- Notifications -->
         <section id="sec-notifications" class="dash-section d-none">
-          <div class="hh-card p-4">
+          <div class="dash-panel">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h5 class="fw-bold mb-0">Notifications</h5>
-              <button class="btn btn-outline-secondary btn-sm" id="markAllReadBtn">Mark All as Read</button>
+              <button class="btn btn-outline-secondary btn-sm rounded-3" id="markAllReadBtn">Mark All as Read</button>
             </div>
             <div id="notificationsList"></div>
           </div>
         </section>
 
-        <!-- Profile Section -->
+        <!-- Profile -->
         <section id="sec-profile" class="dash-section d-none">
-          <div class="hh-card p-4" style="max-width: 640px;">
+          <div class="dash-panel" style="max-width: 640px;">
             <h5 class="fw-bold mb-3">Manage Profile</h5>
             <form id="profileForm">
-              <div class="mb-3">
-                <label class="form-label small fw-semibold">Full Name</label>
-                <input type="text" id="profName" class="form-control" required />
-              </div>
-              <div class="mb-3">
-                <label class="form-label small fw-semibold">Email</label>
-                <input type="email" id="profEmail" class="form-control" disabled />
-              </div>
-              <div class="mb-3">
-                <label class="form-label small fw-semibold">Phone</label>
-                <input type="text" id="profPhone" class="form-control" />
-              </div>
-              <div class="mb-3">
-                <label class="form-label small fw-semibold">Barangay / Location</label>
-                <input type="text" id="profBarangay" class="form-control" required />
-              </div>
-              <button type="submit" class="btn btn-terracotta">Save Changes</button>
+              <div class="mb-3"><label class="form-label small fw-semibold">Full Name</label><input type="text" id="profName" class="form-control" required /></div>
+              <div class="mb-3"><label class="form-label small fw-semibold">Email</label><input type="email" id="profEmail" class="form-control" disabled /></div>
+              <div class="mb-3"><label class="form-label small fw-semibold">Phone</label><input type="text" id="profPhone" class="form-control" /></div>
+              <div class="mb-3"><label class="form-label small fw-semibold">Barangay / Location</label><input type="text" id="profBarangay" class="form-control" required /></div>
+              <button type="submit" class="btn dash-cta-btn">Save Changes</button>
             </form>
           </div>
         </section>
@@ -210,19 +227,16 @@
     </div>
   </div>
 
-  <!-- Mobile Sidebar Offcanvas -->
-  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
-    <div class="offcanvas-header">
-      <h5 class="offcanvas-title fw-bold">Handaan Hub Host</h5>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-    </div>
+  <!-- Mobile Sidebar -->
+  <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header"><h5 class="offcanvas-title fw-bold">Handaan Hub Host</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
     <div class="offcanvas-body d-flex flex-column gap-2">
-      <button class="btn btn-light text-start" onclick="switchSection('overview')" data-bs-dismiss="offcanvas">Overview</button>
-      <button class="btn btn-light text-start" onclick="switchSection('bookings')" data-bs-dismiss="offcanvas">My Bookings</button>
-      <button class="btn btn-light text-start" onclick="switchSection('payments')" data-bs-dismiss="offcanvas">Payments</button>
-      <button class="btn btn-light text-start" onclick="switchSection('notifications')" data-bs-dismiss="offcanvas">Notifications</button>
-      <button class="btn btn-light text-start" onclick="switchSection('profile')" data-bs-dismiss="offcanvas">Profile</button>
-      <a href="/marketplace" class="btn btn-terracotta mt-2">Explore Marketplace</a>
+      <button class="btn btn-dark text-start" onclick="switchSection('overview')" data-bs-dismiss="offcanvas">Overview</button>
+      <button class="btn btn-dark text-start" onclick="switchSection('bookings')" data-bs-dismiss="offcanvas">My Bookings</button>
+      <button class="btn btn-dark text-start" onclick="switchSection('payments')" data-bs-dismiss="offcanvas">Payments</button>
+      <button class="btn btn-dark text-start" onclick="switchSection('notifications')" data-bs-dismiss="offcanvas">Notifications</button>
+      <button class="btn btn-dark text-start" onclick="switchSection('profile')" data-bs-dismiss="offcanvas">Profile</button>
+      <a href="/marketplace" class="btn dash-cta-btn mt-2">Explore Marketplace</a>
       <button class="btn btn-outline-danger mt-auto" onclick="HH.logout()">Logout</button>
     </div>
   </div>
@@ -237,9 +251,9 @@
         </div>
         <div class="modal-body">
           <input type="hidden" id="payBookingId" />
-          <div class="alert alert-light border mb-3">
+          <div class="p-3 rounded-3 mb-3 border border-secondary border-opacity-25" style="background:#1b1d22;">
             <div class="small text-secondary">Amount Due</div>
-            <div class="fs-4 fw-bold text-terracotta" id="payAmountDisplay">₱0.00</div>
+            <div class="fs-4 fw-bold text-pink" id="payAmountDisplay">₱0.00</div>
           </div>
           <div class="mb-3">
             <label class="form-label small fw-semibold">Payment Method *</label>
@@ -260,8 +274,8 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-terracotta">Submit Payment</button>
+          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn dash-cta-btn">Submit Payment</button>
         </div>
       </form>
     </div>
@@ -293,8 +307,8 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-terracotta">Submit Review</button>
+          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn dash-cta-btn">Submit Review</button>
         </div>
       </form>
     </div>
@@ -341,14 +355,14 @@
       recentBody.innerHTML = recent.length
         ? recent.map((b) => `
             <tr>
-              <td><div class="fw-semibold">${HH.escapeHtml(b.equipment_name)}</div><small class="text-secondary">${HH.escapeHtml(b.lender_name)}</small></td>
-              <td><small>${HH.formatDate(b.start_date)} – ${HH.formatDate(b.end_date)}</small></td>
-              <td class="fw-semibold">${HH.formatPeso(b.total_amount)}</td>
+              <td><div class="fw-semibold text-white">${HH.escapeHtml(b.equipment_name)}</div><small class="text-secondary">${HH.escapeHtml(b.lender_name)}</small></td>
+              <td><small class="text-secondary">${HH.formatDate(b.start_date)} – ${HH.formatDate(b.end_date)}</small></td>
+              <td class="fw-semibold text-pink">${HH.formatPeso(b.total_amount)}</td>
               <td>${HH.statusBadge(b.booking_status)}</td>
               <td>${b.payment_status ? HH.statusBadge(b.payment_status) : HH.statusBadge('Unpaid')}</td>
             </tr>
           `).join('')
-        : `<tr><td colspan="5" class="text-center text-secondary py-4">No bookings yet. <a href="/marketplace">Browse equipment</a> to make your first request!</td></tr>`;
+        : `<tr><td colspan="5" class="text-center text-secondary py-4">No bookings yet. <a href="/marketplace" class="text-pink">Browse equipment</a> to make your first request!</td></tr>`;
 
       const allBody = document.getElementById('allBookingsBody');
       allBody.innerHTML = filtered.length
@@ -362,7 +376,7 @@
             return `
               <tr>
                 <td>
-                  <div class="fw-semibold">${HH.escapeHtml(b.equipment_name)}</div>
+                  <div class="fw-semibold text-white">${HH.escapeHtml(b.equipment_name)}</div>
                   <small class="text-secondary">${HH.escapeHtml(b.lender_name)}</small>
                 </td>
                 <td>
@@ -370,17 +384,17 @@
                   <small class="text-secondary">${b.quantity} unit(s) • ${b.rental_duration} day(s)</small>
                 </td>
                 <td>
-                  <div class="small fw-semibold">${HH.escapeHtml(b.event_type)}</div>
+                  <div class="small fw-semibold text-white">${HH.escapeHtml(b.event_type)}</div>
                   <small class="text-secondary">${HH.escapeHtml(b.event_location)}</small>
                 </td>
-                <td class="fw-bold text-terracotta">${HH.formatPeso(b.total_amount)}</td>
+                <td class="fw-bold text-pink">${HH.formatPeso(b.total_amount)}</td>
                 <td>${HH.statusBadge(b.booking_status)}</td>
                 <td>${b.payment_status ? HH.statusBadge(b.payment_status) : HH.statusBadge('Unpaid')}</td>
                 <td>
                   <div class="d-flex flex-wrap gap-1">
-                    ${canPay ? `<button class="btn btn-terracotta btn-sm" onclick="openPayModal('${b.id}', ${b.total_amount})">Pay</button>` : ''}
-                    ${canCancel ? `<button class="btn btn-outline-danger btn-sm" onclick="cancelBooking('${b.id}')">Cancel</button>` : ''}
-                    ${canReview ? `<button class="btn btn-outline-success btn-sm" onclick="openReviewModal('${b.id}')">Review</button>` : ''}
+                    ${canPay ? `<button class="btn dash-cta-btn btn-sm" onclick="openPayModal('${b.id}', ${b.total_amount})">Pay</button>` : ''}
+                    ${canCancel ? `<button class="btn btn-outline-danger btn-sm rounded-3" onclick="cancelBooking('${b.id}')">Cancel</button>` : ''}
+                    ${canReview ? `<button class="btn btn-outline-success btn-sm rounded-3" onclick="openReviewModal('${b.id}')">Review</button>` : ''}
                   </div>
                 </td>
               </tr>
@@ -425,11 +439,46 @@
       ]);
 
       allBookings = bookingsRes.data || [];
+      const pending = allBookings.filter((b) => b.booking_status === 'Pending').length;
+      const approved = allBookings.filter((b) => ['Approved', 'Awaiting Payment', 'Confirmed'].includes(b.booking_status)).length;
+      const active = allBookings.filter((b) => ['Ready for Pickup', 'Out for Delivery', 'Active Rental'].includes(b.booking_status)).length;
+      const completed = allBookings.filter((b) => b.booking_status === 'Completed').length;
+      const totalSpend = allBookings
+        .filter((b) => !['Rejected', 'Cancelled'].includes(b.booking_status))
+        .reduce((s, b) => s + Number(b.total_amount || 0), 0);
+
       document.getElementById('statTotal').textContent = allBookings.length;
-      document.getElementById('statPending').textContent = allBookings.filter((b) => b.booking_status === 'Pending').length;
-      document.getElementById('statApproved').textContent = allBookings.filter((b) => ['Approved', 'Awaiting Payment', 'Confirmed'].includes(b.booking_status)).length;
-      document.getElementById('statActive').textContent = allBookings.filter((b) => ['Ready for Pickup', 'Out for Delivery', 'Active Rental'].includes(b.booking_status)).length;
-      document.getElementById('statCompleted').textContent = allBookings.filter((b) => b.booking_status === 'Completed').length;
+      document.getElementById('navBookingsCount').textContent = allBookings.length;
+      document.getElementById('statPendingChip').textContent = `${pending} Pending`;
+      document.getElementById('statApprovedChip').textContent = `${approved} Approved`;
+      document.getElementById('statActive').textContent = active;
+      document.getElementById('statCompleted').textContent = completed;
+      document.getElementById('statTotalSpend').textContent = HH.formatPeso(totalSpend);
+
+      const chartPts = allBookings.slice(0, 6).reverse().map((b) => Number(b.total_amount));
+      const chartLbls = allBookings.slice(0, 6).reverse().map((b) => b.event_type.slice(0, 6));
+      HH.renderAreaChart('hostTrendChart', chartPts.length >= 2 ? chartPts : [1200, 1500, 3400], chartLbls.length >= 2 ? chartLbls : ['Bday', 'School', 'Wed']);
+
+      const actionItems = allBookings.filter((b) =>
+        (!['Rejected', 'Cancelled', 'Completed'].includes(b.booking_status) && (!b.payment_status || ['Unpaid', 'Rejected'].includes(b.payment_status))) ||
+        (b.booking_status === 'Completed' && !b.review_id)
+      );
+      document.getElementById('hostActionQueue').innerHTML = actionItems.length
+        ? actionItems.slice(0, 4).map((b) => {
+            const needReview = b.booking_status === 'Completed' && !b.review_id;
+            return `
+              <div class="d-flex align-items-center justify-content-between gap-2 py-2 border-bottom border-secondary border-opacity-25">
+                <div class="min-w-0">
+                  <div class="fw-semibold small text-truncate text-white">${HH.escapeHtml(b.equipment_name)}</div>
+                  <div class="text-secondary" style="font-size:0.74rem;">${needReview ? 'Completed — ready for your review' : `Amount due: ${HH.formatPeso(b.total_amount)}`}</div>
+                </div>
+                ${needReview
+                  ? `<button class="btn btn-outline-success btn-sm rounded-3" onclick="openReviewModal('${b.id}')">Review</button>`
+                  : `<button class="btn dash-cta-btn btn-sm" onclick="openPayModal('${b.id}', ${b.total_amount})">Pay Now</button>`}
+              </div>
+            `;
+          }).join('')
+        : `<p class="small text-secondary mb-0">You're all caught up on payments and reviews!</p>`;
 
       renderBookingsTables();
 
@@ -437,12 +486,12 @@
       document.getElementById('paymentsBody').innerHTML = payments.length
         ? payments.map((p) => `
             <tr>
-              <td class="fw-semibold">${HH.escapeHtml(p.equipment_name)}</td>
+              <td class="fw-semibold text-white">${HH.escapeHtml(p.equipment_name)}</td>
               <td>${HH.escapeHtml(p.payment_method)}</td>
               <td><code>${HH.escapeHtml(p.reference_number || '—')}</code></td>
-              <td class="fw-bold">${HH.formatPeso(p.amount)}</td>
+              <td class="fw-bold text-white">${HH.formatPeso(p.amount)}</td>
               <td>${HH.statusBadge(p.payment_status)}</td>
-              <td><small>${HH.formatDate(p.created_at)}</small></td>
+              <td><small class="text-secondary">${HH.formatDate(p.created_at)}</small></td>
             </tr>
           `).join('')
         : `<tr><td colspan="6" class="text-center text-secondary py-4">No payment records yet.</td></tr>`;
@@ -453,12 +502,22 @@
       badge.textContent = unread;
       badge.classList.toggle('d-none', unread === 0);
 
+      document.getElementById('overviewNotifFeed').innerHTML = notifs.slice(0, 4).map((n) => `
+        <div class="dash-timeline-item">
+          <span class="dash-timeline-dot" style="background:${n.is_read ? '#6b7280' : '#f4729b'};"></span>
+          <div class="small">
+            <div class="text-white fw-semibold">${HH.escapeHtml(n.title)}</div>
+            <div class="text-secondary" style="font-size:0.75rem;">${HH.escapeHtml(n.message)}</div>
+          </div>
+        </div>
+      `).join('') || `<p class="small text-secondary mb-0">No notifications yet.</p>`;
+
       document.getElementById('notificationsList').innerHTML = notifs.length
         ? notifs.map((n) => `
-            <div class="p-3 border rounded-3 mb-2 ${n.is_read ? 'bg-white' : 'bg-cream border-warning'}">
+            <div class="p-3 border rounded-3 mb-2 ${n.is_read ? 'border-secondary border-opacity-25' : 'border-warning'}" style="background:#1b1d22;">
               <div class="d-flex justify-content-between align-items-center">
-                <strong>${HH.escapeHtml(n.title)}</strong>
-                <small class="text-muted">${HH.formatDate(n.created_at)}</small>
+                <strong class="text-white">${HH.escapeHtml(n.title)}</strong>
+                <small class="text-secondary">${HH.formatDate(n.created_at)}</small>
               </div>
               <p class="small mb-0 text-secondary">${HH.escapeHtml(n.message)}</p>
             </div>
@@ -525,6 +584,7 @@
         });
         HH.setSession(res.data, HH.getToken());
         document.getElementById('welcomeText').textContent = `${res.data.full_name} • ${res.data.barangay}`;
+        document.getElementById('sidebarUserName').textContent = res.data.full_name;
         HH.showToast('Profile updated.');
       } catch (err) {
         HH.showToast(err.message, 'danger');
@@ -535,6 +595,8 @@
       const user = await HH.requireAuth(['host', 'admin']);
       if (!user) return;
       document.getElementById('welcomeText').textContent = `${user.full_name} • ${user.barangay}`;
+      document.getElementById('sidebarUserName').textContent = user.full_name;
+      document.getElementById('sidebarAvatar').innerHTML = HH.avatarHtml(user.full_name);
       document.getElementById('profName').value = user.full_name || '';
       document.getElementById('profEmail').value = user.email || '';
       document.getElementById('profPhone').value = user.phone || '';
