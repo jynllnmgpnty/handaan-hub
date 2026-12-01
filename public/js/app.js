@@ -179,7 +179,7 @@
       okBtn.textContent = confirmLabel;
       okBtn.className = `btn rounded-3 ${confirmBtnClass}`;
 
-      const modal = new bootstrap.Modal(modalEl);
+      const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
       let settled = false;
 
       const onConfirm = () => {

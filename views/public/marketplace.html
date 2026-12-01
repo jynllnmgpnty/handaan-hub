@@ -195,6 +195,7 @@
       e.preventDefault();
       loadEquipment();
     });
+    document.getElementById('categorySelect').addEventListener('change', loadEquipment);
     document.getElementById('sortSelect').addEventListener('change', loadEquipment);
 
     document.addEventListener('DOMContentLoaded', async () => {

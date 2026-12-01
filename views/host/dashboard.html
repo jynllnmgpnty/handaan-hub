@@ -563,7 +563,7 @@
       submitBtn.disabled = true;
       try {
         await HH.apiFetch('/api/payments', { method: 'POST', body: fd });
-        bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('paymentModal')).hide();
         HH.showToast('Payment submitted for verification.');
         await loadAll();
       } catch (err) {
@@ -584,7 +584,7 @@
             comment: document.getElementById('revComment').value.trim(),
           }),
         });
-        bootstrap.Modal.getInstance(document.getElementById('reviewModal')).hide();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('reviewModal')).hide();
         HH.showToast('Thank you for your review!');
         await loadAll();
       } catch (err) {

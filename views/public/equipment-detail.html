@@ -330,7 +330,7 @@
             reason: document.getElementById('reportReason').value.trim(),
           }),
         });
-        bootstrap.Modal.getInstance(document.getElementById('reportModal')).hide();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('reportModal')).hide();
         document.getElementById('reportForm').reset();
         HH.showToast('Report submitted for admin review.');
       } catch (err) {
