@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Dashboard — Handaan Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/images/handaan-hub-mark.svg" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar p-3">
+      <a class="brand-mark mb-4" href="/">
+        <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub Logo" style="height: 34px; width: auto;" />
+        <span class="font-display fs-5">HANDAAN HUB</span>
+      </a>
+      <div class="small text-uppercase text-muted fw-bold px-2 mb-2">Host Menu</div>
+      <nav class="nav flex-column flex-grow-1" id="sidebarNav">
+        <a class="nav-link active" href="#" data-section="overview"><i class="bi bi-speedometer2"></i> Overview</a>
+        <a class="nav-link" href="#" data-section="bookings"><i class="bi bi-calendar-check"></i> My Bookings</a>
+        <a class="nav-link" href="#" data-section="payments"><i class="bi bi-credit-card"></i> Payments</a>
+        <a class="nav-link" href="#" data-section="notifications"><i class="bi bi-bell"></i> Notifications <span class="badge bg-danger ms-auto d-none" id="notifBadge">0</span></a>
+        <a class="nav-link" href="#" data-section="profile"><i class="bi bi-person-circle"></i> Profile</a>
+        <hr />
+        <a class="nav-link" href="/marketplace"><i class="bi bi-shop-window"></i> Explore Marketplace</a>
+      </nav>
+      <button type="button" id="sidebarLogoutBtn" class="btn btn-outline-danger btn-sm w-100 mt-3">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </aside>
+
+    <!-- Main -->
+    <div class="dashboard-main">
+      <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="h5 fw-bold mb-0">Host Dashboard</h1>
+          <small class="text-secondary" id="welcomeText">Loading account...</small>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="/marketplace" class="btn btn-terracotta btn-sm"><i class="bi bi-plus-lg me-1"></i> New Booking</a>
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-4 flex-grow-1">
+        <!-- Overview Section -->
+        <section id="sec-overview" class="dash-section">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4 col-xl">
+              <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary fw-semibold">Total Bookings</span>
+                  <span class="stat-icon"><i class="bi bi-collection"></i></span>
+                </div>
+                <div class="fs-3 fw-bold" id="statTotal">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl">
+              <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary fw-semibold">Pending</span>
+                  <span class="stat-icon"><i class="bi bi-hourglass-split"></i></span>
+                </div>
+                <div class="fs-3 fw-bold text-warning" id="statPending">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl">
+              <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary fw-semibold">Approved</span>
+                  <span class="stat-icon"><i class="bi bi-check2-circle"></i></span>
+                </div>
+                <div class="fs-3 fw-bold text-info" id="statApproved">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-6 col-xl">
+              <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary fw-semibold">Active Rentals</span>
+                  <span class="stat-icon"><i class="bi bi-truck"></i></span>
+                </div>
+                <div class="fs-3 fw-bold text-primary" id="statActive">0</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl">
+              <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary fw-semibold">Completed</span>
+                  <span class="stat-icon"><i class="bi bi-patch-check"></i></span>
+                </div>
+                <div class="fs-3 fw-bold text-success" id="statCompleted">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hh-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Recent Booking Activity</h5>
+              <button class="btn btn-outline-terracotta btn-sm" onclick="switchSection('bookings')">View All Bookings</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Equipment</th><th>Dates</th><th>Amount</th><th>Status</th><th>Payment</th></tr></thead>
+                <tbody id="recentBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bookings Section -->
+        <section id="sec-bookings" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <div class="row g-2 align-items-center mb-3">
+              <div class="col-md-5"><h5 class="fw-bold mb-0">My Booking History</h5></div>
+              <div class="col-md-4">
+                <input type="text" id="bookingSearch" class="form-control form-control-sm" placeholder="Search equipment or event..." />
+              </div>
+              <div class="col-md-3">
+                <select id="bookingStatusFilter" class="form-select form-select-sm">
+                  <option value="">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Awaiting Payment">Awaiting Payment</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Active Rental">Active Rental</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Equipment & Lender</th>
+                    <th>Dates & Qty</th>
+                    <th>Event</th>
+                    <th>Total</th>
+                    <th>Booking Status</th>
+                    <th>Payment</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="allBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Payments Section -->
+        <section id="sec-payments" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-1">My Payment Records</h5>
+            <p class="small text-secondary mb-3">Payments are manually recorded (Cash, GCash, Maya, Bank Transfer) and verified by the Lender or Admin.</p>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Equipment</th><th>Method</th><th>Reference #</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody id="paymentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section id="sec-notifications" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Notifications</h5>
+              <button class="btn btn-outline-secondary btn-sm" id="markAllReadBtn">Mark All as Read</button>
+            </div>
+            <div id="notificationsList"></div>
+          </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="sec-profile" class="dash-section d-none">
+          <div class="hh-card p-4" style="max-width: 640px;">
+            <h5 class="fw-bold mb-3">Manage Profile</h5>
+            <form id="profileForm">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Full Name</label>
+                <input type="text" id="profName" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Email</label>
+                <input type="email" id="profEmail" class="form-control" disabled />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Phone</label>
+                <input type="text" id="profPhone" class="form-control" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Barangay / Location</label>
+                <input type="text" id="profBarangay" class="form-control" required />
+              </div>
+              <button type="submit" class="btn btn-terracotta">Save Changes</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Offcanvas -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fw-bold">Handaan Hub Host</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-2">
+      <button class="btn btn-light text-start" onclick="switchSection('overview')" data-bs-dismiss="offcanvas">Overview</button>
+      <button class="btn btn-light text-start" onclick="switchSection('bookings')" data-bs-dismiss="offcanvas">My Bookings</button>
+      <button class="btn btn-light text-start" onclick="switchSection('payments')" data-bs-dismiss="offcanvas">Payments</button>
+      <button class="btn btn-light text-start" onclick="switchSection('notifications')" data-bs-dismiss="offcanvas">Notifications</button>
+      <button class="btn btn-light text-start" onclick="switchSection('profile')" data-bs-dismiss="offcanvas">Profile</button>
+      <a href="/marketplace" class="btn btn-terracotta mt-2">Explore Marketplace</a>
+      <button class="btn btn-outline-danger mt-auto" onclick="HH.logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Submit Payment Modal -->
+  <div class="modal fade" id="paymentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content rounded-4" id="paymentForm">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Submit Payment Record</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="payBookingId" />
+          <div class="alert alert-light border mb-3">
+            <div class="small text-secondary">Amount Due</div>
+            <div class="fs-4 fw-bold text-terracotta" id="payAmountDisplay">₱0.00</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Payment Method *</label>
+            <select id="payMethod" class="form-select" required>
+              <option value="GCash">GCash (Manual Transfer)</option>
+              <option value="Maya">Maya (Manual Transfer)</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cash">Cash on Pickup / Delivery</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Reference Number</label>
+            <input type="text" id="payRef" class="form-control" placeholder="e.g. GC-1234567890" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Proof of Payment Screenshot (Optional, max 5MB)</label>
+            <input type="file" id="payProof" class="form-control" accept="image/*" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-terracotta">Submit Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Submit Review Modal -->
+  <div class="modal fade" id="reviewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content rounded-4" id="reviewForm">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Rate Your Rental Experience</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="revBookingId" />
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Rating (1 to 5 Stars) *</label>
+            <select id="revRating" class="form-select" required>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very Good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Poor</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Comment</label>
+            <textarea id="revComment" class="form-control" rows="3" placeholder="Share feedback on equipment quality and lender service..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-terracotta">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    let allBookings = [];
+
+    function switchSection(name) {
+      document.querySelectorAll('.dash-section').forEach((s) => s.classList.add('d-none'));
+      document.getElementById('sec-' + name).classList.remove('d-none');
+      document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach((l) => {
+        l.classList.toggle('active', l.dataset.section === name);
+      });
+    }
+
+    document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchSection(link.dataset.section);
+      });
+    });
+
+    document.getElementById('sidebarLogoutBtn').addEventListener('click', HH.logout);
+
+    function renderBookingsTables() {
+      const search = document.getElementById('bookingSearch').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('bookingStatusFilter').value;
+
+      const filtered = allBookings.filter((b) => {
+        const matchStatus = !statusFilter || b.booking_status === statusFilter;
+        const matchSearch =
+          !search ||
+          b.equipment_name.toLowerCase().includes(search) ||
+          b.event_type.toLowerCase().includes(search) ||
+          b.event_location.toLowerCase().includes(search);
+        return matchStatus && matchSearch;
+      });
+
+      const recentBody = document.getElementById('recentBookingsBody');
+      const recent = allBookings.slice(0, 5);
+      recentBody.innerHTML = recent.length
+        ? recent.map((b) => `
+            <tr>
+              <td><div class="fw-semibold">${HH.escapeHtml(b.equipment_name)}</div><small class="text-secondary">${HH.escapeHtml(b.lender_name)}</small></td>
+              <td><small>${HH.formatDate(b.start_date)} – ${HH.formatDate(b.end_date)}</small></td>
+              <td class="fw-semibold">${HH.formatPeso(b.total_amount)}</td>
+              <td>${HH.statusBadge(b.booking_status)}</td>
+              <td>${b.payment_status ? HH.statusBadge(b.payment_status) : HH.statusBadge('Unpaid')}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" class="text-center text-secondary py-4">No bookings yet. <a href="/marketplace">Browse equipment</a> to make your first request!</td></tr>`;
+
+      const allBody = document.getElementById('allBookingsBody');
+      allBody.innerHTML = filtered.length
+        ? filtered.map((b) => {
+            const canCancel = ['Pending', 'Approved', 'Awaiting Payment'].includes(b.booking_status);
+            const canPay =
+              !['Rejected', 'Cancelled', 'Completed'].includes(b.booking_status) &&
+              (!b.payment_status || ['Unpaid', 'Rejected'].includes(b.payment_status));
+            const canReview = b.booking_status === 'Completed' && !b.review_id;
+
+            return `
+              <tr>
+                <td>
+                  <div class="fw-semibold">${HH.escapeHtml(b.equipment_name)}</div>
+                  <small class="text-secondary">${HH.escapeHtml(b.lender_name)}</small>
+                </td>
+                <td>
+                  <div class="small">${HH.formatDate(b.start_date)} – ${HH.formatDate(b.end_date)}</div>
+                  <small class="text-secondary">${b.quantity} unit(s) • ${b.rental_duration} day(s)</small>
+                </td>
+                <td>
+                  <div class="small fw-semibold">${HH.escapeHtml(b.event_type)}</div>
+                  <small class="text-secondary">${HH.escapeHtml(b.event_location)}</small>
+                </td>
+                <td class="fw-bold text-terracotta">${HH.formatPeso(b.total_amount)}</td>
+                <td>${HH.statusBadge(b.booking_status)}</td>
+                <td>${b.payment_status ? HH.statusBadge(b.payment_status) : HH.statusBadge('Unpaid')}</td>
+                <td>
+                  <div class="d-flex flex-wrap gap-1">
+                    ${canPay ? `<button class="btn btn-terracotta btn-sm" onclick="openPayModal('${b.id}', ${b.total_amount})">Pay</button>` : ''}
+                    ${canCancel ? `<button class="btn btn-outline-danger btn-sm" onclick="cancelBooking('${b.id}')">Cancel</button>` : ''}
+                    ${canReview ? `<button class="btn btn-outline-success btn-sm" onclick="openReviewModal('${b.id}')">Review</button>` : ''}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="7" class="text-center text-secondary py-4">No matching bookings found.</td></tr>`;
+    }
+
+    function openPayModal(bookingId, amount) {
+      document.getElementById('payBookingId').value = bookingId;
+      document.getElementById('payAmountDisplay').textContent = HH.formatPeso(amount);
+      document.getElementById('paymentForm').reset();
+      document.getElementById('payBookingId').value = bookingId;
+      new bootstrap.Modal(document.getElementById('paymentModal')).show();
+    }
+
+    function openReviewModal(bookingId) {
+      document.getElementById('revBookingId').value = bookingId;
+      new bootstrap.Modal(document.getElementById('reviewModal')).show();
+    }
+
+    async function cancelBooking(id) {
+      const ok = await HH.confirmAction('Cancel Booking Request', 'Are you sure you want to cancel this booking request?', 'Yes, Cancel');
+      if (!ok) return;
+      try {
+        await HH.apiFetch(`/api/bookings/${id}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ booking_status: 'Cancelled' }),
+        });
+        HH.showToast('Booking cancelled.');
+        await loadDashboardData();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    async function loadDashboardData() {
+      const [bookingsRes, paymentsRes, notifRes] = await Promise.all([
+        HH.apiFetch('/api/bookings'),
+        HH.apiFetch('/api/payments'),
+        HH.apiFetch('/api/notifications'),
+      ]);
+
+      allBookings = bookingsRes.data || [];
+      document.getElementById('statTotal').textContent = allBookings.length;
+      document.getElementById('statPending').textContent = allBookings.filter((b) => b.booking_status === 'Pending').length;
+      document.getElementById('statApproved').textContent = allBookings.filter((b) => ['Approved', 'Awaiting Payment', 'Confirmed'].includes(b.booking_status)).length;
+      document.getElementById('statActive').textContent = allBookings.filter((b) => ['Ready for Pickup', 'Out for Delivery', 'Active Rental'].includes(b.booking_status)).length;
+      document.getElementById('statCompleted').textContent = allBookings.filter((b) => b.booking_status === 'Completed').length;
+
+      renderBookingsTables();
+
+      const payments = paymentsRes.data || [];
+      document.getElementById('paymentsBody').innerHTML = payments.length
+        ? payments.map((p) => `
+            <tr>
+              <td class="fw-semibold">${HH.escapeHtml(p.equipment_name)}</td>
+              <td>${HH.escapeHtml(p.payment_method)}</td>
+              <td><code>${HH.escapeHtml(p.reference_number || '—')}</code></td>
+              <td class="fw-bold">${HH.formatPeso(p.amount)}</td>
+              <td>${HH.statusBadge(p.payment_status)}</td>
+              <td><small>${HH.formatDate(p.created_at)}</small></td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="6" class="text-center text-secondary py-4">No payment records yet.</td></tr>`;
+
+      const notifs = notifRes.data || [];
+      const unread = notifs.filter((n) => !n.is_read).length;
+      const badge = document.getElementById('notifBadge');
+      badge.textContent = unread;
+      badge.classList.toggle('d-none', unread === 0);
+
+      document.getElementById('notificationsList').innerHTML = notifs.length
+        ? notifs.map((n) => `
+            <div class="p-3 border rounded-3 mb-2 ${n.is_read ? 'bg-white' : 'bg-cream border-warning'}">
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>${HH.escapeHtml(n.title)}</strong>
+                <small class="text-muted">${HH.formatDate(n.created_at)}</small>
+              </div>
+              <p class="small mb-0 text-secondary">${HH.escapeHtml(n.message)}</p>
+            </div>
+          `).join('')
+        : `<p class="text-secondary small mb-0">No notifications yet.</p>`;
+    }
+
+    document.getElementById('bookingSearch').addEventListener('input', renderBookingsTables);
+    document.getElementById('bookingStatusFilter').addEventListener('change', renderBookingsTables);
+
+    document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('booking_id', document.getElementById('payBookingId').value);
+      formData.append('payment_method', document.getElementById('payMethod').value);
+      formData.append('reference_number', document.getElementById('payRef').value.trim());
+      const file = document.getElementById('payProof').files[0];
+      if (file) formData.append('proof', file);
+
+      try {
+        await HH.apiFetch('/api/payments', { method: 'POST', body: formData });
+        bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+        HH.showToast('Payment submitted for verification.');
+        await loadDashboardData();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    });
+
+    document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await HH.apiFetch('/api/reviews', {
+          method: 'POST',
+          body: JSON.stringify({
+            booking_id: document.getElementById('revBookingId').value,
+            rating: parseInt(document.getElementById('revRating').value, 10),
+            comment: document.getElementById('revComment').value.trim(),
+          }),
+        });
+        bootstrap.Modal.getInstance(document.getElementById('reviewModal')).hide();
+        HH.showToast('Thank you for your review!');
+        await loadDashboardData();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    });
+
+    document.getElementById('markAllReadBtn').addEventListener('click', async () => {
+      await HH.apiFetch('/api/notifications/read-all', { method: 'PATCH' });
+      await loadDashboardData();
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await HH.apiFetch('/api/users/profile', {
+          method: 'PATCH',
+          body: JSON.stringify({
+            full_name: document.getElementById('profName').value.trim(),
+            phone: document.getElementById('profPhone').value.trim(),
+            barangay: document.getElementById('profBarangay').value.trim(),
+          }),
+        });
+        HH.setSession(res.data, HH.getToken());
+        document.getElementById('welcomeText').textContent = `${res.data.full_name} • ${res.data.barangay}`;
+        HH.showToast('Profile updated.');
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = await HH.requireAuth(['host', 'admin']);
+      if (!user) return;
+      document.getElementById('welcomeText').textContent = `${user.full_name} • ${user.barangay}`;
+      document.getElementById('profName').value = user.full_name || '';
+      document.getElementById('profEmail').value = user.email || '';
+      document.getElementById('profPhone').value = user.phone || '';
+      document.getElementById('profBarangay').value = user.barangay || '';
+      await loadDashboardData();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Handaan Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/images/handaan-hub-mark.svg" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-hh py-2">
+    <div class="container">
+      <a class="brand-mark" href="/">
+        <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub Logo" style="height: 34px; width: auto;" />
+        <span class="font-display fs-5">HANDAAN HUB</span>
+      </a>
+      <a href="/login" class="btn btn-outline-terracotta btn-sm">Sign In</a>
+    </div>
+  </nav>
+
+  <main class="container my-auto py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="hh-card p-4 p-md-5">
+          <h1 class="h3 fw-bold mb-1">Join Handaan Hub</h1>
+          <p class="text-secondary small mb-4">Register as a Host to rent equipment or as a Lender to share your gear.</p>
+
+          <div id="registerError" class="alert alert-danger d-none py-2 small"></div>
+
+          <form id="registerForm">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Account Type *</label>
+              <div class="row g-2">
+                <div class="col-6">
+                  <input type="radio" class="btn-check" name="role" id="roleHost" value="host" checked autocomplete="off" />
+                  <label class="btn btn-outline-terracotta w-100 py-2" for="roleHost">
+                    <i class="bi bi-calendar-heart me-1"></i> Host (Renter)
+                  </label>
+                </div>
+                <div class="col-6">
+                  <input type="radio" class="btn-check" name="role" id="roleLender" value="lender" autocomplete="off" />
+                  <label class="btn btn-outline-terracotta w-100 py-2" for="roleLender">
+                    <i class="bi bi-shop me-1"></i> Lender (Owner)
+                  </label>
+                </div>
+              </div>
+              <div id="roleHint" class="small text-secondary mt-2 px-2 py-1 rounded bg-cream border">
+                <i class="bi bi-check-circle-fill text-terracotta me-1"></i>
+                Registering as <strong>Host (Renter)</strong> — browse &amp; rent celebration equipment.
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Full Name / Business Name *</label>
+                <input type="text" id="fullName" class="form-control" required minlength="2" placeholder="Juan Dela Cruz" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Phone Number</label>
+                <input type="text" id="phone" class="form-control" placeholder="0917-000-0000" />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Email Address *</label>
+              <input type="email" id="email" class="form-control" required placeholder="you@example.com" />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Barangay / City *</label>
+              <input type="text" id="barangay" class="form-control" required placeholder="e.g. Brgy. Darasa, Tanauan City, Batangas" />
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Password (min 8 chars) *</label>
+                <input type="password" id="password" class="form-control" required minlength="8" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Confirm Password *</label>
+                <input type="password" id="confirmPassword" class="form-control" required minlength="8" />
+              </div>
+            </div>
+
+            <button type="submit" id="registerBtn" class="btn btn-terracotta w-100 py-2 mb-3">Create Account</button>
+          </form>
+
+          <div class="text-center small">
+            Already have an account? <a href="/login" class="text-terracotta fw-semibold">Sign in here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    function updateRoleHint() {
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const hint = document.getElementById('roleHint');
+      if (role === 'lender') {
+        hint.innerHTML = '<i class="bi bi-check-circle-fill text-terracotta me-1"></i> Registering as <strong>Lender (Owner)</strong> — list your equipment &amp; earn income.';
+      } else {
+        hint.innerHTML = '<i class="bi bi-check-circle-fill text-terracotta me-1"></i> Registering as <strong>Host (Renter)</strong> — browse &amp; rent celebration equipment.';
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('role') === 'lender') {
+      document.getElementById('roleLender').checked = true;
+    }
+    updateRoleHint();
+
+    document.querySelectorAll('input[name="role"]').forEach((el) => {
+      el.addEventListener('change', updateRoleHint);
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('registerError');
+      const btn = document.getElementById('registerBtn');
+      errBox.classList.add('d-none');
+
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      if (password !== confirmPassword) {
+        errBox.textContent = 'Passwords do not match.';
+        errBox.classList.remove('d-none');
+        return;
+      }
+
+      const role = document.querySelector('input[name="role"]:checked').value;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Creating account...';
+
+      try {
+        const res = await HH.apiFetch('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            full_name: document.getElementById('fullName').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            barangay: document.getElementById('barangay').value.trim(),
+            role,
+            password,
+          }),
+        });
+        const { user, token } = res.data;
+        HH.setSession(user, token);
+        window.location.href = HH.dashboardPathForRole(user.role);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('d-none');
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

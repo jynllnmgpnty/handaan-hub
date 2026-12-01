@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equipment Details — Handaan Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/images/handaan-hub-mark.svg" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-hh sticky-top py-2">
+    <div class="container">
+      <a class="brand-mark" href="/">
+        <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub Logo" style="height: 34px; width: auto;" />
+        <span class="font-display fs-5">HANDAAN HUB</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold active" href="/marketplace">Explore Equipment</a></li>
+        </ul>
+        <div class="d-flex gap-2" id="authNavArea"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="mb-3">
+      <a href="/marketplace" class="text-decoration-none text-secondary fw-semibold">
+        <i class="bi bi-arrow-left me-1"></i> Back to Marketplace
+      </a>
+    </div>
+
+    <div id="detailContainer">
+      <div class="text-center py-5 text-secondary">
+        <div class="spinner-border text-terracotta mb-2" role="status"></div>
+        <div>Loading equipment details...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Report Modal -->
+  <div class="modal fade" id="reportModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content rounded-4" id="reportForm">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Report Equipment Listing</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold">Reason for report</label>
+          <textarea id="reportReason" class="form-control" rows="3" required minlength="5" placeholder="Describe the issue with this listing..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-danger">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    const equipmentId = window.location.pathname.split('/').pop();
+    let currentEquipment = null;
+
+    function computeDays(startStr, endStr) {
+      if (!startStr || !endStr) return 0;
+      const s = new Date(startStr + 'T00:00:00Z');
+      const e = new Date(endStr + 'T00:00:00Z');
+      const diff = Math.floor((e - s) / (1000 * 60 * 60 * 24)) + 1;
+      return diff > 0 ? diff : 0;
+    }
+
+    function updateCostSummary() {
+      if (!currentEquipment) return;
+      const start = document.getElementById('startDate')?.value;
+      const end = document.getElementById('endDate')?.value;
+      const qty = parseInt(document.getElementById('quantityInput')?.value || '1', 10) || 0;
+      const days = computeDays(start, end);
+      const daily = Number(currentEquipment.rental_price);
+      const total = days > 0 && qty > 0 ? daily * qty * days : 0;
+
+      const summaryEl = document.getElementById('costSummary');
+      if (!summaryEl) return;
+      if (days <= 0) {
+        summaryEl.innerHTML = `<span class="text-secondary small">Select valid start and end dates to calculate total rental cost.</span>`;
+      } else {
+        summaryEl.innerHTML = `
+          <div class="d-flex justify-content-between small mb-1">
+            <span>Daily Rate × Quantity × Duration</span>
+            <span>${HH.formatPeso(daily)} × ${qty} × ${days} day${days > 1 ? 's' : ''}</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-5 text-terracotta border-top pt-2">
+            <span>Total Rental Amount</span>
+            <span>${HH.formatPeso(total)}</span>
+          </div>
+        `;
+      }
+    }
+
+    async function loadDetail() {
+      const container = document.getElementById('detailContainer');
+      try {
+        const res = await HH.apiFetch(`/api/equipment/${equipmentId}`);
+        const item = res.data;
+        currentEquipment = item;
+        const user = HH.getUser();
+        const isUnavailable = item.available_quantity <= 0 || item.listing_status !== 'approved';
+        const today = new Date().toISOString().slice(0, 10);
+
+        const reservationsHtml = (item.upcoming_reservations || []).length
+          ? item.upcoming_reservations.map((r) => `
+              <tr>
+                <td>${HH.formatDate(r.start_date)} – ${HH.formatDate(r.end_date)}</td>
+                <td>${r.quantity} unit(s)</td>
+                <td>${HH.statusBadge(r.booking_status)}</td>
+              </tr>
+            `).join('')
+          : `<tr><td colspan="3" class="text-secondary text-center small">No upcoming reservations. All ${item.available_quantity} unit(s) open!</td></tr>`;
+
+        const reviewsHtml = (item.reviews || []).length
+          ? item.reviews.map((rev) => `
+              <div class="border-bottom pb-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong>${HH.escapeHtml(rev.host_name)}</strong>
+                  <span class="text-warning fw-bold"><i class="bi bi-star-fill me-1"></i>${rev.rating}/5</span>
+                </div>
+                <p class="mb-1 small">${HH.escapeHtml(rev.comment || 'No written comment.')}</p>
+                <small class="text-muted">${HH.formatDate(rev.created_at)}</small>
+              </div>
+            `).join('')
+          : `<p class="text-secondary small mb-0">No reviews yet for this equipment.</p>`;
+
+        let bookingPanelHtml = '';
+        if (isUnavailable) {
+          bookingPanelHtml = `
+            <div class="alert alert-secondary mb-0">
+              <i class="bi bi-exclamation-circle me-1"></i> This equipment is currently unavailable for booking.
+            </div>
+          `;
+        } else if (!user) {
+          bookingPanelHtml = `
+            <div class="alert alert-warning mb-3">
+              Please log in as a <strong>Host</strong> to submit a booking request.
+            </div>
+            <a href="/login" class="btn btn-terracotta w-100">Login to Book Equipment</a>
+          `;
+        } else if (user.role === 'lender' && user.id === item.lender_id) {
+          bookingPanelHtml = `
+            <div class="alert alert-info mb-0">
+              This is your own equipment listing. Manage it from your <a href="/lender/dashboard" class="fw-bold">Lender Dashboard</a>.
+            </div>
+          `;
+        } else if (user.role === 'lender') {
+          bookingPanelHtml = `
+            <div class="alert alert-warning mb-0">
+              You are logged in as a Lender. Switch to a Host account to submit rental requests.
+            </div>
+          `;
+        } else {
+          bookingPanelHtml = `
+            <form id="bookingForm" class="needs-validation">
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <label class="form-label small fw-semibold">Start Date *</label>
+                  <input type="date" id="startDate" class="form-control" min="${today}" required />
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-semibold">End Date *</label>
+                  <input type="date" id="endDate" class="form-control" min="${today}" required />
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Quantity (Max ${item.available_quantity}) *</label>
+                <input type="number" id="quantityInput" class="form-control" min="1" max="${item.available_quantity}" value="1" required />
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Event Type *</label>
+                <select id="eventType" class="form-select" required>
+                  <option value="">Select event type...</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Barangay Fiesta">Barangay Fiesta</option>
+                  <option value="Wedding Reception">Wedding Reception</option>
+                  <option value="Wake / Memorial">Wake / Memorial</option>
+                  <option value="School Activity">School Activity</option>
+                  <option value="Church Event">Church Event</option>
+                  <option value="Other Celebration">Other Celebration</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Event Location (Barangay / Street) *</label>
+                <input type="text" id="eventLocation" class="form-control" value="${HH.escapeHtml(user.barangay || '')}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Additional Instructions</label>
+                <textarea id="additionalInstructions" class="form-control" rows="2" placeholder="Delivery time, landmark, setup notes..."></textarea>
+              </div>
+              <div class="p-3 rounded-3 bg-cream border mb-3" id="costSummary">
+                <span class="text-secondary small">Select start and end dates to calculate total rental cost.</span>
+              </div>
+              <button type="submit" id="submitBookingBtn" class="btn btn-terracotta w-100 py-2">
+                <i class="bi bi-calendar-check me-1"></i> Submit Booking Request
+              </button>
+            </form>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="hh-card overflow-hidden mb-4">
+                <div class="equipment-img-wrap" style="height: 320px;">
+                  <img src="${HH.escapeHtml(item.image_url || '/images/equipment/default-equipment.svg')}" alt="${HH.escapeHtml(item.equipment_name)}" />
+                </div>
+                <div class="p-4">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="badge bg-light text-dark border">${HH.escapeHtml(item.category_name)}</span>
+                    <div>
+                      ${HH.statusBadge(item.listing_status)}
+                      <span class="badge bg-success-subtle text-success-emphasis border border-success ms-1">${item.available_quantity} total units</span>
+                    </div>
+                  </div>
+                  <h1 class="h3 fw-bold mb-2">${HH.escapeHtml(item.equipment_name)}</h1>
+                  <div class="d-flex flex-wrap gap-3 text-secondary small mb-3">
+                    <span><i class="bi bi-geo-alt me-1"></i>${HH.escapeHtml(item.barangay)}</span>
+                    <span><i class="bi bi-shop me-1"></i>${HH.escapeHtml(item.lender_name)}</span>
+                    ${item.lender_phone ? `<span><i class="bi bi-telephone me-1"></i>${HH.escapeHtml(item.lender_phone)}</span>` : ''}
+                  </div>
+                  <p class="mb-3">${HH.escapeHtml(item.description)}</p>
+                  <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <div>
+                      <span class="fs-3 fw-bold text-terracotta">${HH.formatPeso(item.rental_price)}</span>
+                      <span class="text-secondary">${HH.escapeHtml(item.price_unit)}</span>
+                    </div>
+                    ${user ? `<button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#reportModal"><i class="bi bi-flag me-1"></i> Report Listing</button>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="hh-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Upcoming Reserved Dates</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Dates</th><th>Reserved Qty</th><th>Status</th></tr></thead>
+                    <tbody>${reservationsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="hh-card p-4">
+                <h5 class="fw-bold mb-3">Host Reviews (${item.review_count})</h5>
+                ${reviewsHtml}
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="hh-card p-4 sticky-top" style="top: 84px;">
+                <h4 class="fw-bold mb-1">Request Rental Booking</h4>
+                <p class="small text-secondary mb-3">Calculate your total cost and send a request to the lender.</p>
+                ${bookingPanelHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        const bookingForm = document.getElementById('bookingForm');
+        if (bookingForm) {
+          ['startDate', 'endDate', 'quantityInput'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', updateCostSummary);
+          });
+
+          bookingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBookingBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Submitting...';
+
+            try {
+              await HH.apiFetch('/api/bookings', {
+                method: 'POST',
+                body: JSON.stringify({
+                  equipment_id: equipmentId,
+                  start_date: document.getElementById('startDate').value,
+                  end_date: document.getElementById('endDate').value,
+                  quantity: parseInt(document.getElementById('quantityInput').value, 10),
+                  event_type: document.getElementById('eventType').value,
+                  event_location: document.getElementById('eventLocation').value.trim(),
+                  additional_instructions: document.getElementById('additionalInstructions').value.trim(),
+                }),
+              });
+              HH.showToast('Booking request submitted! Redirecting to your dashboard...', 'success');
+              setTimeout(() => {
+                window.location.href = '/host/dashboard';
+              }, 1100);
+            } catch (err) {
+              HH.showToast(err.message, 'danger');
+              btn.disabled = false;
+              btn.innerHTML = '<i class="bi bi-calendar-check me-1"></i> Submit Booking Request';
+            }
+          });
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="alert alert-danger">${HH.escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    document.getElementById('reportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await HH.apiFetch('/api/reports', {
+          method: 'POST',
+          body: JSON.stringify({
+            entity_type: 'equipment',
+            entity_id: equipmentId,
+            reason: document.getElementById('reportReason').value.trim(),
+          }),
+        });
+        bootstrap.Modal.getInstance(document.getElementById('reportModal')).hide();
+        document.getElementById('reportForm').reset();
+        HH.showToast('Report submitted for admin review.');
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', loadDetail);
+  </script>
+</body>
+</html>

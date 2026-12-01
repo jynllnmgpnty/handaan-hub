@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <!-- Banderitas string -->
+  <path d="M8 10 Q40 24 72 10" stroke="#A69F95" stroke-width="2.5" fill="none"/>
+  <!-- Banderitas triangles -->
+  <polygon points="10,11 26,16 16,28" fill="#F4729B"/>
+  <polygon points="28,16 44,17 34,30" fill="#7CD6B4"/>
+  <polygon points="46,16 62,13 54,28" fill="#EBC351"/>
+  <polygon points="12,32 28,32 18,46" fill="#EBC351"/>
+  <!-- Hub nodes (mint) -->
+  <line x1="34" y1="54" x2="54" y2="42" stroke="#7CD6B4" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="34" y1="54" x2="54" y2="66" stroke="#7CD6B4" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="34" cy="54" r="6.5" fill="#7CD6B4"/>
+  <circle cx="56" cy="41" r="6.5" fill="#7CD6B4"/>
+  <circle cx="56" cy="67" r="6.5" fill="#7CD6B4"/>
+  <!-- Stylized H -->
+  <rect x="72" y="16" width="13" height="62" rx="4" fill="#F4729B"/>
+  <path d="M98 16 H111 V33 C111 40 105 45 98 45 Z" fill="#EBC351"/>
+  <path d="M72 56 C72 47 80 41 90 41 H111 V78 H98 V54 H85 V78 H72 Z" fill="#7CD6B4"/>
+</svg>

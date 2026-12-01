@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Handaan Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/images/handaan-hub-mark.svg" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <aside class="dashboard-sidebar p-3">
+      <a class="brand-mark mb-4" href="/">
+        <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub Logo" style="height: 34px; width: auto;" />
+        <span class="font-display fs-5">HANDAAN HUB</span>
+      </a>
+      <div class="small text-uppercase text-muted fw-bold px-2 mb-2">Admin Console</div>
+      <nav class="nav flex-column flex-grow-1" id="sidebarNav">
+        <a class="nav-link active" href="#" data-section="overview"><i class="bi bi-speedometer2"></i> Platform Overview</a>
+        <a class="nav-link" href="#" data-section="users"><i class="bi bi-people"></i> Users</a>
+        <a class="nav-link" href="#" data-section="equipment"><i class="bi bi-box-seam"></i> Equipment Approvals</a>
+        <a class="nav-link" href="#" data-section="bookings"><i class="bi bi-calendar-check"></i> All Bookings</a>
+        <a class="nav-link" href="#" data-section="payments"><i class="bi bi-cash-coin"></i> Payments</a>
+        <a class="nav-link" href="#" data-section="categories"><i class="bi bi-tags"></i> Categories</a>
+        <a class="nav-link" href="#" data-section="reports"><i class="bi bi-flag"></i> Reports</a>
+        <a class="nav-link" href="#" data-section="reviews"><i class="bi bi-star"></i> Reviews</a>
+        <a class="nav-link" href="#" data-section="audit"><i class="bi bi-shield-check"></i> Audit Logs</a>
+      </nav>
+      <button type="button" id="sidebarLogoutBtn" class="btn btn-outline-danger btn-sm w-100 mt-3">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="h5 fw-bold mb-0">Administrator Dashboard</h1>
+          <small class="text-secondary" id="welcomeText">Loading admin session...</small>
+        </div>
+        <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+          <i class="bi bi-list"></i>
+        </button>
+      </header>
+
+      <main class="p-4 flex-grow-1">
+        <!-- Overview -->
+        <section id="sec-overview" class="dash-section">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="small text-secondary fw-semibold">Total Users</div><div class="fs-3 fw-bold" id="sUsers">0</div></div></div>
+            <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="small text-secondary fw-semibold">Total Hosts</div><div class="fs-3 fw-bold text-primary" id="sHosts">0</div></div></div>
+            <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="small text-secondary fw-semibold">Total Lenders</div><div class="fs-3 fw-bold text-terracotta" id="sLenders">0</div></div></div>
+            <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="small text-secondary fw-semibold">Total Equipment</div><div class="fs-3 fw-bold" id="sEquipment">0</div></div></div>
+            <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="small text-secondary fw-semibold">Pending Approvals</div><div class="fs-3 fw-bold text-warning" id="sPendingEq">0</div></div></div>
+            <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="small text-secondary fw-semibold">Total Bookings</div><div class="fs-3 fw-bold" id="sBookings">0</div></div></div>
+            <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="small text-secondary fw-semibold">Pending Bookings</div><div class="fs-3 fw-bold text-warning" id="sPendingBk">0</div></div></div>
+            <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="small text-secondary fw-semibold">Completed Bookings</div><div class="fs-3 fw-bold text-success" id="sCompletedBk">0</div></div></div>
+            <div class="col-12"><div class="stat-card"><div class="small text-secondary fw-semibold">Recorded Rental Transactions</div><div class="fs-3 fw-bold text-terracotta" id="sTransactions">0</div></div></div>
+          </div>
+        </section>
+
+        <!-- Users -->
+        <section id="sec-users" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <div class="row g-2 align-items-center mb-3">
+              <div class="col-md-5"><h5 class="fw-bold mb-0">Manage Platform Users</h5></div>
+              <div class="col-md-4"><input type="text" id="userSearch" class="form-control form-control-sm" placeholder="Search name, email, barangay..." /></div>
+              <div class="col-md-3">
+                <select id="userRoleFilter" class="form-select form-select-sm">
+                  <option value="">All Roles</option>
+                  <option value="host">Hosts</option>
+                  <option value="lender">Lenders</option>
+                  <option value="admin">Admins</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Barangay</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Equipment -->
+        <section id="sec-equipment" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-3">All Equipment & Listing Approvals</h5>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Equipment</th><th>Lender</th><th>Category</th><th>Price</th><th>Status</th><th>Moderation</th></tr></thead>
+                <tbody id="equipmentBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bookings -->
+        <section id="sec-bookings" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-3">All Platform Bookings</h5>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Equipment</th><th>Host</th><th>Lender</th><th>Dates</th><th>Total</th><th>Status</th><th>Payment</th></tr></thead>
+                <tbody id="bookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Payments -->
+        <section id="sec-payments" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-3">Payment Transactions</h5>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Payer</th><th>Lender</th><th>Equipment</th><th>Method & Ref</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="paymentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="sec-categories" class="dash-section d-none">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="hh-card p-4">
+                <h5 class="fw-bold mb-3">Equipment Categories</h5>
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead><tr><th>ID</th><th>Category Name</th><th>Listings</th></tr></thead>
+                    <tbody id="categoriesBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="hh-card p-4">
+                <h5 class="fw-bold mb-3">Add New Category</h5>
+                <form id="categoryForm">
+                  <div class="mb-3"><label class="form-label small fw-semibold">Category Name *</label><input type="text" id="catName" class="form-control" required minlength="3" /></div>
+                  <div class="mb-3"><label class="form-label small fw-semibold">Description</label><textarea id="catDesc" class="form-control" rows="2"></textarea></div>
+                  <button type="submit" class="btn btn-terracotta">Create Category</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reports -->
+        <section id="sec-reports" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-3">Reported Listings & Transactions</h5>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Reporter</th><th>Target</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="reportsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reviews -->
+        <section id="sec-reviews" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-3">Platform Reviews</h5>
+            <div id="reviewsList"></div>
+          </div>
+        </section>
+
+        <!-- Audit Logs -->
+        <section id="sec-audit" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-3">Security & Activity Audit Logs</h5>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Entity</th></tr></thead>
+                <tbody id="auditBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header"><h5 class="offcanvas-title fw-bold">Admin Menu</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body d-flex flex-column gap-2">
+      <button class="btn btn-light text-start" onclick="switchSection('overview')" data-bs-dismiss="offcanvas">Overview</button>
+      <button class="btn btn-light text-start" onclick="switchSection('users')" data-bs-dismiss="offcanvas">Users</button>
+      <button class="btn btn-light text-start" onclick="switchSection('equipment')" data-bs-dismiss="offcanvas">Equipment</button>
+      <button class="btn btn-light text-start" onclick="switchSection('bookings')" data-bs-dismiss="offcanvas">Bookings</button>
+      <button class="btn btn-light text-start" onclick="switchSection('payments')" data-bs-dismiss="offcanvas">Payments</button>
+      <button class="btn btn-light text-start" onclick="switchSection('categories')" data-bs-dismiss="offcanvas">Categories</button>
+      <button class="btn btn-light text-start" onclick="switchSection('reports')" data-bs-dismiss="offcanvas">Reports</button>
+      <button class="btn btn-light text-start" onclick="switchSection('audit')" data-bs-dismiss="offcanvas">Audit Logs</button>
+      <button class="btn btn-outline-danger mt-auto" onclick="HH.logout()">Logout</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    let allUsers = [];
+
+    function switchSection(name) {
+      document.querySelectorAll('.dash-section').forEach((s) => s.classList.add('d-none'));
+      document.getElementById('sec-' + name).classList.remove('d-none');
+      document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach((l) => {
+        l.classList.toggle('active', l.dataset.section === name);
+      });
+    }
+
+    document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchSection(link.dataset.section);
+      });
+    });
+
+    document.getElementById('sidebarLogoutBtn').addEventListener('click', HH.logout);
+
+    function renderUsers() {
+      const q = document.getElementById('userSearch').value.trim().toLowerCase();
+      const r = document.getElementById('userRoleFilter').value;
+      const filtered = allUsers.filter((u) => {
+        const mr = !r || u.role === r;
+        const mq = !q || u.full_name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || u.barangay.toLowerCase().includes(q);
+        return mr && mq;
+      });
+      document.getElementById('usersBody').innerHTML = filtered.map((u) => `
+        <tr>
+          <td class="fw-semibold">${HH.escapeHtml(u.full_name)}</td>
+          <td>${HH.escapeHtml(u.email)}</td>
+          <td><span class="badge bg-light text-dark border text-uppercase">${HH.escapeHtml(u.role)}</span></td>
+          <td><small>${HH.escapeHtml(u.barangay)}</small></td>
+          <td>${HH.statusBadge(u.account_status)}</td>
+          <td>
+            ${u.role !== 'admin' ? `
+              <button class="btn btn-sm ${u.account_status === 'active' ? 'btn-outline-danger' : 'btn-outline-success'}"
+                onclick="setUserStatus('${u.id}','${u.account_status === 'active' ? 'suspended' : 'active'}')">
+                ${u.account_status === 'active' ? 'Suspend' : 'Activate'}
+              </button>
+            ` : '<small class="text-muted">Protected</small>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function setUserStatus(id, status) {
+      const ok = await HH.confirmAction('Update User Status', `Change this user's status to "${status}"?`, 'Confirm', 'btn-warning');
+      if (!ok) return;
+      try {
+        await HH.apiFetch(`/api/admin/users/${id}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ account_status: status }),
+        });
+        HH.showToast(`User ${status}.`);
+        await loadAdminData();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    async function moderateEquipment(id, status) {
+      try {
+        await HH.apiFetch(`/api/admin/equipment/${id}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ listing_status: status }),
+        });
+        HH.showToast(`Listing marked as ${status}.`);
+        await loadAdminData();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    async function verifyPayment(id, status) {
+      try {
+        await HH.apiFetch(`/api/payments/${id}/verify`, {
+          method: 'PATCH',
+          body: JSON.stringify({ payment_status: status }),
+        });
+        HH.showToast(`Payment ${status}.`);
+        await loadAdminData();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    async function resolveReport(id, status) {
+      try {
+        await HH.apiFetch(`/api/admin/reports/${id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status }),
+        });
+        HH.showToast(`Report marked as ${status}.`);
+        await loadAdminData();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    async function loadAdminData() {
+      const [statsRes, usersRes, eqRes, bkRes, payRes, catRes, repRes, revRes, audRes] = await Promise.all([
+        HH.apiFetch('/api/admin/stats'),
+        HH.apiFetch('/api/admin/users'),
+        HH.apiFetch('/api/equipment?all=true'),
+        HH.apiFetch('/api/bookings'),
+        HH.apiFetch('/api/payments'),
+        HH.apiFetch('/api/equipment/categories'),
+        HH.apiFetch('/api/admin/reports'),
+        HH.apiFetch('/api/reviews'),
+        HH.apiFetch('/api/admin/audit-logs'),
+      ]);
+
+      const s = statsRes.data;
+      document.getElementById('sUsers').textContent = s.total_users;
+      document.getElementById('sHosts').textContent = s.total_hosts;
+      document.getElementById('sLenders').textContent = s.total_lenders;
+      document.getElementById('sEquipment').textContent = s.total_equipment;
+      document.getElementById('sPendingEq').textContent = s.pending_approvals;
+      document.getElementById('sBookings').textContent = s.total_bookings;
+      document.getElementById('sPendingBk').textContent = s.pending_bookings;
+      document.getElementById('sCompletedBk').textContent = s.completed_bookings;
+      document.getElementById('sTransactions').textContent = `${s.total_transactions} (${HH.formatPeso(s.total_verified_amount)} verified)`;
+
+      allUsers = usersRes.data || [];
+      renderUsers();
+
+      document.getElementById('equipmentBody').innerHTML = (eqRes.data || []).map((e) => `
+        <tr>
+          <td><div class="fw-semibold">${HH.escapeHtml(e.equipment_name)}</div><small class="text-secondary">${HH.escapeHtml(e.barangay)}</small></td>
+          <td>${HH.escapeHtml(e.lender_name)}</td>
+          <td>${HH.escapeHtml(e.category_name)}</td>
+          <td>${HH.formatPeso(e.rental_price)}</td>
+          <td>${HH.statusBadge(e.listing_status)}</td>
+          <td>
+            <div class="d-flex flex-wrap gap-1">
+              ${e.listing_status !== 'approved' ? `<button class="btn btn-success btn-sm" onclick="moderateEquipment('${e.id}','approved')">Approve</button>` : ''}
+              ${e.listing_status !== 'rejected' ? `<button class="btn btn-outline-danger btn-sm" onclick="moderateEquipment('${e.id}','rejected')">Reject</button>` : ''}
+              ${e.listing_status !== 'inactive' ? `<button class="btn btn-outline-secondary btn-sm" onclick="moderateEquipment('${e.id}','inactive')">Deactivate</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('bookingsBody').innerHTML = (bkRes.data || []).map((b) => `
+        <tr>
+          <td class="fw-semibold">${HH.escapeHtml(b.equipment_name)}</td>
+          <td>${HH.escapeHtml(b.host_name)}</td>
+          <td>${HH.escapeHtml(b.lender_name)}</td>
+          <td><small>${HH.formatDate(b.start_date)} – ${HH.formatDate(b.end_date)}</small></td>
+          <td class="fw-semibold">${HH.formatPeso(b.total_amount)}</td>
+          <td>${HH.statusBadge(b.booking_status)}</td>
+          <td>${b.payment_status ? HH.statusBadge(b.payment_status) : HH.statusBadge('Unpaid')}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('paymentsBody').innerHTML = (payRes.data || []).map((p) => `
+        <tr>
+          <td>${HH.escapeHtml(p.payer_name)}</td>
+          <td>${HH.escapeHtml(p.lender_name)}</td>
+          <td>${HH.escapeHtml(p.equipment_name)}</td>
+          <td>${HH.escapeHtml(p.payment_method)} <br/><code>${HH.escapeHtml(p.reference_number || '—')}</code></td>
+          <td class="fw-bold">${HH.formatPeso(p.amount)}</td>
+          <td>${HH.statusBadge(p.payment_status)}</td>
+          <td>
+            ${p.payment_status === 'Pending Verification' ? `
+              <div class="d-flex gap-1">
+                <button class="btn btn-success btn-sm" onclick="verifyPayment('${p.id}','Verified')">Verify</button>
+                <button class="btn btn-outline-danger btn-sm" onclick="verifyPayment('${p.id}','Rejected')">Reject</button>
+              </div>
+            ` : '<small class="text-muted">—</small>'}
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('categoriesBody').innerHTML = (catRes.data || []).map((c) => `
+        <tr><td>${c.id}</td><td class="fw-semibold">${HH.escapeHtml(c.category_name)}</td><td>${c.equipment_count}</td></tr>
+      `).join('');
+
+      document.getElementById('reportsBody').innerHTML = (repRes.data || []).map((r) => `
+        <tr>
+          <td>${HH.escapeHtml(r.reporter_name)}</td>
+          <td><span class="badge bg-light text-dark border">${HH.escapeHtml(r.entity_type)}</span></td>
+          <td><small>${HH.escapeHtml(r.reason)}</small></td>
+          <td>${HH.statusBadge(r.status)}</td>
+          <td>
+            <div class="d-flex gap-1">
+              <button class="btn btn-outline-success btn-sm" onclick="resolveReport('${r.id}','resolved')">Resolve</button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="resolveReport('${r.id}','dismissed')">Dismiss</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="text-center text-secondary py-4">No reports submitted.</td></tr>`;
+
+      document.getElementById('reviewsList').innerHTML = (revRes.data || []).map((r) => `
+        <div class="border-bottom pb-2 mb-2">
+          <div class="d-flex justify-content-between"><strong>${HH.escapeHtml(r.host_name)} → ${HH.escapeHtml(r.equipment_name)}</strong><span class="text-warning fw-bold">${r.rating}/5 ★</span></div>
+          <p class="small mb-0">${HH.escapeHtml(r.comment || '')}</p>
+        </div>
+      `).join('') || `<p class="text-secondary small mb-0">No reviews yet.</p>`;
+
+      document.getElementById('auditBody').innerHTML = (audRes.data || []).map((a) => `
+        <tr>
+          <td><small>${HH.formatDate(a.created_at)}</small></td>
+          <td>${HH.escapeHtml(a.actor_name || 'System')} <small class="text-muted">(${HH.escapeHtml(a.actor_role || '—')})</small></td>
+          <td><code>${HH.escapeHtml(a.action)}</code></td>
+          <td><small>${HH.escapeHtml(a.entity_type)}</small></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('userSearch').addEventListener('input', renderUsers);
+    document.getElementById('userRoleFilter').addEventListener('change', renderUsers);
+
+    document.getElementById('categoryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await HH.apiFetch('/api/admin/categories', {
+          method: 'POST',
+          body: JSON.stringify({
+            category_name: document.getElementById('catName').value.trim(),
+            description: document.getElementById('catDesc').value.trim(),
+          }),
+        });
+        document.getElementById('categoryForm').reset();
+        HH.showToast('Category added.');
+        await loadAdminData();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = await HH.requireAuth(['admin']);
+      if (!user) return;
+      document.getElementById('welcomeText').textContent = `${user.full_name} • Platform Administrator`;
+      await loadAdminData();
+    });
+  </script>
+</body>
+</html>

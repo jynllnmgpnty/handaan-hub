@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "Handaan Hub REST API",
+    "description": "IT 412 Platform Technologies Final Project - Postman Collection for Handaan Hub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "equipmentId", "value": "44444444-4444-4444-8444-444444444401" },
+    { "key": "bookingId", "value": "" },
+    { "key": "paymentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Auth - Register Host",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Ana Mendoza\",\n  \"email\": \"ana.host@handaanhub.ph\",\n  \"password\": \"Handaan2026!\",\n  \"phone\": \"0917-555-1234\",\n  \"role\": \"host\",\n  \"barangay\": \"Brgy. Darasa, Tanauan City, Batangas\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "3. Auth - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.data && json.data.token) {",
+              "  pm.collectionVariables.set('token', json.data.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"maria.host@handaanhub.ph\",\n  \"password\": \"Handaan2026!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "4. Equipment - List All Approved",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/equipment?search=Chairs&sort=price_asc"
+      }
+    },
+    {
+      "name": "5. Equipment - Get Details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/equipment/{{equipmentId}}"
+      }
+    },
+    {
+      "name": "6. Equipment - Create Listing (Lender)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_name\": \"10-Seater Round Banquet Table\",\n  \"category_id\": 1,\n  \"description\": \"Clean round banquet table ideal for weddings and debuts.\",\n  \"rental_price\": 180,\n  \"available_quantity\": 12,\n  \"barangay\": \"Brgy. Sambat, Tanauan City, Batangas\"\n}"
+        },
+        "url": "{{baseUrl}}/api/equipment"
+      }
+    },
+    {
+      "name": "7. Bookings - Create Booking (Host)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.data && json.data.id) {",
+              "  pm.collectionVariables.set('bookingId', json.data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_id\": \"{{equipmentId}}\",\n  \"start_date\": \"2027-01-15\",\n  \"end_date\": \"2027-01-16\",\n  \"quantity\": 10,\n  \"event_type\": \"Birthday\",\n  \"event_location\": \"Brgy. Darasa, Tanauan City, Batangas\",\n  \"additional_instructions\": \"Deliver by 8:00 AM\"\n}"
+        },
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "8. Bookings - List My Bookings",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "9. Payments - Submit Payment (Host)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.data && json.data.id) {",
+              "  pm.collectionVariables.set('paymentId', json.data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"booking_id\": \"{{bookingId}}\",\n  \"payment_method\": \"GCash\",\n  \"reference_number\": \"GC-7788990011\"\n}"
+        },
+        "url": "{{baseUrl}}/api/payments"
+      }
+    },
+    {
+      "name": "10. Users - Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/users/profile"
+      }
+    }
+  ]
+}

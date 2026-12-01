@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lender Dashboard — Handaan Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/images/handaan-hub-mark.svg" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <aside class="dashboard-sidebar p-3">
+      <a class="brand-mark mb-4" href="/">
+        <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub Logo" style="height: 34px; width: auto;" />
+        <span class="font-display fs-5">HANDAAN HUB</span>
+      </a>
+      <div class="small text-uppercase text-muted fw-bold px-2 mb-2">Lender Menu</div>
+      <nav class="nav flex-column flex-grow-1" id="sidebarNav">
+        <a class="nav-link active" href="#" data-section="overview"><i class="bi bi-speedometer2"></i> Overview</a>
+        <a class="nav-link" href="#" data-section="equipment"><i class="bi bi-box-seam"></i> My Equipment</a>
+        <a class="nav-link" href="#" data-section="bookings"><i class="bi bi-inbox"></i> Booking Requests</a>
+        <a class="nav-link" href="#" data-section="payments"><i class="bi bi-cash-coin"></i> Payments</a>
+        <a class="nav-link" href="#" data-section="reviews"><i class="bi bi-star"></i> Reviews</a>
+        <a class="nav-link" href="#" data-section="notifications"><i class="bi bi-bell"></i> Notifications <span class="badge bg-danger ms-auto d-none" id="notifBadge">0</span></a>
+        <a class="nav-link" href="#" data-section="profile"><i class="bi bi-person-circle"></i> Profile</a>
+      </nav>
+      <button type="button" id="sidebarLogoutBtn" class="btn btn-outline-danger btn-sm w-100 mt-3">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="h5 fw-bold mb-0">Lender Dashboard</h1>
+          <small class="text-secondary" id="welcomeText">Loading account...</small>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-terracotta btn-sm" onclick="openEquipmentModal()">
+            <i class="bi bi-plus-lg me-1"></i> Add Equipment
+          </button>
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-4 flex-grow-1">
+        <!-- Overview -->
+        <section id="sec-overview" class="dash-section">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4 col-xl-3">
+              <div class="stat-card"><div class="small text-secondary fw-semibold">Total Listings</div><div class="fs-3 fw-bold" id="statListings">0</div></div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+              <div class="stat-card"><div class="small text-secondary fw-semibold">Active Listings</div><div class="fs-3 fw-bold text-success" id="statActiveListings">0</div></div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+              <div class="stat-card"><div class="small text-secondary fw-semibold">Pending Requests</div><div class="fs-3 fw-bold text-warning" id="statPendingReq">0</div></div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+              <div class="stat-card"><div class="small text-secondary fw-semibold">Approved</div><div class="fs-3 fw-bold text-info" id="statApprovedReq">0</div></div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-4">
+              <div class="stat-card"><div class="small text-secondary fw-semibold">Active Rentals</div><div class="fs-3 fw-bold text-primary" id="statActiveRentals">0</div></div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-4">
+              <div class="stat-card"><div class="small text-secondary fw-semibold">Completed Rentals</div><div class="fs-3 fw-bold text-success" id="statCompletedRentals">0</div></div>
+            </div>
+            <div class="col-12 col-md-12 col-xl-4">
+              <div class="stat-card"><div class="small text-secondary fw-semibold">Estimated Earnings (Completed)</div><div class="fs-3 fw-bold text-terracotta" id="statEarnings">₱0.00</div></div>
+            </div>
+          </div>
+
+          <div class="hh-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Recent Incoming Requests</h5>
+              <button class="btn btn-outline-terracotta btn-sm" onclick="switchSection('bookings')">Manage All Requests</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Host</th><th>Equipment</th><th>Dates & Qty</th><th>Total</th><th>Status</th></tr></thead>
+                <tbody id="recentRequestsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- My Equipment -->
+        <section id="sec-equipment" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">My Equipment Listings</h5>
+              <button class="btn btn-terracotta btn-sm" onclick="openEquipmentModal()">+ Add Listing</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Equipment</th><th>Category</th><th>Price / Day</th><th>Qty</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="equipmentBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bookings -->
+        <section id="sec-bookings" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <div class="row g-2 align-items-center mb-3">
+              <div class="col-md-5"><h5 class="fw-bold mb-0">Incoming Rental Requests</h5></div>
+              <div class="col-md-4"><input type="text" id="bookingSearch" class="form-control form-control-sm" placeholder="Search equipment or event..." /></div>
+              <div class="col-md-3">
+                <select id="bookingStatusFilter" class="form-select form-select-sm">
+                  <option value="">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Awaiting Payment">Awaiting Payment</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Ready for Pickup">Ready for Pickup</option>
+                  <option value="Out for Delivery">Out for Delivery</option>
+                  <option value="Active Rental">Active Rental</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Host & Event</th><th>Equipment</th><th>Dates & Qty</th><th>Total</th><th>Status</th><th>Payment</th><th>Actions</th></tr></thead>
+                <tbody id="bookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Payments -->
+        <section id="sec-payments" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-3">Payment Verification</h5>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Payer</th><th>Equipment</th><th>Method & Ref</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="paymentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reviews -->
+        <section id="sec-reviews" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <h5 class="fw-bold mb-3">Customer Reviews</h5>
+            <div id="reviewsList"></div>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section id="sec-notifications" class="dash-section d-none">
+          <div class="hh-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Notifications</h5>
+              <button class="btn btn-outline-secondary btn-sm" id="markAllReadBtn">Mark All Read</button>
+            </div>
+            <div id="notificationsList"></div>
+          </div>
+        </section>
+
+        <!-- Profile -->
+        <section id="sec-profile" class="dash-section d-none">
+          <div class="hh-card p-4" style="max-width: 640px;">
+            <h5 class="fw-bold mb-3">Lender Profile</h5>
+            <form id="profileForm">
+              <div class="mb-3"><label class="form-label small fw-semibold">Full / Business Name</label><input type="text" id="profName" class="form-control" required /></div>
+              <div class="mb-3"><label class="form-label small fw-semibold">Email</label><input type="email" id="profEmail" class="form-control" disabled /></div>
+              <div class="mb-3"><label class="form-label small fw-semibold">Phone</label><input type="text" id="profPhone" class="form-control" /></div>
+              <div class="mb-3"><label class="form-label small fw-semibold">Barangay / Location</label><input type="text" id="profBarangay" class="form-control" required /></div>
+              <button type="submit" class="btn btn-terracotta">Save Profile</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header"><h5 class="offcanvas-title fw-bold">Lender Menu</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body d-flex flex-column gap-2">
+      <button class="btn btn-light text-start" onclick="switchSection('overview')" data-bs-dismiss="offcanvas">Overview</button>
+      <button class="btn btn-light text-start" onclick="switchSection('equipment')" data-bs-dismiss="offcanvas">My Equipment</button>
+      <button class="btn btn-light text-start" onclick="switchSection('bookings')" data-bs-dismiss="offcanvas">Booking Requests</button>
+      <button class="btn btn-light text-start" onclick="switchSection('payments')" data-bs-dismiss="offcanvas">Payments</button>
+      <button class="btn btn-light text-start" onclick="switchSection('reviews')" data-bs-dismiss="offcanvas">Reviews</button>
+      <button class="btn btn-light text-start" onclick="switchSection('notifications')" data-bs-dismiss="offcanvas">Notifications</button>
+      <button class="btn btn-light text-start" onclick="switchSection('profile')" data-bs-dismiss="offcanvas">Profile</button>
+      <button class="btn btn-outline-danger mt-auto" onclick="HH.logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Add/Edit Equipment Modal -->
+  <div class="modal fade" id="equipmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <form class="modal-content rounded-4" id="equipmentForm">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="eqModalTitle">Add Equipment Listing</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="eqId" />
+          <div class="row g-3">
+            <div class="col-md-7">
+              <label class="form-label small fw-semibold">Equipment Name *</label>
+              <input type="text" id="eqName" class="form-control" required minlength="3" />
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold">Category *</label>
+              <select id="eqCategory" class="form-select" required></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Description *</label>
+              <textarea id="eqDesc" class="form-control" rows="3" required minlength="10"></textarea>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Daily Rental Price (₱) *</label>
+              <input type="number" id="eqPrice" class="form-control" step="0.01" min="1" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Available Quantity *</label>
+              <input type="number" id="eqQty" class="form-control" min="0" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Barangay / Location *</label>
+              <input type="text" id="eqBarangay" class="form-control" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Equipment Image (JPEG/PNG/WEBP, max 5MB)</label>
+              <input type="file" id="eqImage" class="form-control" accept="image/*" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-terracotta">Save Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    let currentUser = null;
+    let myEquipment = [];
+    let myBookings = [];
+
+    function switchSection(name) {
+      document.querySelectorAll('.dash-section').forEach((s) => s.classList.add('d-none'));
+      document.getElementById('sec-' + name).classList.remove('d-none');
+      document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach((l) => {
+        l.classList.toggle('active', l.dataset.section === name);
+      });
+    }
+
+    document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchSection(link.dataset.section);
+      });
+    });
+
+    document.getElementById('sidebarLogoutBtn').addEventListener('click', HH.logout);
+
+    async function loadCategoriesDropdown() {
+      const res = await HH.apiFetch('/api/equipment/categories');
+      const sel = document.getElementById('eqCategory');
+      sel.innerHTML = (res.data || []).map((c) => `<option value="${c.id}">${HH.escapeHtml(c.category_name)}</option>`).join('');
+    }
+
+    function openEquipmentModal(id = null) {
+      document.getElementById('equipmentForm').reset();
+      document.getElementById('eqId').value = id || '';
+      if (id) {
+        const item = myEquipment.find((x) => x.id === id);
+        if (!item) return;
+        document.getElementById('eqModalTitle').textContent = 'Edit Equipment Listing';
+        document.getElementById('eqName').value = item.equipment_name;
+        document.getElementById('eqCategory').value = item.category_id;
+        document.getElementById('eqDesc').value = item.description;
+        document.getElementById('eqPrice').value = item.rental_price;
+        document.getElementById('eqQty').value = item.available_quantity;
+        document.getElementById('eqBarangay').value = item.barangay;
+      } else {
+        document.getElementById('eqModalTitle').textContent = 'Add Equipment Listing';
+        document.getElementById('eqBarangay').value = currentUser?.barangay || '';
+      }
+      new bootstrap.Modal(document.getElementById('equipmentModal')).show();
+    }
+
+    async function toggleEquipmentActive(id, currentStatus) {
+      const next = currentStatus === 'inactive' ? 'approved' : 'inactive';
+      const label = next === 'inactive' ? 'Deactivate' : 'Reactivate';
+      const ok = await HH.confirmAction(`${label} Listing`, `Are you sure you want to ${label.toLowerCase()} this listing?`, label, 'btn-warning');
+      if (!ok) return;
+      try {
+        await HH.apiFetch(`/api/equipment/${id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ listing_status: next }),
+        });
+        HH.showToast(`Listing ${next === 'inactive' ? 'deactivated' : 'reactivated'}.`);
+        await loadAll();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    async function changeBookingStatus(id, nextStatus) {
+      if (nextStatus === 'Rejected') {
+        const ok = await HH.confirmAction('Reject Booking', 'Are you sure you want to reject this booking request?', 'Reject');
+        if (!ok) return;
+      }
+      try {
+        await HH.apiFetch(`/api/bookings/${id}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ booking_status: nextStatus }),
+        });
+        HH.showToast(`Booking updated to ${nextStatus}.`);
+        await loadAll();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    async function verifyPayment(id, paymentStatus) {
+      try {
+        await HH.apiFetch(`/api/payments/${id}/verify`, {
+          method: 'PATCH',
+          body: JSON.stringify({ payment_status: paymentStatus }),
+        });
+        HH.showToast(`Payment marked as ${paymentStatus}.`);
+        await loadAll();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    function renderBookings() {
+      const search = document.getElementById('bookingSearch').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('bookingStatusFilter').value;
+
+      const filtered = myBookings.filter((b) => {
+        const ms = !statusFilter || b.booking_status === statusFilter;
+        const mq = !search || b.equipment_name.toLowerCase().includes(search) || b.event_type.toLowerCase().includes(search) || b.host_name.toLowerCase().includes(search);
+        return ms && mq;
+      });
+
+      document.getElementById('recentRequestsBody').innerHTML = myBookings.slice(0, 5).map((b) => `
+        <tr>
+          <td><div class="fw-semibold">${HH.escapeHtml(b.host_name)}</div><small class="text-secondary">${HH.escapeHtml(b.event_type)}</small></td>
+          <td>${HH.escapeHtml(b.equipment_name)}</td>
+          <td><small>${HH.formatDate(b.start_date)} – ${HH.formatDate(b.end_date)} (${b.quantity}x)</small></td>
+          <td class="fw-semibold">${HH.formatPeso(b.total_amount)}</td>
+          <td>${HH.statusBadge(b.booking_status)}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="text-center text-secondary py-4">No booking requests yet.</td></tr>`;
+
+      document.getElementById('bookingsBody').innerHTML = filtered.map((b) => {
+        const actions = [];
+        if (b.booking_status === 'Pending') {
+          actions.push(`<button class="btn btn-success btn-sm" onclick="changeBookingStatus('${b.id}','Approved')">Approve</button>`);
+          actions.push(`<button class="btn btn-outline-danger btn-sm" onclick="changeBookingStatus('${b.id}','Rejected')">Reject</button>`);
+        } else if (['Approved', 'Awaiting Payment'].includes(b.booking_status)) {
+          actions.push(`<button class="btn btn-primary btn-sm" onclick="changeBookingStatus('${b.id}','Confirmed')">Confirm</button>`);
+        } else if (b.booking_status === 'Confirmed') {
+          actions.push(`<button class="btn btn-info btn-sm text-dark" onclick="changeBookingStatus('${b.id}','Ready for Pickup')">Ready Pickup</button>`);
+          actions.push(`<button class="btn btn-info btn-sm text-dark" onclick="changeBookingStatus('${b.id}','Out for Delivery')">Out Delivery</button>`);
+          actions.push(`<button class="btn btn-success btn-sm" onclick="changeBookingStatus('${b.id}','Active Rental')">Start Rental</button>`);
+        } else if (['Ready for Pickup', 'Out for Delivery'].includes(b.booking_status)) {
+          actions.push(`<button class="btn btn-success btn-sm" onclick="changeBookingStatus('${b.id}','Active Rental')">Mark Active</button>`);
+          actions.push(`<button class="btn btn-dark btn-sm" onclick="changeBookingStatus('${b.id}','Completed')">Complete</button>`);
+        } else if (b.booking_status === 'Active Rental') {
+          actions.push(`<button class="btn btn-dark btn-sm" onclick="changeBookingStatus('${b.id}','Completed')">Mark Completed</button>`);
+        }
+
+        return `
+          <tr>
+            <td><div class="fw-semibold">${HH.escapeHtml(b.host_name)}</div><small class="text-secondary">${HH.escapeHtml(b.event_type)} • ${HH.escapeHtml(b.event_location)}</small></td>
+            <td>${HH.escapeHtml(b.equipment_name)}</td>
+            <td><div class="small">${HH.formatDate(b.start_date)} – ${HH.formatDate(b.end_date)}</div><small class="text-secondary">${b.quantity} unit(s)</small></td>
+            <td class="fw-bold text-terracotta">${HH.formatPeso(b.total_amount)}</td>
+            <td>${HH.statusBadge(b.booking_status)}</td>
+            <td>${b.payment_status ? HH.statusBadge(b.payment_status) : HH.statusBadge('Unpaid')}</td>
+            <td><div class="d-flex flex-wrap gap-1">${actions.join('')}</div></td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="7" class="text-center text-secondary py-4">No matching requests.</td></tr>`;
+    }
+
+    async function loadAll() {
+      const [eqRes, bkRes, payRes, revRes, notifRes] = await Promise.all([
+        HH.apiFetch('/api/equipment?mine=true'),
+        HH.apiFetch('/api/bookings'),
+        HH.apiFetch('/api/payments'),
+        HH.apiFetch(`/api/reviews?lender_id=${currentUser.id}`),
+        HH.apiFetch('/api/notifications'),
+      ]);
+
+      myEquipment = eqRes.data || [];
+      myBookings = bkRes.data || [];
+
+      document.getElementById('statListings').textContent = myEquipment.length;
+      document.getElementById('statActiveListings').textContent = myEquipment.filter((e) => e.listing_status === 'approved').length;
+      document.getElementById('statPendingReq').textContent = myBookings.filter((b) => b.booking_status === 'Pending').length;
+      document.getElementById('statApprovedReq').textContent = myBookings.filter((b) => ['Approved', 'Awaiting Payment', 'Confirmed'].includes(b.booking_status)).length;
+      document.getElementById('statActiveRentals').textContent = myBookings.filter((b) => ['Ready for Pickup', 'Out for Delivery', 'Active Rental'].includes(b.booking_status)).length;
+      const completed = myBookings.filter((b) => b.booking_status === 'Completed');
+      document.getElementById('statCompletedRentals').textContent = completed.length;
+      const earnings = completed.reduce((sum, b) => sum + Number(b.total_amount || 0), 0);
+      document.getElementById('statEarnings').textContent = HH.formatPeso(earnings);
+
+      document.getElementById('equipmentBody').innerHTML = myEquipment.map((e) => `
+        <tr>
+          <td><div class="fw-semibold">${HH.escapeHtml(e.equipment_name)}</div><small class="text-secondary">${HH.escapeHtml(e.barangay)}</small></td>
+          <td>${HH.escapeHtml(e.category_name)}</td>
+          <td class="fw-semibold">${HH.formatPeso(e.rental_price)}</td>
+          <td>${e.available_quantity}</td>
+          <td>${HH.statusBadge(e.listing_status)}</td>
+          <td>
+            <div class="d-flex gap-1">
+              <button class="btn btn-outline-primary btn-sm" onclick="openEquipmentModal('${e.id}')">Edit</button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="toggleEquipmentActive('${e.id}','${e.listing_status}')">${e.listing_status === 'inactive' ? 'Activate' : 'Deactivate'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="6" class="text-center text-secondary py-4">No equipment listings yet. Click "Add Equipment" to start!</td></tr>`;
+
+      renderBookings();
+
+      const payments = payRes.data || [];
+      document.getElementById('paymentsBody').innerHTML = payments.map((p) => `
+        <tr>
+          <td class="fw-semibold">${HH.escapeHtml(p.payer_name)}</td>
+          <td>${HH.escapeHtml(p.equipment_name)}</td>
+          <td>${HH.escapeHtml(p.payment_method)} <br/><code>${HH.escapeHtml(p.reference_number || '—')}</code></td>
+          <td class="fw-bold">${HH.formatPeso(p.amount)}</td>
+          <td>${HH.statusBadge(p.payment_status)}</td>
+          <td>
+            ${p.payment_status === 'Pending Verification' ? `
+              <div class="d-flex gap-1">
+                <button class="btn btn-success btn-sm" onclick="verifyPayment('${p.id}','Verified')">Verify</button>
+                <button class="btn btn-outline-danger btn-sm" onclick="verifyPayment('${p.id}','Rejected')">Reject</button>
+              </div>
+            ` : '<small class="text-muted">—</small>'}
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="6" class="text-center text-secondary py-4">No payments yet.</td></tr>`;
+
+      const reviews = revRes.data || [];
+      document.getElementById('reviewsList').innerHTML = reviews.map((r) => `
+        <div class="border-bottom pb-3 mb-3">
+          <div class="d-flex justify-content-between"><strong>${HH.escapeHtml(r.host_name)} — ${HH.escapeHtml(r.equipment_name)}</strong><span class="text-warning fw-bold"><i class="bi bi-star-fill me-1"></i>${r.rating}/5</span></div>
+          <p class="small mb-1">${HH.escapeHtml(r.comment || 'No comment.')}</p>
+          <small class="text-muted">${HH.formatDate(r.created_at)}</small>
+        </div>
+      `).join('') || `<p class="text-secondary small mb-0">No customer reviews yet.</p>`;
+
+      const notifs = notifRes.data || [];
+      const unread = notifs.filter((n) => !n.is_read).length;
+      const badge = document.getElementById('notifBadge');
+      badge.textContent = unread;
+      badge.classList.toggle('d-none', unread === 0);
+      document.getElementById('notificationsList').innerHTML = notifs.map((n) => `
+        <div class="p-3 border rounded-3 mb-2 ${n.is_read ? 'bg-white' : 'bg-cream border-warning'}">
+          <div class="d-flex justify-content-between"><strong>${HH.escapeHtml(n.title)}</strong><small class="text-muted">${HH.formatDate(n.created_at)}</small></div>
+          <p class="small mb-0 text-secondary">${HH.escapeHtml(n.message)}</p>
+        </div>
+      `).join('') || `<p class="text-secondary small mb-0">No notifications.</p>`;
+    }
+
+    document.getElementById('equipmentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('eqId').value;
+      const fd = new FormData();
+      fd.append('equipment_name', document.getElementById('eqName').value.trim());
+      fd.append('category_id', document.getElementById('eqCategory').value);
+      fd.append('description', document.getElementById('eqDesc').value.trim());
+      fd.append('rental_price', document.getElementById('eqPrice').value);
+      fd.append('available_quantity', document.getElementById('eqQty').value);
+      fd.append('barangay', document.getElementById('eqBarangay').value.trim());
+      const file = document.getElementById('eqImage').files[0];
+      if (file) fd.append('image', file);
+
+      try {
+        const res = await HH.apiFetch(id ? `/api/equipment/${id}` : '/api/equipment', {
+          method: id ? 'PATCH' : 'POST',
+          body: fd,
+        });
+        bootstrap.Modal.getInstance(document.getElementById('equipmentModal')).hide();
+        HH.showToast(res.message);
+        await loadAll();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    });
+
+    document.getElementById('bookingSearch').addEventListener('input', renderBookings);
+    document.getElementById('bookingStatusFilter').addEventListener('change', renderBookings);
+
+    document.getElementById('markAllReadBtn').addEventListener('click', async () => {
+      await HH.apiFetch('/api/notifications/read-all', { method: 'PATCH' });
+      await loadAll();
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await HH.apiFetch('/api/users/profile', {
+          method: 'PATCH',
+          body: JSON.stringify({
+            full_name: document.getElementById('profName').value.trim(),
+            phone: document.getElementById('profPhone').value.trim(),
+            barangay: document.getElementById('profBarangay').value.trim(),
+          }),
+        });
+        currentUser = res.data;
+        HH.setSession(res.data, HH.getToken());
+        document.getElementById('welcomeText').textContent = `${res.data.full_name} • ${res.data.barangay}`;
+        HH.showToast('Profile updated.');
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      currentUser = await HH.requireAuth(['lender', 'admin']);
+      if (!currentUser) return;
+      document.getElementById('welcomeText').textContent = `${currentUser.full_name} • ${currentUser.barangay}`;
+      document.getElementById('profName').value = currentUser.full_name || '';
+      document.getElementById('profEmail').value = currentUser.email || '';
+      document.getElementById('profPhone').value = currentUser.phone || '';
+      document.getElementById('profBarangay').value = currentUser.barangay || '';
+      await loadCategoriesDropdown();
+      await loadAll();
+    });
+  </script>
+</body>
+</html>
