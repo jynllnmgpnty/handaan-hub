@@ -49,33 +49,35 @@
 
   function statusBadge(status) {
     const map = {
-      Pending: 'bg-warning text-dark',
-      Approved: 'bg-info text-dark',
-      'Awaiting Payment': 'bg-warning-subtle text-warning-emphasis border border-warning',
-      Confirmed: 'bg-primary',
-      'Ready for Pickup': 'bg-info text-dark',
-      'Out for Delivery': 'bg-info text-dark',
-      'Active Rental': 'bg-success',
-      Completed: 'bg-success-subtle text-success-emphasis border border-success',
-      Rejected: 'bg-danger',
-      Cancelled: 'bg-secondary',
-      Unpaid: 'bg-secondary',
-      'Pending Verification': 'bg-warning text-dark',
-      Verified: 'bg-success',
-      Refunded: 'bg-dark',
-      approved: 'bg-success',
-      pending: 'bg-warning text-dark',
-      rejected: 'bg-danger',
-      inactive: 'bg-secondary',
-      active: 'bg-success',
-      suspended: 'bg-danger',
-      open: 'bg-warning text-dark',
-      reviewed: 'bg-info text-dark',
-      resolved: 'bg-success',
-      dismissed: 'bg-secondary',
+      Pending: 'amber',
+      Approved: 'blue',
+      'Awaiting Payment': 'amber',
+      Confirmed: 'indigo',
+      'Ready for Pickup': 'cyan',
+      'Out for Delivery': 'cyan',
+      'Active Rental': 'pink',
+      Completed: 'green',
+      Rejected: 'red',
+      Cancelled: 'gray',
+      Unpaid: 'gray',
+      'Pending Verification': 'amber',
+      Verified: 'green',
+      Refunded: 'gray',
+      approved: 'green',
+      pending: 'amber',
+      rejected: 'red',
+      inactive: 'gray',
+      active: 'green',
+      suspended: 'red',
+      open: 'amber',
+      reviewed: 'blue',
+      resolved: 'green',
+      dismissed: 'gray',
     };
-    const cls = map[status] || 'bg-secondary';
-    return `<span class="badge rounded-pill ${cls}">${escapeHtml(status)}</span>`;
+    const tone = map[status] || 'gray';
+    const raw = String(status || '');
+    const label = raw.charAt(0).toUpperCase() + raw.slice(1);
+    return `<span class="hh-pill hh-pill-${tone}"><span class="hh-pill-dot"></span>${escapeHtml(label)}</span>`;
   }
 
   async function apiFetch(url, options = {}) {
@@ -162,7 +164,7 @@
               </div>
               <div class="modal-body text-secondary" id="hhConfirmMessage"></div>
               <div class="modal-footer border-0 pt-0">
-                <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="d-btn d-btn-ghost d-btn-lg" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn rounded-3" id="hhConfirmOkBtn"></button>
               </div>
             </div>
@@ -263,15 +265,16 @@
     }
   }
 
-  function avatarHtml(name) {
-    const colors = ['#3b82f6', '#f4729b', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+  function avatarHtml(name, size = '') {
+    const colors = ['#3b82f6', '#f4729b', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
     const str = String(name || 'U').trim();
     const parts = str.split(/\s+/);
     const initials = (parts[0]?.[0] || 'U') + (parts[1]?.[0] || '');
     let hash = 0;
     for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
     const bg = colors[Math.abs(hash) % colors.length];
-    return `<span class="dash-avatar" style="background:${bg};">${escapeHtml(initials.toUpperCase())}</span>`;
+    const sizeCls = size ? ` dash-avatar-${size}` : '';
+    return `<span class="dash-avatar${sizeCls}" style="background:${bg};">${escapeHtml(initials.toUpperCase())}</span>`;
   }
 
   function renderAreaChart(containerId, points = [], labels = []) {

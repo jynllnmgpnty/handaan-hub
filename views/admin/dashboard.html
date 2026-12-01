@@ -11,450 +11,666 @@
 </head>
 <body class="dash-body">
   <div class="dashboard-wrapper">
-    <!-- Sleek Sidebar -->
-    <aside class="dash-sidebar-v2">
-      <a class="brand-mark mb-3 px-2" href="/">
-        <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub Logo" style="height: 30px; width: auto;" />
-        <span class="font-display fs-5">HANDAAN HUB</span>
-      </a>
+    <!-- ============================== SIDEBAR ============================== -->
+    <aside class="dash-sidebar">
+      <div class="offcanvas-lg offcanvas-start dash-sidebar-inner" tabindex="-1" id="dashSidebar">
+        <div class="offcanvas-header">
+          <a class="brand-mark" href="/">
+            <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub" style="height: 28px; width: auto;" />
+            <span class="font-display fs-5">HANDAAN HUB</span>
+          </a>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+          <a class="brand-mark d-none d-lg-flex mb-3 px-2" href="/">
+            <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub" style="height: 30px; width: auto;" />
+            <span class="font-display fs-5">HANDAAN HUB</span>
+          </a>
+          <span class="dash-role-tag"><i class="bi bi-shield-check"></i> Admin Console</span>
 
-      <nav class="nav flex-column flex-grow-1" id="sidebarNav">
-        <div class="dash-nav-group">Overview</div>
-        <a class="nav-link active" href="#" data-section="overview"><i class="bi bi-house-door"></i> Platform Overview</a>
-        <a class="nav-link" href="#" data-section="bookings"><i class="bi bi-calendar-check"></i> All Bookings <span class="dash-nav-badge" id="navBookingsCount">0</span></a>
+          <nav class="dash-nav flex-grow-1">
+            <div class="dash-nav-group">Overview</div>
+            <a href="#overview" class="nav-link" data-section="overview"><i class="bi bi-grid-1x2"></i> Platform Overview</a>
+            <a href="#bookings" class="nav-link" data-section="bookings"><i class="bi bi-calendar-check"></i> All Bookings <span class="dash-nav-badge" id="navBookings">0</span></a>
 
-        <div class="dash-nav-group">Management</div>
-        <a class="nav-link" href="#" data-section="users"><i class="bi bi-people"></i> Users <span class="dash-nav-badge" id="navUsersCount">0</span></a>
-        <a class="nav-link" href="#" data-section="equipment"><i class="bi bi-box-seam"></i> Equipment Approvals <span class="dash-nav-badge" id="navPendingEqCount">0</span></a>
-        <a class="nav-link" href="#" data-section="categories"><i class="bi bi-tags"></i> Categories</a>
-        <a class="nav-link" href="#" data-section="reports"><i class="bi bi-flag"></i> Reports</a>
-        <a class="nav-link" href="#" data-section="reviews"><i class="bi bi-star"></i> Reviews</a>
+            <div class="dash-nav-group">Management</div>
+            <a href="#users" class="nav-link" data-section="users"><i class="bi bi-people"></i> Users <span class="dash-nav-badge" id="navUsers">0</span></a>
+            <a href="#equipment" class="nav-link" data-section="equipment"><i class="bi bi-box-seam"></i> Equipment Approvals <span class="dash-nav-badge dash-nav-badge-accent d-none" id="navPendingEq">0</span></a>
+            <a href="#categories" class="nav-link" data-section="categories"><i class="bi bi-tags"></i> Categories</a>
+            <a href="#reports" class="nav-link" data-section="reports"><i class="bi bi-flag"></i> Reports <span class="dash-nav-badge dash-nav-badge-accent d-none" id="navReports">0</span></a>
+            <a href="#reviews" class="nav-link" data-section="reviews"><i class="bi bi-star"></i> Reviews</a>
 
-        <div class="dash-nav-group">Finance &amp; Trust</div>
-        <a class="nav-link" href="#" data-section="payments"><i class="bi bi-credit-card"></i> Payments</a>
-        <a class="nav-link" href="#" data-section="audit"><i class="bi bi-shield-check"></i> Audit Logs</a>
-      </nav>
+            <div class="dash-nav-group">Finance &amp; Trust</div>
+            <a href="#payments" class="nav-link" data-section="payments"><i class="bi bi-credit-card-2-front"></i> Payments <span class="dash-nav-badge dash-nav-badge-accent d-none" id="navPayPending">0</span></a>
+            <a href="#audit" class="nav-link" data-section="audit"><i class="bi bi-journal-text"></i> Audit Logs</a>
+          </nav>
 
-      <!-- Pinned User Card -->
-      <div class="dash-user-card mt-3 mb-2 d-flex align-items-center gap-2">
-        <div id="sidebarAvatar"></div>
-        <div class="min-w-0">
-          <div class="fw-semibold small text-truncate text-white" id="sidebarUserName">Admin</div>
-          <div class="text-secondary" style="font-size: 0.72rem;">Platform Administrator</div>
+          <div class="dash-user-card">
+            <span id="sidebarAvatar"></span>
+            <div class="min-w-0 flex-grow-1">
+              <div class="dash-user-name text-truncate" id="sidebarUserName">Loading…</div>
+              <div class="dash-user-role" id="sidebarUserRole">Platform Administrator</div>
+            </div>
+            <button type="button" class="dash-icon-btn" id="sidebarLogoutBtn" title="Logout"><i class="bi bi-box-arrow-right"></i></button>
+          </div>
         </div>
       </div>
-      <button type="button" id="sidebarLogoutBtn" class="btn btn-outline-secondary btn-sm w-100 rounded-3">
-        <i class="bi bi-box-arrow-right me-1"></i> Logout
-      </button>
     </aside>
 
-    <!-- Main -->
-    <div class="dashboard-main">
-      <header class="dash-topbar d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <div>
-          <h1 class="h5 fw-bold mb-0 text-white">Administrator Dashboard</h1>
-          <small class="text-secondary" id="welcomeText">Loading admin session...</small>
+    <!-- ============================== MAIN ============================== -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <button class="dash-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar" title="Menu"><i class="bi bi-list"></i></button>
+        <div class="min-w-0 flex-grow-1">
+          <h1 class="dash-page-title text-truncate" id="pageTitle">Platform Overview</h1>
+          <p class="dash-page-sub text-truncate" id="pageSubtitle"></p>
         </div>
         <div class="d-flex align-items-center gap-2">
-          <span class="dash-sync-pill"><span class="dash-sync-dot"></span> Syncing</span>
-          <div class="dash-search-wrap d-none d-md-block">
-            <i class="bi bi-search"></i>
-            <input type="text" id="globalQuickSearch" class="form-control form-control-sm rounded-3" placeholder="Quick search..." style="width: 190px;" />
-          </div>
-          <button type="button" class="btn dash-cta-btn" onclick="switchSection('equipment')" id="reviewPendingBtn">
-            Review Pending (0)
-          </button>
-          <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
-            <i class="bi bi-list"></i>
+          <span class="dash-sync-pill d-none d-md-inline-flex"><span class="dash-sync-dot"></span> Live Sync</span>
+          <button type="button" class="d-btn d-btn-primary d-btn-lg" data-section="equipment" id="reviewPendingBtn">
+            <i class="bi bi-check2-square"></i> <span class="d-none d-sm-inline">Review Pending (0)</span>
           </button>
         </div>
       </header>
 
-      <main class="p-4 flex-grow-1">
-        <!-- Overview -->
-        <section id="sec-overview" class="dash-section">
-          <div class="row g-3 mb-4">
-            <div class="col-md-6 col-xl-3">
-              <div class="dash-kpi-card">
-                <div class="dash-kpi-label">Verified Revenue</div>
-                <div class="d-flex align-items-center gap-2 mb-2">
-                  <div class="dash-kpi-value" id="sVerifiedRev">₱0.00</div>
-                  <span class="dash-chip dash-chip-green" id="sTransChip">0 txns</span>
-                </div>
-                <div class="small text-secondary" id="sTransactionsText">0 recorded rental transactions</div>
+      <main class="dash-content">
+        <!-- ============================ OVERVIEW ============================ -->
+        <section data-page="overview" class="d-none">
+          <div class="d-hero mb-4">
+            <div>
+              <div class="d-hero-eyebrow" id="heroDate"></div>
+              <h2 class="d-hero-title" id="heroGreeting">Platform Control Center</h2>
+              <p class="d-hero-text" id="heroSummary">Monitoring Tanauan City barangay equipment rentals…</p>
+            </div>
+            <div class="d-hero-side">
+              <div class="d-hero-metric"><span>Verified rental volume</span><strong id="heroRevenue">₱0.00</strong></div>
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="d-btn d-btn-primary d-btn-lg" data-section="equipment"><i class="bi bi-box-seam"></i> Approvals Queue</button>
+                <button type="button" class="d-btn d-btn-ghost d-btn-lg" data-section="users"><i class="bi bi-people"></i> Manage Users</button>
               </div>
             </div>
-            <div class="col-md-6 col-xl-3">
-              <div class="dash-kpi-card">
-                <div class="dash-kpi-label">Total Bookings</div>
-                <div class="dash-kpi-value mb-2" id="sBookings">0</div>
-                <div class="d-flex flex-wrap gap-1">
-                  <span class="dash-chip dash-chip-amber" id="sPendingBkChip">0 Pending</span>
-                  <span class="dash-chip dash-chip-blue" id="sActiveBkChip">0 Active</span>
-                  <span class="dash-chip dash-chip-green" id="sCompletedBkChip">0 Completed</span>
-                </div>
+          </div>
+
+          <div class="row g-3 mb-4 row-cols-2 row-cols-md-3 row-cols-xl-6">
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Total Users</span><span class="stat-tile-icon tone-blue"><i class="bi bi-people"></i></span></div>
+                <div class="stat-tile-value" id="stUsers">0</div>
+                <div class="stat-tile-foot" id="stUsersFoot">0 Hosts · 0 Lenders</div>
               </div>
             </div>
-            <div class="col-md-6 col-xl-3">
-              <div class="dash-kpi-card">
-                <div class="dash-kpi-label">Equipment &amp; Queue</div>
-                <div class="d-flex align-items-baseline gap-2 mb-2">
-                  <div class="dash-kpi-value" id="sEquipment">0</div>
-                  <span class="small text-secondary">Total equipment</span>
-                </div>
-                <div class="d-flex align-items-center justify-content-between">
-                  <span class="dash-chip dash-chip-amber" id="sPendingEqChip">0 Pending Approvals</span>
-                  <a href="#" onclick="switchSection('equipment'); return false;" class="small text-pink text-decoration-none fw-semibold">Review queue &rarr;</a>
-                </div>
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Equipment</span><span class="stat-tile-icon tone-violet"><i class="bi bi-box-seam"></i></span></div>
+                <div class="stat-tile-value" id="stEquipment">0</div>
+                <div class="stat-tile-foot" id="stApprovedEqFoot">0 live in marketplace</div>
               </div>
             </div>
-            <div class="col-md-6 col-xl-3">
-              <div class="dash-kpi-card">
-                <div class="dash-kpi-label">Platform Users</div>
-                <div class="dash-kpi-value mb-2" id="sUsers">0</div>
-                <div class="progress mb-2" style="height: 6px; background: rgba(255,255,255,0.08);">
-                  <div class="progress-bar bg-primary" id="barHosts" style="width: 45%"></div>
-                  <div class="progress-bar" id="barLenders" style="width: 45%; background: #f4729b;"></div>
-                  <div class="progress-bar bg-secondary" id="barAdmins" style="width: 10%"></div>
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Pending Approvals</span><span class="stat-tile-icon tone-amber"><i class="bi bi-hourglass-split"></i></span></div>
+                <div class="stat-tile-value" id="stPendingEq">0</div>
+                <div class="stat-tile-foot">Listings awaiting review</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Total Bookings</span><span class="stat-tile-icon tone-pink"><i class="bi bi-calendar-check"></i></span></div>
+                <div class="stat-tile-value" id="stBookings">0</div>
+                <div class="stat-tile-foot" id="stPendingBkFoot">0 pending · 0 active</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Completed</span><span class="stat-tile-icon tone-green"><i class="bi bi-check2-circle"></i></span></div>
+                <div class="stat-tile-value" id="stCompleted">0</div>
+                <div class="stat-tile-foot">Finished rentals</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Transactions</span><span class="stat-tile-icon tone-cyan"><i class="bi bi-receipt"></i></span></div>
+                <div class="stat-tile-value" id="stTransactions">0</div>
+                <div class="stat-tile-foot">Recorded payments</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-xl-8">
+              <div class="d-card h-100">
+                <div class="d-card-head">
+                  <div><h3 class="d-card-title">Marketplace Volume Trend</h3><p class="d-card-sub">Monthly booked rental volume across Tanauan City</p></div>
+                  <span class="hh-pill hh-pill-pink" id="trendMonthPill">This month: ₱0</span>
                 </div>
-                <div class="small text-secondary" id="sUserBreakdown">0 Hosts • 0 Lenders • 0 Admin</div>
+                <div class="d-card-body"><div id="adminChart"></div></div>
+              </div>
+            </div>
+            <div class="col-xl-4">
+              <div class="d-card h-100">
+                <div class="d-card-head">
+                  <div><h3 class="d-card-title">Platform Composition</h3><p class="d-card-sub">Users and booking status mix</p></div>
+                </div>
+                <div class="d-card-body">
+                  <div class="small fw-bold text-uppercase text-secondary mb-2" style="letter-spacing:0.06em;font-size:0.68rem;">Accounts by Role</div>
+                  <div id="roleBreakdown" class="mb-4"></div>
+                  <div class="small fw-bold text-uppercase text-secondary mb-2" style="letter-spacing:0.06em;font-size:0.68rem;">Bookings by State</div>
+                  <div id="bookingBreakdown"></div>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="row g-3">
-            <div class="col-lg-7">
-              <div class="dash-panel mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h6 class="fw-bold mb-0">Marketplace Activity &amp; Revenue Trend</h6>
-                  <span class="small text-secondary">Live Supabase Data</span>
+            <div class="col-xl-7">
+              <div class="d-card h-100">
+                <div class="d-card-head">
+                  <div><h3 class="d-card-title">Pending Equipment Approvals</h3><p class="d-card-sub">New lender submissions awaiting moderation</p></div>
+                  <a href="#equipment" class="d-link" data-section="equipment">View all <i class="bi bi-arrow-right"></i></a>
                 </div>
-                <div id="adminTrendChart"></div>
-              </div>
-
-              <div class="dash-panel">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <h6 class="fw-bold mb-0">Recent Verified Transactions</h6>
-                  <a href="#" onclick="switchSection('payments'); return false;" class="small text-pink text-decoration-none">View all</a>
-                </div>
-                <div class="table-responsive">
-                  <table class="table dash-table mb-0">
-                    <thead><tr><th>Payer</th><th>Method</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
-                    <tbody id="recentTxBody"></tbody>
-                  </table>
-                </div>
+                <div class="d-card-body py-2" id="pendingQueueList"></div>
               </div>
             </div>
-
-            <div class="col-lg-5">
-              <div class="dash-panel mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <h6 class="fw-bold mb-0">Pending Equipment Approvals</h6>
-                  <a href="#" onclick="switchSection('equipment'); return false;" class="small text-pink text-decoration-none">Manage</a>
+            <div class="col-xl-5">
+              <div class="d-card h-100">
+                <div class="d-card-head">
+                  <div><h3 class="d-card-title">Live Audit Trail</h3><p class="d-card-sub">Recent platform security &amp; activity events</p></div>
+                  <a href="#audit" class="d-link" data-section="audit">Full log <i class="bi bi-arrow-right"></i></a>
                 </div>
-                <div id="pendingQueueList"></div>
-              </div>
-
-              <div class="dash-panel">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h6 class="fw-bold mb-0">Live Audit Logs</h6>
-                  <a href="#" onclick="switchSection('audit'); return false;" class="small text-pink text-decoration-none">All logs</a>
-                </div>
-                <div id="overviewAuditFeed"></div>
+                <div class="d-card-body"><div class="tl" id="overviewAuditFeed"></div></div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Users -->
-        <section id="sec-users" class="dash-section d-none">
-          <div class="dash-panel">
-            <div class="mb-3">
-              <h5 class="fw-bold mb-1">Manage Platform Users</h5>
-              <div class="small text-secondary" id="usersSummaryBar">Loading user summary...</div>
-            </div>
-            <div class="row g-2 align-items-center mb-3">
-              <div class="col-md-7">
-                <div class="dash-search-wrap">
-                  <i class="bi bi-search"></i>
-                  <input type="text" id="userSearch" class="form-control form-control-sm rounded-3" placeholder="Search name, email, barangay..." />
-                </div>
-              </div>
-              <div class="col-md-5">
-                <select id="userRoleFilter" class="form-select form-select-sm rounded-3">
-                  <option value="">All Roles</option>
-                  <option value="host">Hosts</option>
-                  <option value="lender">Lenders</option>
-                  <option value="admin">Admins</option>
-                </select>
-              </div>
-            </div>
-            <div class="table-responsive">
-              <table class="table dash-table mb-0">
-                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Barangay</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="usersBody"></tbody>
-              </table>
-            </div>
+        <!-- ============================= USERS ============================== -->
+        <section data-page="users" class="d-none">
+          <div class="d-toolbar">
+            <div class="d-chips" id="usrChips"></div>
+            <div class="d-search"><i class="bi bi-search"></i><input type="text" id="usrSearch" class="form-control" placeholder="Search name, email, barangay…" /></div>
           </div>
+          <div class="d-grid" id="usrGrid"></div>
         </section>
 
-        <!-- Equipment -->
-        <section id="sec-equipment" class="dash-section d-none">
-          <div class="dash-panel">
-            <div class="mb-3">
-              <h5 class="fw-bold mb-1">All Equipment &amp; Listing Approvals</h5>
-              <div class="small text-secondary" id="eqSummaryBar">Loading equipment summary...</div>
-            </div>
-            <div class="row g-2 align-items-center mb-3">
-              <div class="col-md-6">
-                <div class="dash-search-wrap">
-                  <i class="bi bi-search"></i>
-                  <input type="text" id="eqSearch" class="form-control form-control-sm rounded-3" placeholder="Search equipment, lender, barangay..." />
-                </div>
+        <!-- =========================== EQUIPMENT ============================ -->
+        <section data-page="equipment" class="d-none">
+          <div class="d-toolbar">
+            <div class="d-chips" id="eqChips"></div>
+            <div class="d-search"><i class="bi bi-search"></i><input type="text" id="eqSearch" class="form-control" placeholder="Search equipment, lender, barangay…" /></div>
+          </div>
+          <div class="d-grid" id="eqGrid"></div>
+        </section>
+
+        <!-- ============================ BOOKINGS ============================ -->
+        <section data-page="bookings" class="d-none">
+          <div class="d-toolbar">
+            <div class="d-chips" id="bkChips"></div>
+            <div class="d-search"><i class="bi bi-search"></i><input type="text" id="bkSearch" class="form-control" placeholder="Search equipment, host, lender, event…" /></div>
+          </div>
+          <div class="d-list" id="bkList"></div>
+        </section>
+
+        <!-- ============================ PAYMENTS ============================ -->
+        <section data-page="payments" class="d-none">
+          <div class="row g-3 mb-4 row-cols-1 row-cols-md-3">
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Verified Volume</span><span class="stat-tile-icon tone-green"><i class="bi bi-shield-check"></i></span></div>
+                <div class="stat-tile-value" id="pyVerified">₱0.00</div>
+                <div class="stat-tile-foot" id="pyVerifiedFoot">0 verified payments</div>
               </div>
-              <div class="col-md-6">
-                <select id="eqStatusFilter" class="form-select form-select-sm rounded-3">
-                  <option value="">All Statuses</option>
-                  <option value="pending">Pending Approval</option>
-                  <option value="approved">Approved</option>
-                  <option value="rejected">Rejected</option>
-                  <option value="inactive">Inactive</option>
-                </select>
+            </div>
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Pending Verification</span><span class="stat-tile-icon tone-amber"><i class="bi bi-hourglass-split"></i></span></div>
+                <div class="stat-tile-value" id="pyPending">0</div>
+                <div class="stat-tile-foot" id="pyPendingFoot">₱0.00 awaiting verification</div>
               </div>
             </div>
-            <div class="table-responsive">
-              <table class="table dash-table mb-0">
-                <thead><tr><th>Equipment</th><th>Lender</th><th>Category</th><th>Price</th><th>Status</th><th>Moderation</th></tr></thead>
-                <tbody id="equipmentBody"></tbody>
-              </table>
+            <div class="col">
+              <div class="stat-tile">
+                <div class="stat-tile-head"><span class="stat-tile-label">Total Records</span><span class="stat-tile-icon tone-blue"><i class="bi bi-receipt"></i></span></div>
+                <div class="stat-tile-value" id="pyTotal">0</div>
+                <div class="stat-tile-foot">Manual payment audit trail</div>
+              </div>
             </div>
           </div>
+          <div class="d-toolbar"><div class="d-chips" id="payChips"></div></div>
+          <div class="d-list" id="payList"></div>
         </section>
 
-        <!-- Bookings -->
-        <section id="sec-bookings" class="dash-section d-none">
-          <div class="dash-panel">
-            <h5 class="fw-bold mb-3">All Platform Bookings</h5>
-            <div class="table-responsive">
-              <table class="table dash-table mb-0">
-                <thead><tr><th>Equipment</th><th>Host</th><th>Lender</th><th>Dates</th><th>Total</th><th>Status</th><th>Payment</th></tr></thead>
-                <tbody id="bookingsBody"></tbody>
-              </table>
+        <!-- =========================== CATEGORIES =========================== -->
+        <section data-page="categories" class="d-none">
+          <div class="row g-3">
+            <div class="col-xl-8">
+              <div class="d-grid d-grid-sm" id="catGrid"></div>
             </div>
-          </div>
-        </section>
-
-        <!-- Payments -->
-        <section id="sec-payments" class="dash-section d-none">
-          <div class="dash-panel">
-            <h5 class="fw-bold mb-3">Payment Transactions</h5>
-            <div class="table-responsive">
-              <table class="table dash-table mb-0">
-                <thead><tr><th>Payer</th><th>Lender</th><th>Equipment</th><th>Method &amp; Ref</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="paymentsBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- Categories -->
-        <section id="sec-categories" class="dash-section d-none">
-          <div class="row g-4">
-            <div class="col-lg-7">
-              <div class="dash-panel">
-                <h5 class="fw-bold mb-3">Equipment Categories</h5>
-                <div class="table-responsive">
-                  <table class="table dash-table mb-0">
-                    <thead><tr><th>ID</th><th>Category Name</th><th>Listings</th></tr></thead>
-                    <tbody id="categoriesBody"></tbody>
-                  </table>
+            <div class="col-xl-4">
+              <div class="d-card">
+                <div class="d-card-head"><div><h3 class="d-card-title">Add Equipment Category</h3><p class="d-card-sub">Organize marketplace listings</p></div></div>
+                <div class="d-card-body">
+                  <form id="categoryForm" class="d-flex flex-column gap-3">
+                    <div><label class="form-label" for="catName">Category name</label><input type="text" id="catName" class="form-control" required minlength="3" placeholder="e.g. Catering Supplies" /></div>
+                    <div><label class="form-label" for="catDesc">Description</label><textarea id="catDesc" class="form-control" rows="3" placeholder="Short summary of items in this category…"></textarea></div>
+                    <button type="submit" class="d-btn d-btn-primary d-btn-lg"><i class="bi bi-plus-lg"></i> Create Category</button>
+                  </form>
                 </div>
               </div>
             </div>
-            <div class="col-lg-5">
-              <div class="dash-panel">
-                <h5 class="fw-bold mb-3">Add New Category</h5>
-                <form id="categoryForm">
-                  <div class="mb-3"><label class="form-label small fw-semibold">Category Name *</label><input type="text" id="catName" class="form-control" required minlength="3" /></div>
-                  <div class="mb-3"><label class="form-label small fw-semibold">Description</label><textarea id="catDesc" class="form-control" rows="2"></textarea></div>
-                  <button type="submit" class="btn dash-cta-btn">Create Category</button>
-                </form>
+          </div>
+        </section>
+
+        <!-- ============================ REPORTS ============================= -->
+        <section data-page="reports" class="d-none">
+          <div class="d-toolbar"><div class="d-chips" id="repChips"></div></div>
+          <div class="d-list" id="repList"></div>
+        </section>
+
+        <!-- ============================ REVIEWS ============================= -->
+        <section data-page="reviews" class="d-none">
+          <div class="row g-3">
+            <div class="col-xl-4">
+              <div class="d-card">
+                <div class="d-card-head"><div><h3 class="d-card-title">Marketplace Rating</h3><p class="d-card-sub">Across all completed rentals</p></div></div>
+                <div class="d-card-body">
+                  <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="stat-tile-value" style="font-size: 2.6rem;" id="rvAvg">0.0</div>
+                    <div><div id="rvStars"></div><div class="small text-secondary" id="rvCount">0 reviews</div></div>
+                  </div>
+                  <div id="rvBreakdown"></div>
+                </div>
               </div>
             </div>
+            <div class="col-xl-8"><div class="d-grid d-grid-sm" id="rvGrid"></div></div>
           </div>
         </section>
 
-        <!-- Reports -->
-        <section id="sec-reports" class="dash-section d-none">
-          <div class="dash-panel">
-            <h5 class="fw-bold mb-3">Reported Listings &amp; Transactions</h5>
-            <div class="table-responsive">
-              <table class="table dash-table mb-0">
-                <thead><tr><th>Reporter</th><th>Target</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
-                <tbody id="reportsBody"></tbody>
-              </table>
+        <!-- =========================== AUDIT LOGS =========================== -->
+        <section data-page="audit" class="d-none">
+          <div class="d-card">
+            <div class="d-card-head flex-wrap">
+              <div><h3 class="d-card-title">Security &amp; Activity Audit Logs</h3><p class="d-card-sub">Chronological record of authentication, bookings, payments, and moderation</p></div>
+              <div class="d-search"><i class="bi bi-search"></i><input type="text" id="auditSearch" class="form-control form-control-sm" placeholder="Filter by action, user, entity…" /></div>
             </div>
-          </div>
-        </section>
-
-        <!-- Reviews -->
-        <section id="sec-reviews" class="dash-section d-none">
-          <div class="dash-panel">
-            <h5 class="fw-bold mb-3">Platform Reviews</h5>
-            <div id="reviewsList"></div>
-          </div>
-        </section>
-
-        <!-- Audit Logs -->
-        <section id="sec-audit" class="dash-section d-none">
-          <div class="dash-panel">
-            <h5 class="fw-bold mb-3">Security &amp; Activity Audit Logs</h5>
-            <div class="table-responsive">
-              <table class="table dash-table mb-0">
-                <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Entity</th></tr></thead>
-                <tbody id="auditBody"></tbody>
-              </table>
-            </div>
+            <div class="d-card-body"><div class="tl" id="auditList"></div></div>
           </div>
         </section>
       </main>
     </div>
   </div>
 
-  <!-- Mobile Offcanvas -->
-  <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
-    <div class="offcanvas-header"><h5 class="offcanvas-title fw-bold">Admin Menu</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
-    <div class="offcanvas-body d-flex flex-column gap-2">
-      <button class="btn btn-dark text-start" onclick="switchSection('overview')" data-bs-dismiss="offcanvas">Platform Overview</button>
-      <button class="btn btn-dark text-start" onclick="switchSection('users')" data-bs-dismiss="offcanvas">Users</button>
-      <button class="btn btn-dark text-start" onclick="switchSection('equipment')" data-bs-dismiss="offcanvas">Equipment Approvals</button>
-      <button class="btn btn-dark text-start" onclick="switchSection('bookings')" data-bs-dismiss="offcanvas">All Bookings</button>
-      <button class="btn btn-dark text-start" onclick="switchSection('payments')" data-bs-dismiss="offcanvas">Payments</button>
-      <button class="btn btn-dark text-start" onclick="switchSection('categories')" data-bs-dismiss="offcanvas">Categories</button>
-      <button class="btn btn-dark text-start" onclick="switchSection('reports')" data-bs-dismiss="offcanvas">Reports</button>
-      <button class="btn btn-dark text-start" onclick="switchSection('audit')" data-bs-dismiss="offcanvas">Audit Logs</button>
-      <button class="btn btn-outline-danger mt-auto" onclick="HH.logout()">Logout</button>
-    </div>
-  </div>
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/js/app.js"></script>
+  <script src="/js/dashboard-ui.js"></script>
   <script>
-    let allUsers = [];
-    let allEquipment = [];
+    const TITLES = {
+      overview: ['Platform Overview', 'Monitor Tanauan City marketplace activity and moderation queues'],
+      users: ['User Management', 'Review Hosts, Lenders, and account statuses'],
+      equipment: ['Equipment Approvals', 'Approve, reject, or deactivate marketplace listings'],
+      bookings: ['All Bookings', 'Platform-wide rental activity and status monitor'],
+      payments: ['Payment Transactions', 'Review and verify manual payment records'],
+      categories: ['Equipment Categories', 'Organize marketplace equipment types'],
+      reports: ['Reported Items', 'Investigate and resolve community reports'],
+      reviews: ['Platform Reviews', 'Monitor customer ratings and feedback'],
+      audit: ['Audit Logs', 'Complete security and transaction activity trail'],
+    };
 
-    function switchSection(name) {
-      document.querySelectorAll('.dash-section').forEach((s) => s.classList.add('d-none'));
-      document.getElementById('sec-' + name).classList.remove('d-none');
-      document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach((l) => {
-        l.classList.toggle('active', l.dataset.section === name);
-      });
-    }
+    const BK_GROUPS = {
+      all: null,
+      pending: ['Pending'],
+      approved: ['Approved', 'Awaiting Payment'],
+      confirmed: ['Confirmed'],
+      active: ['Ready for Pickup', 'Out for Delivery', 'Active Rental'],
+      completed: ['Completed'],
+      closed: ['Rejected', 'Cancelled'],
+    };
 
-    document.querySelectorAll('#sidebarNav .nav-link[data-section]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        switchSection(link.dataset.section);
-      });
-    });
+    let me = null;
+    let stats = {};
+    let users = [];
+    let equipment = [];
+    let bookings = [];
+    let payments = [];
+    let categories = [];
+    let reports = [];
+    let reviews = [];
+    let auditLogs = [];
 
-    document.getElementById('sidebarLogoutBtn').addEventListener('click', HH.logout);
+    let usrFilter = 'all';
+    let eqFilter = 'all';
+    let bkFilter = 'all';
+    let payFilter = 'all';
+    let repFilter = 'all';
 
-    function rolePill(role) {
-      const cls = role === 'admin' ? 'bg-purple text-white' : role === 'lender' ? 'dash-chip-pink' : 'dash-chip-blue';
-      if (role === 'admin') return `<span class="dash-chip" style="background:rgba(139,92,246,0.2);color:#c4b5fd;border:1px solid rgba(139,92,246,0.35);">ADMIN</span>`;
-      return `<span class="dash-chip ${cls} text-uppercase">${HH.escapeHtml(role)}</span>`;
-    }
+    const B = HHUI.btn;
+    const inBkGroup = (b, g) => !BK_GROUPS[g] || BK_GROUPS[g].includes(b.booking_status);
 
-    function renderUsers() {
-      const q = document.getElementById('userSearch').value.trim().toLowerCase();
-      const r = document.getElementById('userRoleFilter').value;
-      const filtered = allUsers.filter((u) => {
-        const mr = !r || u.role === r;
-        const mq = !q || u.full_name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || u.barangay.toLowerCase().includes(q);
-        return mr && mq;
-      });
-      document.getElementById('usersBody').innerHTML = filtered.map((u) => `
-        <tr>
-          <td>
-            <div class="d-flex align-items-center gap-2">
-              ${HH.avatarHtml(u.full_name)}
-              <span class="fw-semibold text-white">${HH.escapeHtml(u.full_name)}</span>
-            </div>
-          </td>
-          <td class="text-secondary">${HH.escapeHtml(u.email)}</td>
-          <td>${rolePill(u.role)}</td>
-          <td class="text-secondary"><small>${HH.escapeHtml(u.barangay)}</small></td>
-          <td>${HH.statusBadge(u.account_status)}</td>
-          <td>
-            ${u.role !== 'admin' ? `
-              <button class="btn btn-sm ${u.account_status === 'active' ? 'btn-outline-danger' : 'btn-outline-success'} rounded-3"
-                onclick="setUserStatus('${u.id}','${u.account_status === 'active' ? 'suspended' : 'active'}')">
-                ${u.account_status === 'active' ? 'Suspend' : 'Activate'}
-              </button>
-            ` : '<span class="badge bg-secondary bg-opacity-25 text-secondary">Protected</span>'}
-          </td>
-        </tr>
-      `).join('');
-    }
+    /* --------------------------------------------------------- Overview */
+    function renderOverview() {
+      HHUI.setText('stUsers', stats.total_users || 0);
+      HHUI.setText('stUsersFoot', `${stats.total_hosts || 0} Hosts · ${stats.total_lenders || 0} Lenders`);
+      HHUI.setText('stEquipment', stats.total_equipment || 0);
+      HHUI.setText('stApprovedEqFoot', `${stats.approved_equipment || 0} live in marketplace`);
+      HHUI.setText('stPendingEq', stats.pending_approvals || 0);
+      HHUI.setText('stBookings', stats.total_bookings || 0);
+      HHUI.setText('stPendingBkFoot', `${stats.pending_bookings || 0} pending · ${stats.active_bookings || 0} active`);
+      HHUI.setText('stCompleted', stats.completed_bookings || 0);
+      HHUI.setText('stTransactions', stats.total_transactions || 0);
+      HHUI.setText('heroRevenue', HH.formatPeso(stats.total_verified_amount || 0));
 
-    function renderEquipment() {
-      const q = document.getElementById('eqSearch').value.trim().toLowerCase();
-      const st = document.getElementById('eqStatusFilter').value;
-      const filtered = allEquipment.filter((e) => {
-        const ms = !st || e.listing_status === st;
-        const mq = !q || e.equipment_name.toLowerCase().includes(q) || e.lender_name.toLowerCase().includes(q) || e.barangay.toLowerCase().includes(q);
-        return ms && mq;
-      });
-      document.getElementById('equipmentBody').innerHTML = filtered.map((e) => `
-        <tr>
-          <td>
-            <div class="d-flex align-items-center gap-2">
-              <img src="${HH.escapeHtml(e.image_url || '/images/equipment/default-equipment.svg')}" class="dash-thumb" alt="" />
-              <div>
-                <div class="fw-semibold text-white">${HH.escapeHtml(e.equipment_name)}</div>
-                <small class="text-secondary">${HH.escapeHtml(e.barangay)}</small>
+      HHUI.setText('navBookings', stats.total_bookings || 0);
+      HHUI.setText('navUsers', stats.total_users || 0);
+      HHUI.setBadge('navPendingEq', stats.pending_approvals || 0);
+      const openReports = reports.filter((r) => r.status === 'open').length;
+      HHUI.setBadge('navReports', openReports);
+      const pendingPay = payments.filter((p) => p.payment_status === 'Pending Verification').length;
+      HHUI.setBadge('navPayPending', pendingPay);
+
+      const rpBtn = document.getElementById('reviewPendingBtn');
+      if (rpBtn) rpBtn.innerHTML = `<i class="bi bi-check2-square"></i> <span class="d-none d-sm-inline">Review Pending (${stats.pending_approvals || 0})</span>`;
+
+      HHUI.setText('heroSummary',
+        `${HHUI.plural(stats.pending_approvals || 0, 'listing')} awaiting approval · ${HHUI.plural(pendingPay, 'payment')} pending verification · ${HHUI.plural(openReports, 'open report')}.`);
+
+      const series = HHUI.monthlySeries(bookings.filter((b) => !['Rejected', 'Cancelled'].includes(b.booking_status)), 'start_date', (b) => b.total_amount);
+      HHUI.barChart('adminChart', series, { money: true });
+      const thisMonth = series.find((s) => s.current);
+      HHUI.setText('trendMonthPill', `This month: ${HHUI.compactPeso(thisMonth ? thisMonth.value : 0)}`);
+
+      HHUI.breakdown('roleBreakdown', [
+        { label: 'Hosts', value: stats.total_hosts || 0, color: '#60a5fa' },
+        { label: 'Lenders', value: stats.total_lenders || 0, color: '#f4729b' },
+        { label: 'Admins', value: stats.total_admins || 0, color: '#c4b5fd' },
+      ]);
+
+      HHUI.breakdown('bookingBreakdown', [
+        { label: 'Pending', value: stats.pending_bookings || 0, color: '#fbbf24' },
+        { label: 'Active / Confirmed', value: stats.active_bookings || 0, color: '#60a5fa' },
+        { label: 'Completed', value: stats.completed_bookings || 0, color: '#34d399' },
+      ]);
+
+      const pendingItems = equipment.filter((e) => e.listing_status === 'pending');
+      HHUI.setHtml('pendingQueueList', pendingItems.length
+        ? pendingItems.slice(0, 6).map((e) => `
+            <div class="d-row flex-wrap">
+              <img class="d-thumb" src="${HH.escapeHtml(e.image_url || '/images/equipment/default-equipment.svg')}" alt="" />
+              <div class="min-w-0 flex-grow-1">
+                <div class="d-row-title text-truncate">${HH.escapeHtml(e.equipment_name)}</div>
+                <div class="d-row-sub text-truncate">${HH.escapeHtml(e.lender_name)} · ${HH.escapeHtml(e.category_name)} · ${HH.formatPeso(e.rental_price)}/day</div>
               </div>
-            </div>
-          </td>
-          <td>${HH.escapeHtml(e.lender_name)}</td>
-          <td class="text-secondary">${HH.escapeHtml(e.category_name)}</td>
-          <td class="fw-semibold text-white">${HH.formatPeso(e.rental_price)}</td>
-          <td>${HH.statusBadge(e.listing_status)}</td>
-          <td>
-            <div class="d-flex flex-wrap gap-1">
-              ${e.listing_status !== 'approved' ? `<button class="btn btn-success btn-sm rounded-3" onclick="moderateEquipment('${e.id}','approved')">Approve</button>` : ''}
-              ${e.listing_status !== 'rejected' ? `<button class="btn btn-outline-danger btn-sm rounded-3" onclick="moderateEquipment('${e.id}','rejected')">Reject</button>` : ''}
-              ${e.listing_status !== 'inactive' ? `<button class="btn btn-outline-secondary btn-sm rounded-3" onclick="moderateEquipment('${e.id}','inactive')">Deactivate</button>` : ''}
-            </div>
-          </td>
-        </tr>
-      `).join('');
+              <div class="d-flex gap-1">
+                ${B('Approve', 'success', `moderateEquipment('${e.id}','approved')`, 'check-lg')}
+                ${B('Reject', 'danger', `moderateEquipment('${e.id}','rejected')`, 'x-lg')}
+              </div>
+            </div>`).join('')
+        : HHUI.empty('check2-circle', 'Approval queue clear', 'All lender equipment listings have been reviewed.'));
+
+      HHUI.setHtml('overviewAuditFeed', auditLogs.length
+        ? auditLogs.slice(0, 6).map(HHUI.auditItem).join('')
+        : HHUI.empty('journal-text', 'No audit logs yet', 'Platform actions will be recorded here automatically.'));
     }
 
+    /* ------------------------------------------------------------ Users */
+    function renderUsers() {
+      const c = (fn) => users.filter(fn).length;
+      HHUI.chips('usrChips', [
+        { value: 'all', label: 'All Users', count: users.length },
+        { value: 'host', label: 'Hosts', count: c((u) => u.role === 'host') },
+        { value: 'lender', label: 'Lenders', count: c((u) => u.role === 'lender') },
+        { value: 'admin', label: 'Admins', count: c((u) => u.role === 'admin') },
+        { value: 'suspended', label: 'Suspended', count: c((u) => u.account_status === 'suspended') },
+      ], usrFilter, (v) => { usrFilter = v; renderUserGrid(); });
+      renderUserGrid();
+    }
+
+    function renderUserGrid() {
+      const q = document.getElementById('usrSearch').value.trim().toLowerCase();
+      const list = users.filter((u) => {
+        const mf = usrFilter === 'all' ? true : usrFilter === 'suspended' ? u.account_status === 'suspended' : u.role === usrFilter;
+        const mq = !q || u.full_name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || u.barangay.toLowerCase().includes(q);
+        return mf && mq;
+      });
+      HHUI.setHtml('usrGrid', list.length
+        ? list.map((u) => {
+            let action = '<span class="hh-pill hh-pill-gray">Protected</span>';
+            if (u.role !== 'admin') {
+              action = u.account_status === 'active'
+                ? B('Suspend', 'danger', `setUserStatus('${u.id}','suspended')`, 'slash-circle')
+                : B('Activate', 'success', `setUserStatus('${u.id}','active')`, 'check-circle');
+            }
+            return HHUI.userCard(u, action);
+          }).join('')
+        : HHUI.empty('people', 'No matching users', 'Try clearing your search or selecting another role filter.'));
+    }
+
+    /* -------------------------------------------------------- Equipment */
+    function renderEquipment() {
+      const c = (s) => equipment.filter((e) => e.listing_status === s).length;
+      HHUI.chips('eqChips', [
+        { value: 'all', label: 'All Listings', count: equipment.length },
+        { value: 'pending', label: 'Pending', count: c('pending') },
+        { value: 'approved', label: 'Approved', count: c('approved') },
+        { value: 'rejected', label: 'Rejected', count: c('rejected') },
+        { value: 'inactive', label: 'Inactive', count: c('inactive') },
+      ], eqFilter, (v) => { eqFilter = v; renderEquipmentGrid(); });
+      renderEquipmentGrid();
+    }
+
+    function renderEquipmentGrid() {
+      const q = document.getElementById('eqSearch').value.trim().toLowerCase();
+      const list = equipment.filter((e) => (eqFilter === 'all' || e.listing_status === eqFilter)
+        && (!q || e.equipment_name.toLowerCase().includes(q) || e.lender_name.toLowerCase().includes(q) || e.barangay.toLowerCase().includes(q)));
+      HHUI.setHtml('eqGrid', list.length
+        ? list.map((e) => {
+            const actions = [];
+            if (e.listing_status !== 'approved') actions.push(B('Approve', 'success', `moderateEquipment('${e.id}','approved')`, 'check-lg'));
+            if (e.listing_status !== 'rejected') actions.push(B('Reject', 'danger', `moderateEquipment('${e.id}','rejected')`, 'x-lg'));
+            if (e.listing_status !== 'inactive') actions.push(B('Deactivate', 'ghost', `moderateEquipment('${e.id}','inactive')`, 'pause'));
+            return HHUI.equipmentCard(e, { showOwner: true, actions });
+          }).join('')
+        : HHUI.empty('box-seam', 'No equipment found', 'Adjust your filter or search query to see listings.'));
+    }
+
+    /* --------------------------------------------------------- Bookings */
+    function renderBookings() {
+      const c = (g) => bookings.filter((b) => inBkGroup(b, g)).length;
+      HHUI.chips('bkChips', [
+        { value: 'all', label: 'All', count: bookings.length },
+        { value: 'pending', label: 'Pending', count: c('pending') },
+        { value: 'approved', label: 'Approved', count: c('approved') },
+        { value: 'confirmed', label: 'Confirmed', count: c('confirmed') },
+        { value: 'active', label: 'Active', count: c('active') },
+        { value: 'completed', label: 'Completed', count: c('completed') },
+        { value: 'closed', label: 'Closed', count: c('closed') },
+      ], bkFilter, (v) => { bkFilter = v; renderBookingList(); });
+      renderBookingList();
+    }
+
+    function renderBookingList() {
+      const q = document.getElementById('bkSearch').value.trim().toLowerCase();
+      const list = bookings.filter((b) => inBkGroup(b, bkFilter) && (!q
+        || b.equipment_name.toLowerCase().includes(q)
+        || b.host_name.toLowerCase().includes(q)
+        || b.lender_name.toLowerCase().includes(q)
+        || b.event_type.toLowerCase().includes(q)));
+      HHUI.setHtml('bkList', list.length
+        ? list.map((b) => HHUI.bookingCard(b, {
+            perspective: 'admin',
+            actions: [HHUI.linkBtn('Listing', `/equipment/${b.equipment_id}`, 'ghost', 'box-arrow-up-right')],
+          })).join('')
+        : HHUI.empty('calendar-x', 'No bookings found', 'Try selecting a different status or clearing the search box.'));
+    }
+
+    /* --------------------------------------------------------- Payments */
+    function renderPayments() {
+      const verified = payments.filter((p) => p.payment_status === 'Verified');
+      const pending = payments.filter((p) => p.payment_status === 'Pending Verification');
+      HHUI.setText('pyVerified', HH.formatPeso(verified.reduce((s, p) => s + Number(p.amount), 0)));
+      HHUI.setText('pyVerifiedFoot', `${HHUI.plural(verified.length, 'payment')} verified`);
+      HHUI.setText('pyPending', pending.length);
+      HHUI.setText('pyPendingFoot', `${HH.formatPeso(pending.reduce((s, p) => s + Number(p.amount), 0))} awaiting verification`);
+      HHUI.setText('pyTotal', payments.length);
+
+      const c = (s) => payments.filter((p) => p.payment_status === s).length;
+      HHUI.chips('payChips', [
+        { value: 'all', label: 'All', count: payments.length },
+        { value: 'Pending Verification', label: 'Pending Verification', count: c('Pending Verification') },
+        { value: 'Verified', label: 'Verified', count: c('Verified') },
+        { value: 'Rejected', label: 'Rejected', count: c('Rejected') },
+      ], payFilter, (v) => { payFilter = v; renderPaymentList(); });
+      renderPaymentList();
+    }
+
+    function renderPaymentList() {
+      const list = payments.filter((p) => payFilter === 'all' || p.payment_status === payFilter);
+      HHUI.setHtml('payList', list.length
+        ? list.map((p) => HHUI.paymentCard(p, {
+            perspective: 'admin',
+            actions: p.payment_status === 'Pending Verification'
+              ? [B('Reject', 'danger', `verifyPayment('${p.id}','Rejected')`, 'x-lg'), B('Verify', 'success', `verifyPayment('${p.id}','Verified')`, 'shield-check')]
+              : [],
+          })).join('')
+        : HHUI.empty('receipt', 'No payment records', 'Submitted host payments will appear here.'));
+    }
+
+    /* ------------------------------------------------------- Categories */
+    function renderCategories() {
+      HHUI.setHtml('catGrid', categories.length
+        ? categories.map((c) => `
+            <article class="stat-tile">
+              <div class="stat-tile-head">
+                <span class="hh-pill hh-pill-gray">#${c.id}</span>
+                <span class="stat-tile-icon tone-pink"><i class="bi bi-tag"></i></span>
+              </div>
+              <h6 class="fw-bold text-white mb-0">${HH.escapeHtml(c.category_name)}</h6>
+              <p class="small text-secondary mb-0 flex-grow-1">${HH.escapeHtml(c.description || 'No description provided.')}</p>
+              <div class="stat-tile-foot pt-2 border-top border-secondary border-opacity-25">
+                <strong class="text-white">${c.equipment_count}</strong> approved listing${c.equipment_count === 1 ? '' : 's'}
+              </div>
+            </article>`).join('')
+        : HHUI.empty('tags', 'No categories yet', 'Create your first equipment category using the form.'));
+    }
+
+    /* ---------------------------------------------------------- Reports */
+    function renderReports() {
+      const c = (s) => reports.filter((r) => r.status === s).length;
+      HHUI.chips('repChips', [
+        { value: 'all', label: 'All Reports', count: reports.length },
+        { value: 'open', label: 'Open', count: c('open') },
+        { value: 'resolved', label: 'Resolved', count: c('resolved') },
+        { value: 'dismissed', label: 'Dismissed', count: c('dismissed') },
+      ], repFilter, (v) => { repFilter = v; renderReportList(); });
+      renderReportList();
+    }
+
+    function renderReportList() {
+      const list = reports.filter((r) => repFilter === 'all' || r.status === repFilter);
+      HHUI.setHtml('repList', list.length
+        ? list.map((r) => `
+            <article class="pay-card">
+              <div class="pay-icon tone-red"><i class="bi bi-flag"></i></div>
+              <div class="min-w-0">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <h6 class="pay-title">${HH.escapeHtml(r.reporter_name)}</h6>
+                  <span class="hh-pill hh-pill-gray text-uppercase">${HH.escapeHtml(r.entity_type)}</span>
+                </div>
+                <p class="pay-sub mb-1 mt-1 text-white">${HH.escapeHtml(r.reason)}</p>
+                <div class="pay-meta"><span><i class="bi bi-clock"></i>${HH.formatDate(r.created_at)}</span><span><i class="bi bi-hash"></i><code>${HH.escapeHtml(String(r.entity_id).slice(0, 8))}</code></span></div>
+              </div>
+              <div class="pay-right">${HH.statusBadge(r.status)}</div>
+              ${r.status === 'open' ? `<div class="pay-actions">${B('Dismiss', 'ghost', `resolveReport('${r.id}','dismissed')`, 'x-lg')}${B('Mark Resolved', 'success', `resolveReport('${r.id}','resolved')`, 'check2-circle')}</div>` : ''}
+            </article>`).join('')
+        : HHUI.empty('shield-check', 'No reports in this view', 'Community reports submitted against listings or transactions will appear here.'));
+    }
+
+    /* ---------------------------------------------------------- Reviews */
+    function renderReviews() {
+      const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
+      HHUI.setText('rvAvg', avg.toFixed(1));
+      HHUI.setHtml('rvStars', HHUI.stars(avg));
+      HHUI.setText('rvCount', HHUI.plural(reviews.length, 'review'));
+      HHUI.breakdown('rvBreakdown', [5, 4, 3, 2, 1].map((n) => ({
+        label: `${n} star${n > 1 ? 's' : ''}`,
+        value: reviews.filter((r) => r.rating === n).length,
+        color: '#fbbf24',
+      })));
+      HHUI.setHtml('rvGrid', reviews.length
+        ? reviews.map((r) => HHUI.reviewCard(r, { showLender: true })).join('')
+        : HHUI.empty('star', 'No reviews yet', 'Host reviews will appear here after completed rentals.'));
+    }
+
+    /* ------------------------------------------------------------ Audit */
+    function renderAudit() {
+      const q = document.getElementById('auditSearch').value.trim().toLowerCase();
+      const list = auditLogs.filter((a) => !q
+        || String(a.action).toLowerCase().includes(q)
+        || String(a.actor_name || '').toLowerCase().includes(q)
+        || String(a.entity_type || '').toLowerCase().includes(q));
+      HHUI.setHtml('auditList', list.length
+        ? list.map(HHUI.auditItem).join('')
+        : HHUI.empty('journal-text', 'No matching log entries', 'Try clearing your filter.'));
+    }
+
+    /* ------------------------------------------------------------- Data */
+    async function loadAll() {
+      try {
+        const [stRes, uRes, eRes, bRes, pRes, cRes, repRes, rvRes, aRes] = await Promise.all([
+          HH.apiFetch('/api/admin/stats'),
+          HH.apiFetch('/api/admin/users'),
+          HH.apiFetch('/api/equipment?all=true'),
+          HH.apiFetch('/api/bookings'),
+          HH.apiFetch('/api/payments'),
+          HH.apiFetch('/api/equipment/categories'),
+          HH.apiFetch('/api/admin/reports'),
+          HH.apiFetch('/api/reviews'),
+          HH.apiFetch('/api/admin/audit-logs'),
+        ]);
+        stats = stRes.data || {};
+        users = uRes.data || [];
+        equipment = eRes.data || [];
+        bookings = bRes.data || [];
+        payments = pRes.data || [];
+        categories = cRes.data || [];
+        reports = repRes.data || [];
+        reviews = rvRes.data || [];
+        auditLogs = aRes.data || [];
+
+        renderOverview();
+        renderUsers();
+        renderEquipment();
+        renderBookings();
+        renderPayments();
+        renderCategories();
+        renderReports();
+        renderReviews();
+        renderAudit();
+      } catch (err) {
+        HH.showToast(err.message, 'danger');
+      }
+    }
+
+    /* ---------------------------------------------------------- Actions */
     async function setUserStatus(id, status) {
-      const ok = await HH.confirmAction('Update User Status', `Change this user's status to "${status}"?`, 'Confirm', 'btn-warning');
+      const ok = await HH.confirmAction('Update user account?', `Change this user's status to "${status}"?`, 'Confirm', status === 'suspended' ? 'btn-danger' : 'btn-success');
       if (!ok) return;
       try {
-        await HH.apiFetch(`/api/admin/users/${id}/status`, {
-          method: 'PATCH',
-          body: JSON.stringify({ account_status: status }),
-        });
-        HH.showToast(`User ${status}.`);
-        await loadAdminData();
+        await HH.apiFetch(`/api/admin/users/${id}/status`, { method: 'PATCH', body: JSON.stringify({ account_status: status }) });
+        HH.showToast(`User marked as ${status}.`);
+        await loadAll();
       } catch (err) {
         HH.showToast(err.message, 'danger');
       }
     }
 
     async function moderateEquipment(id, status) {
+      if (status === 'rejected' || status === 'inactive') {
+        const ok = await HH.confirmAction(`Mark listing as ${status}?`, 'The lender will be notified of this moderation decision.', 'Confirm');
+        if (!ok) return;
+      }
       try {
-        await HH.apiFetch(`/api/admin/equipment/${id}/status`, {
-          method: 'PATCH',
-          body: JSON.stringify({ listing_status: status }),
-        });
-        HH.showToast(`Listing marked as ${status}.`);
-        await loadAdminData();
+        await HH.apiFetch(`/api/admin/equipment/${id}/status`, { method: 'PATCH', body: JSON.stringify({ listing_status: status }) });
+        HH.showToast(`Equipment listing ${status}.`);
+        await loadAll();
       } catch (err) {
         HH.showToast(err.message, 'danger');
       }
@@ -462,12 +678,9 @@
 
     async function verifyPayment(id, status) {
       try {
-        await HH.apiFetch(`/api/payments/${id}/verify`, {
-          method: 'PATCH',
-          body: JSON.stringify({ payment_status: status }),
-        });
-        HH.showToast(`Payment ${status}.`);
-        await loadAdminData();
+        await HH.apiFetch(`/api/payments/${id}/verify`, { method: 'PATCH', body: JSON.stringify({ payment_status: status }) });
+        HH.showToast(`Payment marked as ${status}.`);
+        await loadAll();
       } catch (err) {
         HH.showToast(err.message, 'danger');
       }
@@ -475,193 +688,13 @@
 
     async function resolveReport(id, status) {
       try {
-        await HH.apiFetch(`/api/admin/reports/${id}`, {
-          method: 'PATCH',
-          body: JSON.stringify({ status }),
-        });
+        await HH.apiFetch(`/api/admin/reports/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
         HH.showToast(`Report marked as ${status}.`);
-        await loadAdminData();
+        await loadAll();
       } catch (err) {
         HH.showToast(err.message, 'danger');
       }
     }
-
-    async function loadAdminData() {
-      const [statsRes, usersRes, eqRes, bkRes, payRes, catRes, repRes, revRes, audRes] = await Promise.all([
-        HH.apiFetch('/api/admin/stats'),
-        HH.apiFetch('/api/admin/users'),
-        HH.apiFetch('/api/equipment?all=true'),
-        HH.apiFetch('/api/bookings'),
-        HH.apiFetch('/api/payments'),
-        HH.apiFetch('/api/equipment/categories'),
-        HH.apiFetch('/api/admin/reports'),
-        HH.apiFetch('/api/reviews'),
-        HH.apiFetch('/api/admin/audit-logs'),
-      ]);
-
-      const s = statsRes.data;
-      document.getElementById('sVerifiedRev').textContent = HH.formatPeso(s.total_verified_amount);
-      document.getElementById('sTransChip').textContent = `${s.total_transactions} txns`;
-      document.getElementById('sTransactionsText').textContent = `${s.total_transactions} recorded rental transactions`;
-      document.getElementById('sBookings').textContent = s.total_bookings;
-      document.getElementById('sPendingBkChip').textContent = `${s.pending_bookings} Pending`;
-      document.getElementById('sActiveBkChip').textContent = `${s.active_bookings} Active`;
-      document.getElementById('sCompletedBkChip').textContent = `${s.completed_bookings} Completed`;
-      document.getElementById('sEquipment').textContent = s.total_equipment;
-      document.getElementById('sPendingEqChip').textContent = `${s.pending_approvals} Pending Approvals`;
-      document.getElementById('sUsers').textContent = s.total_users;
-      document.getElementById('sUserBreakdown').textContent = `${s.total_hosts} Hosts • ${s.total_lenders} Lenders • ${s.total_admins} Admin`;
-
-      const totU = Math.max(s.total_users, 1);
-      document.getElementById('barHosts').style.width = `${(s.total_hosts / totU) * 100}%`;
-      document.getElementById('barLenders').style.width = `${(s.total_lenders / totU) * 100}%`;
-      document.getElementById('barAdmins').style.width = `${(s.total_admins / totU) * 100}%`;
-
-      document.getElementById('navBookingsCount').textContent = s.total_bookings;
-      document.getElementById('navUsersCount').textContent = s.total_users;
-      document.getElementById('navPendingEqCount').textContent = s.pending_approvals;
-      document.getElementById('reviewPendingBtn').textContent = `Review Pending (${s.pending_approvals})`;
-
-      allUsers = usersRes.data || [];
-      const activeUsers = allUsers.filter((u) => u.account_status === 'active').length;
-      document.getElementById('usersSummaryBar').innerHTML = `Total Users: <strong class="text-white">${allUsers.length}</strong> &nbsp;•&nbsp; <span class="text-success">● Active: ${activeUsers}</span> &nbsp;•&nbsp; <span class="text-info">● Hosts: ${s.total_hosts}</span> &nbsp;•&nbsp; <span class="text-pink">● Lenders: ${s.total_lenders}</span>`;
-      renderUsers();
-
-      allEquipment = eqRes.data || [];
-      const approvedCnt = allEquipment.filter((e) => e.listing_status === 'approved').length;
-      const pendingCnt = allEquipment.filter((e) => e.listing_status === 'pending').length;
-      const rejectedCnt = allEquipment.filter((e) => e.listing_status === 'rejected').length;
-      document.getElementById('eqSummaryBar').innerHTML = `Total Listings: <strong class="text-white">${allEquipment.length}</strong> &nbsp;•&nbsp; <span class="text-success">● Approved: ${approvedCnt}</span> &nbsp;•&nbsp; <span class="text-warning">● Pending: ${pendingCnt}</span> &nbsp;•&nbsp; <span class="text-danger">● Rejected: ${rejectedCnt}</span>`;
-      renderEquipment();
-
-      // Overview chart & queues
-      const bookings = bkRes.data || [];
-      const chartAmounts = bookings.slice(0, 7).reverse().map((b) => Number(b.total_amount));
-      const chartLabels = bookings.slice(0, 7).reverse().map((b) => b.event_type.slice(0, 6));
-      HH.renderAreaChart('adminTrendChart', chartAmounts.length >= 2 ? chartAmounts : [1200, 1800, 1500, 3400, 3900], chartLabels.length >= 2 ? chartLabels : ['Bday', 'Fiesta', 'School', 'Wed', 'Church']);
-
-      const pendingItems = allEquipment.filter((e) => e.listing_status === 'pending');
-      document.getElementById('pendingQueueList').innerHTML = pendingItems.length
-        ? pendingItems.map((e) => `
-            <div class="d-flex align-items-center justify-content-between gap-2 py-2 border-bottom border-secondary border-opacity-25">
-              <div class="d-flex align-items-center gap-2 min-w-0">
-                <img src="${HH.escapeHtml(e.image_url || '/images/equipment/default-equipment.svg')}" class="dash-thumb" alt="" />
-                <div class="min-w-0">
-                  <div class="fw-semibold small text-truncate text-white">${HH.escapeHtml(e.equipment_name)}</div>
-                  <div class="text-secondary" style="font-size:0.74rem;">${HH.escapeHtml(e.lender_name)}</div>
-                </div>
-              </div>
-              <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-success btn-sm rounded-3" onclick="moderateEquipment('${e.id}','approved')">Approve</button>
-                <button class="btn btn-outline-secondary btn-sm rounded-3" onclick="switchSection('equipment')">Inspect</button>
-              </div>
-            </div>
-          `).join('')
-        : `<p class="small text-secondary mb-0">All equipment listings have been reviewed.</p>`;
-
-      const payments = payRes.data || [];
-      document.getElementById('recentTxBody').innerHTML = payments.slice(0, 4).map((p) => `
-        <tr>
-          <td class="fw-semibold text-white">${HH.escapeHtml(p.payer_name)}</td>
-          <td class="text-secondary">${HH.escapeHtml(p.payment_method)}</td>
-          <td class="text-secondary"><small>${HH.formatDate(p.created_at)}</small></td>
-          <td class="fw-bold text-pink">${HH.formatPeso(p.amount)}</td>
-          <td>${HH.statusBadge(p.payment_status)}</td>
-        </tr>
-      `).join('') || `<tr><td colspan="5" class="text-center text-secondary py-3">No transactions yet.</td></tr>`;
-
-      const logs = audRes.data || [];
-      const dotColors = ['#f4729b', '#fbbf24', '#34d399', '#60a5fa'];
-      document.getElementById('overviewAuditFeed').innerHTML = logs.slice(0, 5).map((a, idx) => `
-        <div class="dash-timeline-item">
-          <span class="dash-timeline-dot" style="background:${dotColors[idx % dotColors.length]};"></span>
-          <div class="small">
-            <div class="text-white fw-semibold">${HH.escapeHtml(a.actor_name || 'System')}</div>
-            <div class="text-secondary" style="font-size:0.75rem;"><code>${HH.escapeHtml(a.action)}</code> • ${HH.formatDate(a.created_at)}</div>
-          </div>
-        </div>
-      `).join('') || `<p class="small text-secondary mb-0">No audit entries yet.</p>`;
-
-      document.getElementById('bookingsBody').innerHTML = bookings.map((b) => `
-        <tr>
-          <td class="fw-semibold text-white">${HH.escapeHtml(b.equipment_name)}</td>
-          <td>${HH.escapeHtml(b.host_name)}</td>
-          <td>${HH.escapeHtml(b.lender_name)}</td>
-          <td><small class="text-secondary">${HH.formatDate(b.start_date)} – ${HH.formatDate(b.end_date)}</small></td>
-          <td class="fw-semibold text-white">${HH.formatPeso(b.total_amount)}</td>
-          <td>${HH.statusBadge(b.booking_status)}</td>
-          <td>${b.payment_status ? HH.statusBadge(b.payment_status) : HH.statusBadge('Unpaid')}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('paymentsBody').innerHTML = payments.map((p) => `
-        <tr>
-          <td class="fw-semibold text-white">${HH.escapeHtml(p.payer_name)}</td>
-          <td>${HH.escapeHtml(p.lender_name)}</td>
-          <td>${HH.escapeHtml(p.equipment_name)}</td>
-          <td>${HH.escapeHtml(p.payment_method)} <br/><code>${HH.escapeHtml(p.reference_number || '—')}</code></td>
-          <td class="fw-bold text-white">${HH.formatPeso(p.amount)}</td>
-          <td>${HH.statusBadge(p.payment_status)}</td>
-          <td>
-            ${p.payment_status === 'Pending Verification' ? `
-              <div class="d-flex gap-1">
-                <button class="btn btn-success btn-sm rounded-3" onclick="verifyPayment('${p.id}','Verified')">Verify</button>
-                <button class="btn btn-outline-danger btn-sm rounded-3" onclick="verifyPayment('${p.id}','Rejected')">Reject</button>
-              </div>
-            ` : '<small class="text-secondary">—</small>'}
-          </td>
-        </tr>
-      `).join('');
-
-      document.getElementById('categoriesBody').innerHTML = (catRes.data || []).map((c) => `
-        <tr><td>${c.id}</td><td class="fw-semibold text-white">${HH.escapeHtml(c.category_name)}</td><td>${c.equipment_count}</td></tr>
-      `).join('');
-
-      document.getElementById('reportsBody').innerHTML = (repRes.data || []).map((r) => `
-        <tr>
-          <td>${HH.escapeHtml(r.reporter_name)}</td>
-          <td><span class="badge bg-secondary bg-opacity-25 text-white">${HH.escapeHtml(r.entity_type)}</span></td>
-          <td><small>${HH.escapeHtml(r.reason)}</small></td>
-          <td>${HH.statusBadge(r.status)}</td>
-          <td>
-            <div class="d-flex gap-1">
-              <button class="btn btn-outline-success btn-sm rounded-3" onclick="resolveReport('${r.id}','resolved')">Resolve</button>
-              <button class="btn btn-outline-secondary btn-sm rounded-3" onclick="resolveReport('${r.id}','dismissed')">Dismiss</button>
-            </div>
-          </td>
-        </tr>
-      `).join('') || `<tr><td colspan="5" class="text-center text-secondary py-4">No reports submitted.</td></tr>`;
-
-      document.getElementById('reviewsList').innerHTML = (revRes.data || []).map((r) => `
-        <div class="border-bottom border-secondary border-opacity-25 pb-2 mb-2">
-          <div class="d-flex justify-content-between"><strong class="text-white">${HH.escapeHtml(r.host_name)} &rarr; ${HH.escapeHtml(r.equipment_name)}</strong><span class="text-warning fw-bold">${r.rating}/5 ★</span></div>
-          <p class="small text-secondary mb-0">${HH.escapeHtml(r.comment || '')}</p>
-        </div>
-      `).join('') || `<p class="text-secondary small mb-0">No reviews yet.</p>`;
-
-      document.getElementById('auditBody').innerHTML = logs.map((a) => `
-        <tr>
-          <td><small class="text-secondary">${HH.formatDate(a.created_at)}</small></td>
-          <td>${HH.escapeHtml(a.actor_name || 'System')} <small class="text-secondary">(${HH.escapeHtml(a.actor_role || '—')})</small></td>
-          <td><code>${HH.escapeHtml(a.action)}</code></td>
-          <td><small class="text-secondary">${HH.escapeHtml(a.entity_type)}</small></td>
-        </tr>
-      `).join('');
-    }
-
-    document.getElementById('userSearch').addEventListener('input', renderUsers);
-    document.getElementById('userRoleFilter').addEventListener('change', renderUsers);
-    document.getElementById('eqSearch').addEventListener('input', renderEquipment);
-    document.getElementById('eqStatusFilter').addEventListener('change', renderEquipment);
-
-    document.getElementById('globalQuickSearch').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const val = e.target.value.trim();
-        switchSection('equipment');
-        document.getElementById('eqSearch').value = val;
-        renderEquipment();
-      }
-    });
 
     document.getElementById('categoryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -674,20 +707,30 @@
           }),
         });
         document.getElementById('categoryForm').reset();
-        HH.showToast('Category added.');
-        await loadAdminData();
+        HH.showToast('Category created.');
+        await loadAll();
       } catch (err) {
         HH.showToast(err.message, 'danger');
       }
     });
 
+    document.getElementById('usrSearch').addEventListener('input', renderUserGrid);
+    document.getElementById('eqSearch').addEventListener('input', renderEquipmentGrid);
+    document.getElementById('bkSearch').addEventListener('input', renderBookingList);
+    document.getElementById('auditSearch').addEventListener('input', renderAudit);
+
     document.addEventListener('DOMContentLoaded', async () => {
-      const user = await HH.requireAuth(['admin']);
-      if (!user) return;
-      document.getElementById('welcomeText').textContent = `${user.full_name} • Platform Administrator`;
-      document.getElementById('sidebarUserName').textContent = user.full_name;
-      document.getElementById('sidebarAvatar').innerHTML = HH.avatarHtml(user.full_name);
-      await loadAdminData();
+      HHUI.initSections(TITLES, 'overview');
+      HHUI.setHtml('usrGrid', HHUI.skeleton(6, 180));
+      HHUI.setHtml('eqGrid', HHUI.skeleton(6, 300));
+      HHUI.setHtml('bkList', HHUI.skeleton(3, 190));
+
+      me = await HH.requireAuth(['admin']);
+      if (!me) return;
+      HHUI.paintShell(me);
+      HHUI.setText('heroDate', HHUI.todayLabel());
+      HHUI.setText('heroGreeting', `${HHUI.greeting()}, ${HHUI.firstName(me.full_name)}`);
+      await loadAll();
     });
   </script>
 </body>
