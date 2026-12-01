@@ -67,8 +67,8 @@
         </div>
         <div class="d-flex align-items-center gap-2">
           <span class="dash-sync-pill d-none d-md-inline-flex"><span class="dash-sync-dot"></span> Live Sync</span>
-          <button type="button" class="d-btn d-btn-primary d-btn-lg" data-section="equipment" id="reviewPendingBtn">
-            <i class="bi bi-check2-square"></i> <span class="d-none d-sm-inline">Review Pending (0)</span>
+          <button type="button" class="d-btn d-btn-primary d-btn-lg d-none" data-section="equipment" id="reviewPendingBtn">
+            <i class="bi bi-check2-square"></i> <span class="d-none d-sm-inline">Review Pending</span>
           </button>
         </div>
       </header>
@@ -366,8 +366,14 @@
       const pendingPay = payments.filter((p) => p.payment_status === 'Pending Verification').length;
       HHUI.setBadge('navPayPending', pendingPay);
 
+      const pendingCount = stats.pending_approvals || 0;
       const rpBtn = document.getElementById('reviewPendingBtn');
-      if (rpBtn) rpBtn.innerHTML = `<i class="bi bi-check2-square"></i> <span class="d-none d-sm-inline">Review Pending (${stats.pending_approvals || 0})</span>`;
+      if (rpBtn) {
+        rpBtn.classList.toggle('d-none', pendingCount === 0);
+        if (pendingCount > 0) {
+          rpBtn.innerHTML = `<i class="bi bi-check2-square"></i> <span class="d-none d-sm-inline">Review Pending (${pendingCount})</span>`;
+        }
+      }
 
       HHUI.setText('heroSummary',
         `${HHUI.plural(stats.pending_approvals || 0, 'listing')} awaiting approval · ${HHUI.plural(pendingPay, 'payment')} pending verification · ${HHUI.plural(openReports, 'open report')}.`);
