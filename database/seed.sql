@@ -343,3 +343,182 @@ INSERT INTO notifications (user_id, title, message, is_read) VALUES
     'Your Maya payment reference MY-4412098712 for Platinum Videoke Machine is pending verification.',
     false
   );
+
+
+-- ============================================================================
+-- 8. Additional Tanauan City Demo Data
+-- ============================================================================
+INSERT INTO users (id, full_name, email, password_hash, phone, role, barangay, account_status) VALUES
+  (
+    '22222222-2222-4222-8222-222222222223',
+    'Carlo Villanueva',
+    'carlo.host@handaanhub.ph',
+    '$2b$10$kAwHKuKDulF3kWJlB6y6cO1SLx9Qmv9kQ2VhTKCFncoLG65/z4O5y',
+    '0917-200-0003',
+    'host',
+    'Brgy. Boot, Tanauan City, Batangas',
+    'active'
+  ),
+  (
+    '33333333-3333-4333-8333-333333333333',
+    'Mendoza Catering & Gear',
+    'mendoza.catering@handaanhub.ph',
+    '$2b$10$kAwHKuKDulF3kWJlB6y6cO1SLx9Qmv9kQ2VhTKCFncoLG65/z4O5y',
+    '0917-300-0003',
+    'lender',
+    'Brgy. Janopol Occidental, Tanauan City, Batangas',
+    'active'
+  )
+ON CONFLICT (email) DO NOTHING;
+
+INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, rental_price, price_unit, available_quantity, barangay, image_url, listing_status) VALUES
+  (
+    '44444444-4444-4444-8444-444444444413',
+    '33333333-3333-4333-8333-333333333333',
+    1,
+    'Gold Tiffany Chairs with Cushion',
+    'Elegant gold resin Tiffany chairs with white seat cushions for weddings, debuts, and baptismal receptions.',
+    65.00,
+    'per day',
+    60,
+    'Brgy. Janopol Occidental, Tanauan City, Batangas',
+    '/images/equipment/monoblock-chairs.svg',
+    'approved'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444414',
+    '33333333-3333-4333-8333-333333333333',
+    4,
+    'Giant Fiesta Kawali (36-Inch Wok)',
+    'Extra-large cast iron kawali for barangay fiesta lomi, pansit, and bulk frying.',
+    280.00,
+    'per day',
+    4,
+    'Brgy. Janopol Occidental, Tanauan City, Batangas',
+    '/images/equipment/cooking-pot.svg',
+    'approved'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444415',
+    '33333333-3333-4333-8333-333333333331',
+    6,
+    'Portable 3500W Backup Generator',
+    'Low-noise gasoline generator for outdoor evening events, videoke backup, and emergency power.',
+    1200.00,
+    'per day',
+    2,
+    'Brgy. Sambat, Tanauan City, Batangas',
+    '/images/equipment/default-equipment.svg',
+    'approved'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444416',
+    '33333333-3333-4333-8333-333333333333',
+    5,
+    'LED Letter Stand & Balloon Pillar Set',
+    'Illuminated marquee letters and 2 balloon pillar stands for birthdays and church anniversaries.',
+    480.00,
+    'per day',
+    3,
+    'Brgy. Boot, Tanauan City, Batangas',
+    '/images/equipment/backdrop-arch.svg',
+    'pending'
+  )
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO bookings (
+  id, host_id, equipment_id, lender_id, start_date, end_date, quantity,
+  event_type, event_location, additional_instructions, rental_duration,
+  daily_price, total_amount, booking_status
+) VALUES
+  (
+    '55555555-5555-4555-8555-555555555504',
+    '22222222-2222-4222-8222-222222222223',
+    '44444444-4444-4444-8444-444444444413',
+    '33333333-3333-4333-8333-333333333333',
+    CURRENT_DATE,
+    CURRENT_DATE + INTERVAL '1 day',
+    30,
+    'Wedding Reception',
+    'Brgy. Boot Covered Court, Tanauan City, Batangas',
+    'Please include white cushions.',
+    2,
+    65.00,
+    3900.00,
+    'Active Rental'
+  ),
+  (
+    '55555555-5555-4555-8555-555555555505',
+    '22222222-2222-4222-8222-222222222221',
+    '44444444-4444-4444-8444-444444444406',
+    '33333333-3333-4333-8333-333333333331',
+    CURRENT_DATE + INTERVAL '5 days',
+    CURRENT_DATE + INTERVAL '5 days',
+    1,
+    'School Activity',
+    'Tanauan North Central School, Brgy. Poblacion',
+    'Morning program setup by 6:30 AM.',
+    1,
+    1500.00,
+    1500.00,
+    'Awaiting Payment'
+  ),
+  (
+    '55555555-5555-4555-8555-555555555506',
+    '22222222-2222-4222-8222-222222222222',
+    '44444444-4444-4444-8444-444444444409',
+    '33333333-3333-4333-8333-333333333332',
+    CURRENT_DATE - INTERVAL '7 days',
+    CURRENT_DATE - INTERVAL '7 days',
+    6,
+    'Church Event',
+    'Brgy. Trapiche Chapel, Tanauan City, Batangas',
+    'Returned clean after fellowship lunch.',
+    1,
+    180.00,
+    1080.00,
+    'Completed'
+  )
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO payments (
+  id, booking_id, payer_id, payment_method, reference_number,
+  proof_of_payment_url, amount, payment_status, verified_by, verified_at
+) VALUES
+  (
+    '66666666-6666-4666-8666-666666666603',
+    '55555555-5555-4555-8555-555555555504',
+    '22222222-2222-4222-8222-222222222223',
+    'Bank Transfer',
+    'BPI-8834120045',
+    NULL,
+    3900.00,
+    'Verified',
+    '33333333-3333-4333-8333-333333333333',
+    NOW() - INTERVAL '1 day'
+  ),
+  (
+    '66666666-6666-4666-8666-666666666604',
+    '55555555-5555-4555-8555-555555555506',
+    '22222222-2222-4222-8222-222222222222',
+    'Cash',
+    'CASH-TRAPICHE-01',
+    NULL,
+    1080.00,
+    'Verified',
+    '33333333-3333-4333-8333-333333333332',
+    NOW() - INTERVAL '7 days'
+  )
+ON CONFLICT (booking_id) DO NOTHING;
+
+INSERT INTO reviews (id, booking_id, host_id, lender_id, equipment_id, rating, comment) VALUES
+  (
+    '77777777-7777-4777-8777-777777777702',
+    '55555555-5555-4555-8555-555555555506',
+    '22222222-2222-4222-8222-222222222222',
+    '33333333-3333-4333-8333-333333333332',
+    '44444444-4444-4444-8444-444444444409',
+    5,
+    'Chafing dishes kept the food warm all afternoon. Smooth pickup in Brgy. Pagaspas!'
+  )
+ON CONFLICT (booking_id) DO NOTHING;
