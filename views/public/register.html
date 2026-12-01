@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="/images/handaan-hub-mark.svg" />
   <link href="/css/style.css" rel="stylesheet" />
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 auth-backdrop">
   <nav class="navbar navbar-hh py-2">
     <div class="container">
       <a class="brand-mark" href="/">
@@ -26,8 +26,12 @@
   <main class="container my-auto py-5">
     <div class="row justify-content-center">
       <div class="col-md-7 col-lg-6">
-        <div class="hh-card p-4 p-md-5">
-          <h1 class="h3 fw-bold mb-1">Join Handaan Hub</h1>
+        <div class="auth-card p-4 p-md-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="/images/handaan-hub-mark.svg" alt="Handaan Hub" style="height: 28px; width: auto;" />
+            <span class="small text-uppercase fw-bold text-mint" style="letter-spacing: 0.08em;">Create Account</span>
+          </div>
+          <h1 class="h3 fw-bold mb-1 text-white">Join Handaan Hub</h1>
           <p class="text-secondary small mb-4">Register as a Host to rent equipment or as a Lender to share your gear.</p>
 
           <div id="registerError" class="alert alert-danger d-none py-2 small"></div>
