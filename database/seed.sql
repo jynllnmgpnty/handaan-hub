@@ -382,7 +382,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     60,
     'Brgy. Janopol Occidental, Tanauan City, Batangas',
-    '/images/equipment/monoblock-chairs.jpg',
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Imported_Chiavari_Chair.jpg?width=800',
     'approved'
   ),
   (
@@ -395,7 +395,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     4,
     'Brgy. Janopol Occidental, Tanauan City, Batangas',
-    '/images/equipment/cooking-pot.jpg',
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Wok_Cooking.jpg?width=800',
     'approved'
   ),
   (
@@ -408,7 +408,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     2,
     'Brgy. Sambat, Tanauan City, Batangas',
-    '/images/equipment/misting-fan.jpg',
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Portable_electrical_generator_angle.jpg?width=800',
     'approved'
   ),
   (
