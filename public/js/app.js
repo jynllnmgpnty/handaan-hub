@@ -157,15 +157,18 @@
         modalEl.tabIndex = -1;
         modalEl.innerHTML = `
           <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 border-0 shadow">
-              <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold" id="hhConfirmTitle"></h5>
+            <div class="modal-content rounded-4 shadow">
+              <div class="modal-header border-0 pb-1">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="stat-tile-icon tone-red" style="width:34px;height:34px;font-size:0.95rem;"><i class="bi bi-exclamation-triangle"></i></span>
+                  <h5 class="modal-title fw-bold mb-0" id="hhConfirmTitle"></h5>
+                </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
               </div>
-              <div class="modal-body text-secondary" id="hhConfirmMessage"></div>
-              <div class="modal-footer border-0 pt-0">
+              <div class="modal-body text-secondary pt-2" id="hhConfirmMessage"></div>
+              <div class="modal-footer border-0 pt-0 gap-2">
                 <button type="button" class="d-btn d-btn-ghost d-btn-lg" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn rounded-3" id="hhConfirmOkBtn"></button>
+                <button type="button" class="d-btn d-btn-danger d-btn-lg" id="hhConfirmOkBtn"></button>
               </div>
             </div>
           </div>
@@ -177,7 +180,12 @@
       document.getElementById('hhConfirmMessage').textContent = message;
       const okBtn = document.getElementById('hhConfirmOkBtn');
       okBtn.textContent = confirmLabel;
-      okBtn.className = `btn rounded-3 ${confirmBtnClass}`;
+      const mappedClass = confirmBtnClass === 'btn-success'
+        ? 'd-btn d-btn-success d-btn-lg'
+        : confirmBtnClass === 'btn-warning'
+        ? 'd-btn d-btn-primary d-btn-lg'
+        : 'd-btn d-btn-danger d-btn-lg';
+      okBtn.className = mappedClass;
 
       const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
       let settled = false;
@@ -244,7 +252,9 @@
         <a href="${dashboardPathForRole(user.role)}" class="btn btn-terracotta btn-sm px-3">
           <i class="bi bi-speedometer2 me-1"></i> Dashboard
         </a>
-        <button type="button" id="navLogoutBtn" class="btn btn-outline-secondary btn-sm px-3">Logout</button>
+        <button type="button" id="navLogoutBtn" class="d-btn d-btn-logout rounded-pill px-3 py-1" style="font-size:0.82rem;">
+          <i class="bi bi-box-arrow-right"></i> Log Out
+        </button>
       `;
       document.getElementById('navLogoutBtn').addEventListener('click', logout);
     } else {

@@ -198,13 +198,44 @@ const createCategory = asyncHandler(async (req, res) => {
   });
 });
 
-const getAuditLogs = asyncHandler(async (_req, res) => {
+const getAuditLogs = asyncHandler(async (req, res) => {
+  const entityType = sanitizeString(req.query.entity_type || '', 50);
+  const role = sanitizeString(req.query.role || '', 20).toLowerCase();
+  const action = sanitizeString(req.query.action || '', 100);
+  const search = sanitizeString(req.query.search || '', 120);
+
+  const conditions = [];
+  const params = [];
+
+  if (entityType) {
+    params.push(entityType);
+    conditions.push(`a.entity_type = $${params.length}`);
+  }
+  if (role) {
+    params.push(role);
+    conditions.push(`u.role = $${params.length}`);
+  }
+  if (action) {
+    params.push(action);
+    conditions.push(`a.action = $${params.length}`);
+  }
+  if (search) {
+    params.push(`%${search}%`);
+    conditions.push(
+      `(a.action ILIKE $${params.length} OR a.entity_type ILIKE $${params.length} OR COALESCE(u.full_name, '') ILIKE $${params.length})`
+    );
+  }
+
+  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+
   const { rows } = await query(
     `SELECT a.*, u.full_name AS actor_name, u.role AS actor_role
      FROM audit_logs a
      LEFT JOIN users u ON u.id = a.user_id
+     ${whereClause}
      ORDER BY a.created_at DESC
-     LIMIT 100`
+     LIMIT 200`,
+    params
   );
 
   res.status(200).json({

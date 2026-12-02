@@ -51,8 +51,10 @@
               <div class="dash-user-name text-truncate" id="sidebarUserName">Loading…</div>
               <div class="dash-user-role" id="sidebarUserRole">Platform Administrator</div>
             </div>
-            <button type="button" class="dash-icon-btn" id="sidebarLogoutBtn" title="Logout"><i class="bi bi-box-arrow-right"></i></button>
           </div>
+          <button type="button" class="d-btn d-btn-logout w-100 mt-2" id="sidebarLogoutBtn">
+            <i class="bi bi-box-arrow-right"></i> Log Out
+          </button>
         </div>
       </div>
     </aside>
@@ -287,10 +289,33 @@
 
         <!-- =========================== AUDIT LOGS =========================== -->
         <section data-page="audit" class="d-none">
+          <div class="d-toolbar">
+            <div class="d-chips" id="auditChips"></div>
+            <span class="hh-pill hh-pill-pink" id="auditCountPill">0 events</span>
+          </div>
           <div class="d-card">
-            <div class="d-card-head flex-wrap">
-              <div><h3 class="d-card-title">Security &amp; Activity Audit Logs</h3><p class="d-card-sub">Chronological record of authentication, bookings, payments, and moderation</p></div>
-              <div class="d-search"><i class="bi bi-search"></i><input type="text" id="auditSearch" class="form-control form-control-sm" placeholder="Filter by action, user, entity…" /></div>
+            <div class="d-card-head flex-wrap gap-2">
+              <div>
+                <h3 class="d-card-title">Security &amp; Activity Audit Logs</h3>
+                <p class="d-card-sub">Filter chronologically by category, role, action, or keyword</p>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <select id="auditRoleFilter" class="form-select form-select-sm" style="width:auto;min-width:130px;">
+                  <option value="">All Roles</option>
+                  <option value="admin">Admin</option>
+                  <option value="lender">Lender</option>
+                  <option value="host">Host</option>
+                  <option value="system">System</option>
+                </select>
+                <select id="auditActionFilter" class="form-select form-select-sm" style="width:auto;min-width:170px;">
+                  <option value="">All Actions</option>
+                </select>
+                <div class="d-search" style="min-width:210px;">
+                  <i class="bi bi-search"></i>
+                  <input type="text" id="auditSearch" class="form-control form-control-sm" placeholder="Search actor, action, entity…" />
+                </div>
+                <button type="button" class="d-btn d-btn-ghost" id="auditResetBtn" title="Reset filters"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+              </div>
             </div>
             <div class="d-card-body"><div class="tl" id="auditList"></div></div>
           </div>
@@ -341,6 +366,7 @@
     let bkFilter = 'all';
     let payFilter = 'all';
     let repFilter = 'all';
+    let auditFilter = 'all';
 
     const B = HHUI.btn;
     const inBkGroup = (b, g) => !BK_GROUPS[g] || BK_GROUPS[g].includes(b.booking_status);
@@ -616,15 +642,68 @@
     }
 
     /* ------------------------------------------------------------ Audit */
+    function auditMatchesCategory(a, cat) {
+      if (cat === 'all') return true;
+      const ent = String(a.entity_type || '').toLowerCase();
+      const act = String(a.action || '').toUpperCase();
+      if (cat === 'report') return ent === 'report' || act.startsWith('REPORT_');
+      if (cat === 'equipment') return (ent === 'equipment' || ent === 'equipment_category') && !act.startsWith('REPORT_');
+      if (cat === 'user') return ent === 'user' && !act.startsWith('REPORT_');
+      if (cat === 'booking') return ent === 'booking' && !act.startsWith('REPORT_');
+      return ent === cat;
+    }
+
     function renderAudit() {
+      const c = (cat) => auditLogs.filter((a) => auditMatchesCategory(a, cat)).length;
+      HHUI.chips('auditChips', [
+        { value: 'all', label: 'All Events', count: auditLogs.length },
+        { value: 'user', label: 'Auth & Users', count: c('user') },
+        { value: 'equipment', label: 'Equipment', count: c('equipment') },
+        { value: 'booking', label: 'Bookings', count: c('booking') },
+        { value: 'payment', label: 'Payments', count: c('payment') },
+        { value: 'review', label: 'Reviews', count: c('review') },
+        { value: 'report', label: 'Reports', count: c('report') },
+      ], auditFilter, (v) => { auditFilter = v; renderAuditList(); });
+
+      const actSel = document.getElementById('auditActionFilter');
+      const prevAction = actSel.value;
+      const actions = [...new Set(auditLogs.map((a) => a.action).filter(Boolean))].sort();
+      actSel.innerHTML = '<option value="">All Actions</option>' + actions.map((act) => {
+        const label = act.toLowerCase().replace(/_/g, ' ').replace(/^\w/, (ch) => ch.toUpperCase());
+        return `<option value="${HH.escapeHtml(act)}">${HH.escapeHtml(label)}</option>`;
+      }).join('');
+      if (actions.includes(prevAction)) actSel.value = prevAction;
+
+      renderAuditList();
+    }
+
+    function renderAuditList() {
+      const roleVal = document.getElementById('auditRoleFilter').value;
+      const actionVal = document.getElementById('auditActionFilter').value;
       const q = document.getElementById('auditSearch').value.trim().toLowerCase();
-      const list = auditLogs.filter((a) => !q
-        || String(a.action).toLowerCase().includes(q)
-        || String(a.actor_name || '').toLowerCase().includes(q)
-        || String(a.entity_type || '').toLowerCase().includes(q));
+
+      const list = auditLogs.filter((a) => {
+        if (!auditMatchesCategory(a, auditFilter)) return false;
+        const actorRole = String(a.actor_role || 'system').toLowerCase();
+        if (roleVal && actorRole !== roleVal) return false;
+        if (actionVal && a.action !== actionVal) return false;
+        if (q) {
+          const actionHuman = String(a.action || '').toLowerCase().replace(/_/g, ' ');
+          const match =
+            String(a.action || '').toLowerCase().includes(q) ||
+            actionHuman.includes(q) ||
+            String(a.actor_name || 'system').toLowerCase().includes(q) ||
+            actorRole.includes(q) ||
+            String(a.entity_type || '').toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      HHUI.setText('auditCountPill', `Showing ${list.length} of ${auditLogs.length}`);
       HHUI.setHtml('auditList', list.length
         ? list.map(HHUI.auditItem).join('')
-        : HHUI.empty('journal-text', 'No matching log entries', 'Try clearing your filter.'));
+        : HHUI.empty('journal-text', 'No matching audit logs', 'Adjust or reset your category, role, action, or search filter.'));
     }
 
     /* ------------------------------------------------------------- Data */
@@ -733,7 +812,16 @@
     document.getElementById('usrSearch').addEventListener('input', renderUserGrid);
     document.getElementById('eqSearch').addEventListener('input', renderEquipmentGrid);
     document.getElementById('bkSearch').addEventListener('input', renderBookingList);
-    document.getElementById('auditSearch').addEventListener('input', renderAudit);
+    document.getElementById('auditSearch').addEventListener('input', renderAuditList);
+    document.getElementById('auditRoleFilter').addEventListener('change', renderAuditList);
+    document.getElementById('auditActionFilter').addEventListener('change', renderAuditList);
+    document.getElementById('auditResetBtn').addEventListener('click', () => {
+      auditFilter = 'all';
+      document.getElementById('auditRoleFilter').value = '';
+      document.getElementById('auditActionFilter').value = '';
+      document.getElementById('auditSearch').value = '';
+      renderAudit();
+    });
 
     document.addEventListener('DOMContentLoaded', async () => {
       HHUI.initSections(TITLES, 'overview');

@@ -354,8 +354,23 @@ body {
 .d-btn-ghost:hover { background: var(--d-surface-3); color: #fff; }
 .d-btn-success { background: rgba(16, 185, 129, 0.12); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
 .d-btn-success:hover { background: #10b981; color: #fff; }
-.d-btn-danger { background: rgba(239, 68, 68, 0.1); color: #f87171; border-color: rgba(239, 68, 68, 0.28); }
+.d-btn-danger { background: rgba(239, 68, 68, 0.12); color: #f87171; border-color: rgba(239, 68, 68, 0.3); }
 .d-btn-danger:hover { background: #ef4444; color: #fff; }
+.d-btn-logout {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(244, 114, 155, 0.16) 100%);
+  color: #fda4af;
+  border: 1px solid rgba(244, 114, 155, 0.32);
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.d-btn-logout:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #f4729b 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+  transform: translateY(-1px);
+}
 .d-btn-info { background: rgba(59, 130, 246, 0.12); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3); }
 .d-btn-info:hover { background: #3b82f6; color: #fff; }
 .dash-cta-btn {
