@@ -80,35 +80,46 @@
     return `<span class="hh-pill hh-pill-${tone}"><span class="hh-pill-dot"></span>${escapeHtml(label)}</span>`;
   }
 
+  let activeFetches = 0;
+  let loaderHolds = 0;
+  let windowLoaded = false;
+  let initialLoadCompleted = false;
+
   async function apiFetch(url, options = {}) {
-    const headers = new Headers(options.headers || {});
-    const token = getToken();
-    if (token && !headers.has('Authorization')) {
-      headers.set('Authorization', `Bearer ${token}`);
+    activeFetches += 1;
+    try {
+      const headers = new Headers(options.headers || {});
+      const token = getToken();
+      if (token && !headers.has('Authorization')) {
+        headers.set('Authorization', `Bearer ${token}`);
+      }
+      if (!(options.body instanceof FormData) && options.body && !headers.has('Content-Type')) {
+        headers.set('Content-Type', 'application/json');
+      }
+
+      const res = await fetch(url, {
+        ...options,
+        headers,
+        credentials: 'same-origin',
+      });
+
+      const data = await res.json().catch(() => ({
+        success: false,
+        message: 'Invalid server response.',
+      }));
+
+      if (!res.ok) {
+        const err = new Error(data.message || `Request failed (${res.status})`);
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+
+      return data;
+    } finally {
+      activeFetches = Math.max(0, activeFetches - 1);
+      if (!initialLoadCompleted) tryHideInitialLoader();
     }
-    if (!(options.body instanceof FormData) && options.body && !headers.has('Content-Type')) {
-      headers.set('Content-Type', 'application/json');
-    }
-
-    const res = await fetch(url, {
-      ...options,
-      headers,
-      credentials: 'same-origin',
-    });
-
-    const data = await res.json().catch(() => ({
-      success: false,
-      message: 'Invalid server response.',
-    }));
-
-    if (!res.ok) {
-      const err = new Error(data.message || `Request failed (${res.status})`);
-      err.status = res.status;
-      err.data = data;
-      throw err;
-    }
-
-    return data;
   }
 
   function ensureToastContainer() {
@@ -395,6 +406,27 @@
     }, wait);
   }
 
+  function holdLoader(message) {
+    loaderHolds += 1;
+    if (message) showLoader(message);
+  }
+
+  function releaseLoader() {
+    loaderHolds = Math.max(0, loaderHolds - 1);
+    tryHideInitialLoader();
+  }
+
+  function tryHideInitialLoader() {
+    if (initialLoadCompleted) return;
+    if (!windowLoaded || loaderHolds > 0 || activeFetches > 0) return;
+    if (loaderTimer) clearTimeout(loaderTimer);
+    loaderTimer = setTimeout(() => {
+      if (loaderHolds > 0 || activeFetches > 0) return;
+      initialLoadCompleted = true;
+      hideLoader(false);
+    }, 120);
+  }
+
   // Mount immediately when script executes so every page shows the animated loader
   if (document.body) {
     ensureLoader();
@@ -402,12 +434,22 @@
     document.addEventListener('DOMContentLoaded', ensureLoader, { once: true });
   }
 
-  // Smooth fade-out once page resources finish loading (+ safety timeout)
-  window.addEventListener('load', () => hideLoader(false));
-  window.addEventListener('pageshow', (e) => {
-    if (e.persisted) hideLoader(true);
+  // Only fade out once window is loaded AND all held/in-flight initial data finishes
+  window.addEventListener('load', () => {
+    windowLoaded = true;
+    tryHideInitialLoader();
   });
-  setTimeout(() => hideLoader(true), 3500);
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      initialLoadCompleted = true;
+      hideLoader(true);
+    }
+  });
+  // Safety fallback if a network request stalls indefinitely
+  setTimeout(() => {
+    initialLoadCompleted = true;
+    hideLoader(true);
+  }, 15000);
 
   // Show loader on internal page navigation clicks
   document.addEventListener('click', (e) => {
@@ -452,6 +494,8 @@
     renderAreaChart,
     showLoader,
     hideLoader,
+    holdLoader,
+    releaseLoader,
     apiFetch,
     showToast,
     confirmAction,

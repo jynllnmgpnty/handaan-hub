@@ -596,20 +596,25 @@
 
     document.getElementById('bkSearch').addEventListener('input', renderBookingList);
 
+    HH.holdLoader('Loading Host Dashboard…');
     document.addEventListener('DOMContentLoaded', async () => {
-      HHUI.initSections(TITLES, 'overview');
-      HHUI.setHtml('upcomingList', HHUI.skeleton(2, 170));
-      HHUI.setHtml('bkList', HHUI.skeleton(3, 190));
-      HHUI.setHtml('payList', HHUI.skeleton(3, 90));
+      try {
+        HHUI.initSections(TITLES, 'overview');
+        HHUI.setHtml('upcomingList', HHUI.skeleton(2, 170));
+        HHUI.setHtml('bkList', HHUI.skeleton(3, 190));
+        HHUI.setHtml('payList', HHUI.skeleton(3, 90));
 
-      me = await HH.requireAuth(['host', 'admin']);
-      if (!me) return;
-      HHUI.paintShell(me);
-      HHUI.setText('heroDate', HHUI.todayLabel());
-      HHUI.setText('heroGreeting', `${HHUI.greeting()}, ${HHUI.firstName(me.full_name)}`);
-      HHUI.initProfile(me, (u) => { me = u; });
-      HHUI.bindMarkAllRead('markAllReadBtn', loadAll);
-      await loadAll();
+        me = await HH.requireAuth(['host', 'admin']);
+        if (!me) return;
+        HHUI.paintShell(me);
+        HHUI.setText('heroDate', HHUI.todayLabel());
+        HHUI.setText('heroGreeting', `${HHUI.greeting()}, ${HHUI.firstName(me.full_name)}`);
+        HHUI.initProfile(me, (u) => { me = u; });
+        HHUI.bindMarkAllRead('markAllReadBtn', loadAll);
+        await loadAll();
+      } finally {
+        HH.releaseLoader();
+      }
     });
   </script>
 </body>

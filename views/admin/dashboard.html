@@ -823,18 +823,23 @@
       renderAudit();
     });
 
+    HH.holdLoader('Loading Admin Console…');
     document.addEventListener('DOMContentLoaded', async () => {
-      HHUI.initSections(TITLES, 'overview');
-      HHUI.setHtml('usrGrid', HHUI.skeleton(6, 180));
-      HHUI.setHtml('eqGrid', HHUI.skeleton(6, 300));
-      HHUI.setHtml('bkList', HHUI.skeleton(3, 190));
+      try {
+        HHUI.initSections(TITLES, 'overview');
+        HHUI.setHtml('usrGrid', HHUI.skeleton(6, 180));
+        HHUI.setHtml('eqGrid', HHUI.skeleton(6, 300));
+        HHUI.setHtml('bkList', HHUI.skeleton(3, 190));
 
-      me = await HH.requireAuth(['admin']);
-      if (!me) return;
-      HHUI.paintShell(me);
-      HHUI.setText('heroDate', HHUI.todayLabel());
-      HHUI.setText('heroGreeting', `${HHUI.greeting()}, ${HHUI.firstName(me.full_name)}`);
-      await loadAll();
+        me = await HH.requireAuth(['admin']);
+        if (!me) return;
+        HHUI.paintShell(me);
+        HHUI.setText('heroDate', HHUI.todayLabel());
+        HHUI.setText('heroGreeting', `${HHUI.greeting()}, ${HHUI.firstName(me.full_name)}`);
+        await loadAll();
+      } finally {
+        HH.releaseLoader();
+      }
     });
   </script>
 </body>

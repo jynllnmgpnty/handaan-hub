@@ -449,7 +449,14 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', loadFeaturedEquipment);
+    HH.holdLoader('Loading Handaan Hub…');
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await loadFeaturedEquipment();
+      } finally {
+        HH.releaseLoader();
+      }
+    });
   </script>
 </body>
 </html>

@@ -338,7 +338,14 @@
       }
     });
 
-    document.addEventListener('DOMContentLoaded', loadDetail);
+    HH.holdLoader('Loading Equipment Details…');
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await loadDetail();
+      } finally {
+        HH.releaseLoader();
+      }
+    });
   </script>
 </body>
 </html>
