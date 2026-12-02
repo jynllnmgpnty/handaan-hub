@@ -894,12 +894,19 @@ body {
   color: var(--d-accent);
 }
 
+.hh-select-sm .hh-select-trigger {
+  padding: 0.38rem 0.72rem;
+  font-size: 0.82rem;
+  border-radius: 9px;
+}
+
 .hh-select-menu {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  z-index: 1055;
+  min-width: 190px;
+  z-index: 1085;
   background-color: #16171b;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;

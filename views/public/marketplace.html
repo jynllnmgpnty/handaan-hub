@@ -204,7 +204,10 @@
         await loadCategories();
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('search')) document.getElementById('searchInput').value = urlParams.get('search');
-        if (urlParams.get('category')) document.getElementById('categorySelect').value = urlParams.get('category');
+        if (urlParams.get('category')) {
+          document.getElementById('categorySelect').value = urlParams.get('category');
+          HH.syncSelects();
+        }
         if (urlParams.get('barangay')) document.getElementById('barangayInput').value = urlParams.get('barangay');
         await loadEquipment();
       } finally {

@@ -481,6 +481,164 @@
     }
   });
 
+  /* --------------------------------------- Global Custom Dark Dropdowns */
+  function enhanceSelect(select) {
+    if (!select || select.dataset.hhEnhanced === '1' || select.multiple) return;
+    select.dataset.hhEnhanced = '1';
+
+    const wrap = document.createElement('div');
+    const isSm = select.classList.contains('form-select-sm');
+    wrap.className = `hh-select${isSm ? ' hh-select-sm' : ''}`;
+    if (select.style.minWidth) wrap.style.minWidth = select.style.minWidth;
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'hh-select-trigger';
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.innerHTML = `
+      <span class="text-truncate hh-sel-label"></span>
+      <i class="bi bi-chevron-down hh-select-chevron"></i>
+    `;
+
+    const menu = document.createElement('div');
+    menu.className = 'hh-select-menu';
+    menu.innerHTML = `
+      <div class="hh-select-search d-none">
+        <div class="dash-search-wrap">
+          <i class="bi bi-search"></i>
+          <input type="text" class="form-control form-control-sm hh-sel-search" placeholder="Search options…" autocomplete="off" />
+        </div>
+      </div>
+      <div class="hh-select-list"></div>
+    `;
+
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+    select.style.display = 'none';
+    wrap.appendChild(trigger);
+    wrap.appendChild(menu);
+
+    const labelEl = trigger.querySelector('.hh-sel-label');
+    const searchBox = menu.querySelector('.hh-select-search');
+    const searchInput = menu.querySelector('.hh-sel-search');
+    const listEl = menu.querySelector('.hh-select-list');
+
+    function syncLabel() {
+      const opt = select.options[select.selectedIndex] || select.options[0];
+      if (!opt) {
+        labelEl.textContent = 'Select…';
+        labelEl.classList.add('placeholder-text');
+        return;
+      }
+      labelEl.textContent = opt.textContent;
+      labelEl.classList.toggle('placeholder-text', opt.value === '' && select.required);
+    }
+
+    function renderOptions(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const opts = Array.from(select.options);
+      searchBox.classList.toggle('d-none', opts.length < 8);
+      const filtered = opts.filter((o) => o.textContent.toLowerCase().includes(q));
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="text-center small text-secondary py-2">No matching option</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map((o) => {
+        const isSel = o.value === select.value;
+        return `
+          <button type="button" class="hh-select-option ${isSel ? 'selected' : ''}" data-value="${escapeHtml(o.value)}">
+            <span class="text-truncate">${escapeHtml(o.textContent)}</span>
+            ${isSel ? '<i class="bi bi-check-lg flex-shrink-0"></i>' : ''}
+          </button>`;
+      }).join('');
+    }
+
+    function setOpen(open) {
+      if (open) {
+        document.querySelectorAll('.hh-select.open').forEach((other) => {
+          if (other !== wrap) other.classList.remove('open');
+        });
+      }
+      wrap.classList.toggle('open', open);
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        searchInput.value = '';
+        renderOptions('');
+        if (!searchBox.classList.contains('d-none')) {
+          setTimeout(() => searchInput.focus(), 10);
+        }
+      }
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!wrap.classList.contains('open'));
+    });
+
+    searchInput.addEventListener('input', (e) => renderOptions(e.target.value));
+
+    listEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.hh-select-option');
+      if (!btn) return;
+      select.value = btn.dataset.value;
+      syncLabel();
+      setOpen(false);
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    select.addEventListener('change', syncLabel);
+
+    const optObserver = new MutationObserver(() => {
+      syncLabel();
+      if (wrap.classList.contains('open')) renderOptions(searchInput.value);
+    });
+    optObserver.observe(select, { childList: true, subtree: true });
+
+    const form = select.closest('form');
+    if (form) {
+      form.addEventListener('reset', () => setTimeout(syncLabel, 0));
+    }
+
+    select._hhSync = syncLabel;
+    syncLabel();
+  }
+
+  function enhanceSelects(root = document) {
+    root.querySelectorAll('select.form-select').forEach(enhanceSelect);
+  }
+
+  function syncSelects() {
+    document.querySelectorAll('select[data-hh-enhanced="1"]').forEach((s) => {
+      if (typeof s._hhSync === 'function') s._hhSync();
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.hh-select')) {
+      document.querySelectorAll('.hh-select.open').forEach((el) => el.classList.remove('open'));
+    }
+  });
+
+  document.addEventListener('shown.bs.modal', () => {
+    enhanceSelects();
+    syncSelects();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    enhanceSelects();
+    const domObs = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        for (const node of m.addedNodes) {
+          if (node.nodeType === 1) {
+            if (node.matches && node.matches('select.form-select')) enhanceSelect(node);
+            else if (node.querySelectorAll) enhanceSelects(node);
+          }
+        }
+      }
+    });
+    if (document.body) domObs.observe(document.body, { childList: true, subtree: true });
+  });
+
   window.HH = {
     getToken,
     getUser,
@@ -496,6 +654,8 @@
     hideLoader,
     holdLoader,
     releaseLoader,
+    enhanceSelects,
+    syncSelects,
     apiFetch,
     showToast,
     confirmAction,
