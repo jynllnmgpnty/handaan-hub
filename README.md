@@ -45,21 +45,7 @@ erDiagram
 
 ---
 
-## 4. Demo Accounts (Sample Data)
-
-All seeded accounts in `database/seed.sql` use the password: **`Handaan2026!`**
-
-| Role | Name | Email | Barangay (Tanauan City, Batangas) |
-| :--- | :--- | :--- | :--- |
-| **Admin** | Barangay Admin Cruz | `admin@handaanhub.ph` | Brgy. Poblacion |
-| **Host** | Maria Santos | `maria.host@handaanhub.ph` | Brgy. Darasa |
-| **Host** | Juan Dela Cruz | `juan.host@handaanhub.ph` | Brgy. Trapiche |
-| **Lender** | Reyes Family Party Rentals | `reyes.rentals@handaanhub.ph` | Brgy. Sambat |
-| **Lender** | Liza Barangay Events & Gear | `liza.party@handaanhub.ph` | Brgy. Ambulong |
-
----
-
-## 5. Local Setup Instructions
+## 4. Local Setup Instructions
 
 1. **Clone the repository and install dependencies:**
    ```bash
@@ -85,7 +71,7 @@ All seeded accounts in `database/seed.sql` use the password: **`Handaan2026!`**
 
 ---
 
-## 6. REST API Endpoints
+## 5. REST API Endpoints
 
 All API responses follow a consistent JSON envelope:
 ```json
@@ -126,14 +112,14 @@ All API responses follow a consistent JSON envelope:
 
 ---
 
-## 7. Testing & Postman
+## 6. Testing & Postman
 
 - **Automated Tests:** Run `npm test` to execute unit tests (`tests/validators.test.js`) and HTTP/RBAC contract tests (`tests/api.test.js`).
 - **Postman Collection:** Import `docs/handaan-hub.postman_collection.json` into Postman, run **3. Auth - Login** to auto-populate `{{token}}`, and test all GET/POST/PATCH workflows.
 
 ---
 
-## 8. Render Deployment Instructions
+## 7. Render Deployment Instructions
 
 1. Push the repository to **GitHub** (ensure `.env` is ignored via `.gitignore`).
 2. Create a new **Web Service** on [Render](https://render.com/) connected to your GitHub repository (or use the included `render.yaml` Blueprint).
@@ -151,7 +137,7 @@ All API responses follow a consistent JSON envelope:
 
 ---
 
-## 9. PaaS vs. IaaS (Shared Responsibility Model)
+## 8. PaaS vs. IaaS (Shared Responsibility Model)
 
 Handaan Hub is deployed using **Platform as a Service (PaaS)**—specifically **Render** for Node.js application hosting and **Supabase** for managed PostgreSQL—rather than **Infrastructure as a Service (IaaS)** such as raw AWS EC2 or Google Compute Engine VMs.
 
