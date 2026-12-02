@@ -738,3 +738,113 @@ body {
 .star-input button { background: none; border: 0; padding: 0 0.1rem; font-size: 1.9rem; color: #3a3d45; transition: color 0.12s ease, transform 0.12s ease; }
 .star-input button.on { color: #fbbf24; }
 .star-input button:hover { transform: scale(1.12); }
+
+
+/* ============================================================================
+   6. GLOBAL ANIMATED HANDAAN HUB LOADING SCREEN
+   ============================================================================ */
+.hh-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(244, 114, 155, 0.14), transparent 45%),
+    radial-gradient(circle at 70% 70%, rgba(124, 214, 180, 0.12), transparent 45%),
+    #0e0f12;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.hh-loader.hh-loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hh-loader-emblem {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+}
+
+.hh-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #f4729b 0deg 110deg, #7cd6b4 120deg 230deg, #ebc351 240deg 350deg, #f4729b 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: hh-spin 1.25s linear infinite;
+}
+
+.hh-loader-glow {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 114, 155, 0.18), rgba(21, 22, 26, 0.92) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hh-loader-logo {
+  position: relative;
+  width: 56px;
+  height: auto;
+  z-index: 2;
+  animation: hh-float 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.hh-loader-brand {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+  color: #faf5eb;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.hh-loader-bar {
+  width: 150px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.hh-loader-bar span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f4729b, #7cd6b4, #ebc351);
+  animation: hh-slide 1.15s ease-in-out infinite;
+}
+
+.hh-loader-text {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #8b919c;
+}
+
+@keyframes hh-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hh-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.05); }
+}
+
+@keyframes hh-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
+}

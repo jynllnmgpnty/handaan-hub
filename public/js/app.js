@@ -342,6 +342,103 @@
     `;
   }
 
+  /* ------------------------------------------------ Global Animated Loader */
+  const loaderStartedAt = Date.now();
+  let loaderTimer = null;
+
+  function ensureLoader() {
+    let el = document.getElementById('hhPageLoader');
+    if (!el && document.body) {
+      el = document.createElement('div');
+      el.id = 'hhPageLoader';
+      el.className = 'hh-loader';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.innerHTML = `
+        <div class="hh-loader-emblem">
+          <div class="hh-loader-ring"></div>
+          <div class="hh-loader-glow"></div>
+          <img class="hh-loader-logo" src="/images/handaan-hub-mark.svg" alt="Handaan Hub" />
+        </div>
+        <div class="hh-loader-brand">HANDAAN HUB</div>
+        <div class="hh-loader-bar"><span></span></div>
+        <div class="hh-loader-text" id="hhLoaderText">Loading Handaan Hub…</div>
+      `;
+      document.body.prepend(el);
+    }
+    return el;
+  }
+
+  function showLoader(message = 'Loading Handaan Hub…') {
+    const el = ensureLoader();
+    if (!el) return;
+    const txt = document.getElementById('hhLoaderText');
+    if (txt) txt.textContent = message;
+    el.classList.remove('hh-loader-hidden');
+  }
+
+  function hideLoader(immediate = false) {
+    const el = document.getElementById('hhPageLoader');
+    if (!el) return;
+    if (loaderTimer) {
+      clearTimeout(loaderTimer);
+      loaderTimer = null;
+    }
+    if (immediate) {
+      el.classList.add('hh-loader-hidden');
+      return;
+    }
+    const elapsed = Date.now() - loaderStartedAt;
+    const wait = Math.max(0, 380 - elapsed);
+    loaderTimer = setTimeout(() => {
+      el.classList.add('hh-loader-hidden');
+    }, wait);
+  }
+
+  // Mount immediately when script executes so every page shows the animated loader
+  if (document.body) {
+    ensureLoader();
+  } else {
+    document.addEventListener('DOMContentLoaded', ensureLoader, { once: true });
+  }
+
+  // Smooth fade-out once page resources finish loading (+ safety timeout)
+  window.addEventListener('load', () => hideLoader(false));
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) hideLoader(true);
+  });
+  setTimeout(() => hideLoader(true), 3500);
+
+  // Show loader on internal page navigation clicks
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (
+      !href ||
+      href.startsWith('#') ||
+      href.startsWith('javascript:') ||
+      link.target === '_blank' ||
+      link.hasAttribute('download') ||
+      link.hasAttribute('data-section') ||
+      link.hasAttribute('data-bs-toggle') ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
+      return;
+    }
+    try {
+      const url = new URL(href, window.location.origin);
+      if (url.origin === window.location.origin && url.pathname !== window.location.pathname) {
+        showLoader('Loading page…');
+      }
+    } catch {
+      // Ignore malformed hrefs
+    }
+  });
+
   window.HH = {
     getToken,
     getUser,
@@ -353,6 +450,8 @@
     statusBadge,
     avatarHtml,
     renderAreaChart,
+    showLoader,
+    hideLoader,
     apiFetch,
     showToast,
     confirmAction,
