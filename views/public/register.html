@@ -68,11 +68,12 @@
                 </div>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold small">Phone Number</label>
+                <label class="form-label fw-semibold small">Phone Number *</label>
                 <div class="input-group input-icon-group">
                   <span class="input-group-text"><i class="bi bi-telephone"></i></span>
-                  <input type="text" id="phone" class="form-control" placeholder="0917-000-0000" />
+                  <input type="tel" id="phone" class="form-control" inputmode="numeric" maxlength="11" pattern="09[0-9]{9}" required placeholder="09171234567" title="Enter an 11-digit mobile number starting with 09" />
                 </div>
+                <div class="form-text text-secondary" style="font-size: 0.72rem;">11 digits starting with 09 (numbers only)</div>
               </div>
             </div>
 
@@ -98,6 +99,7 @@
                 <div class="input-group input-icon-group">
                   <span class="input-group-text"><i class="bi bi-lock"></i></span>
                   <input type="password" id="password" class="form-control" required minlength="8" />
+                  <button class="btn btn-outline-secondary border-secondary border-opacity-25" type="button" id="toggleRegPwdBtn" title="Show/Hide Password"><i class="bi bi-eye"></i></button>
                 </div>
               </div>
               <div class="col-md-6">
@@ -105,6 +107,7 @@
                 <div class="input-group input-icon-group">
                   <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
                   <input type="password" id="confirmPassword" class="form-control" required minlength="8" />
+                  <button class="btn btn-outline-secondary border-secondary border-opacity-25" type="button" id="toggleRegConfirmPwdBtn" title="Show/Hide Confirm Password"><i class="bi bi-eye"></i></button>
                 </div>
               </div>
             </div>
@@ -143,11 +146,35 @@
       el.addEventListener('change', updateRoleHint);
     });
 
+    // Restrict phone input to digits only (max 11)
+    document.getElementById('phone').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
+    });
+
+    function bindPwdToggle(btnId, inputId) {
+      document.getElementById(btnId).addEventListener('click', () => {
+        const input = document.getElementById(inputId);
+        const icon = document.querySelector(`#${btnId} i`);
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+      });
+    }
+    bindPwdToggle('toggleRegPwdBtn', 'password');
+    bindPwdToggle('toggleRegConfirmPwdBtn', 'confirmPassword');
+
     document.getElementById('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const errBox = document.getElementById('registerError');
       const btn = document.getElementById('registerBtn');
       errBox.classList.add('d-none');
+
+      const phone = document.getElementById('phone').value.trim();
+      if (!/^09\d{9}$/.test(phone)) {
+        errBox.textContent = 'Phone number must be exactly 11 digits starting with 09 (e.g. 09171234567).';
+        errBox.classList.remove('d-none');
+        return;
+      }
 
       const password = document.getElementById('password').value;
       const confirmPassword = document.getElementById('confirmPassword').value;

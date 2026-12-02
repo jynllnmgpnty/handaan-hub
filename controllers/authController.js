@@ -41,6 +41,9 @@ const register = asyncHandler(async (req, res) => {
   if (!isValidEmail(email)) {
     throw new AppError('Please provide a valid email address.', 400);
   }
+  if (phone && !/^09\d{9}$/.test(phone)) {
+    throw new AppError('Phone number must be exactly 11 digits starting with 09 (e.g. 09171234567).', 400);
+  }
   if (password.length < 8) {
     throw new AppError('Password must be at least 8 characters long.', 400);
   }
