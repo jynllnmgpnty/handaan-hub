@@ -6,6 +6,10 @@ const {
   calculateRentalDuration,
   sanitizeString,
 } = require('../utils/validators');
+const {
+  TANAUAN_BARANGAYS,
+  normalizeTanauanAddress,
+} = require('../config/tanauanBarangays');
 
 describe('Validators Unit Tests', () => {
   it('validates UUIDs properly', () => {
@@ -29,5 +33,14 @@ describe('Validators Unit Tests', () => {
   it('sanitizes and trims strings', () => {
     assert.equal(sanitizeString('  Tanauan City  ', 20), 'Tanauan City');
     assert.equal(sanitizeString('abcdef', 3), 'abc');
+  });
+
+  it('enforces all 48 official Tanauan City barangays and rejects other cities', () => {
+    assert.equal(TANAUAN_BARANGAYS.length, 48);
+    assert.equal(normalizeTanauanAddress('Darasa'), 'Brgy. Darasa, Tanauan City, Batangas');
+    assert.equal(normalizeTanauanAddress('Brgy. Poblacion 1'), 'Brgy. Poblacion Barangay 1, Tanauan City, Batangas');
+    assert.equal(normalizeTanauanAddress('Brgy. Banadero, Tanauan City, Batangas'), 'Brgy. Bañadero, Tanauan City, Batangas');
+    assert.equal(normalizeTanauanAddress('Brgy. Sabang, Lipa City, Batangas'), null);
+    assert.equal(normalizeTanauanAddress('Makati City, Metro Manila'), null);
   });
 });

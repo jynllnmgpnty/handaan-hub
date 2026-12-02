@@ -86,10 +86,16 @@
             </div>
 
             <div class="mb-3">
-              <label class="form-label fw-semibold small">Barangay / City *</label>
+              <label class="form-label fw-semibold small" for="barangay">Barangay (Tanauan City, Batangas only) *</label>
               <div class="input-group input-icon-group">
                 <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
-                <input type="text" id="barangay" class="form-control" required placeholder="e.g. Brgy. Darasa, Tanauan City, Batangas" />
+                <select id="barangay" class="form-select" required>
+                  <option value="">Select your Tanauan City barangay…</option>
+                </select>
+              </div>
+              <div id="fullAddressPreview" class="small text-secondary mt-2 px-2 py-1 rounded border border-secondary border-opacity-25 d-none" style="background: #1b1d22;">
+                <i class="bi bi-check-circle-fill text-mint me-1"></i>
+                Address: <strong class="text-white" id="fullAddressText"></strong>
               </div>
             </div>
 
@@ -126,6 +132,44 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/js/app.js"></script>
   <script>
+    const TANAUAN_BARANGAYS = [
+      'Altura Bata', 'Altura Matanda', 'Altura South', 'Ambulong', 'Bagbag', 'Bagumbayan',
+      'Balele', 'Bañadero', 'Banjo East', 'Banjo Laurel (Banjo West)', 'Bilog-bilog', 'Boot',
+      'Cale', 'Darasa', 'Gonzales', 'Hidalgo', 'Janopol Occidental', 'Janopol Oriental',
+      'Laurel', 'Luyos', 'Mabini', 'Malaking Pulo', 'Maria Paz', 'Maugat',
+      'Montaña (Ik-ik)', 'Natatas', 'Pagaspas', 'Pantay Bata', 'Pantay Matanda',
+      'Poblacion Barangay 1', 'Poblacion Barangay 2', 'Poblacion Barangay 3',
+      'Poblacion Barangay 4', 'Poblacion Barangay 5', 'Poblacion Barangay 6',
+      'Poblacion Barangay 7', 'Sala', 'Sambat', 'San Jose',
+      'Santol (Doña Jacoba Garcia)', 'Santor', 'Sulpoc', 'Suplang', 'Talaga',
+      'Tinurik', 'Trapiche', 'Ulango', 'Wawa',
+    ];
+
+    const barangaySelect = document.getElementById('barangay');
+    TANAUAN_BARANGAYS.forEach((b) => {
+      const opt = document.createElement('option');
+      opt.value = b;
+      opt.textContent = `Brgy. ${b}`;
+      barangaySelect.appendChild(opt);
+    });
+
+    function getFormattedAddress() {
+      const selected = barangaySelect.value;
+      return selected ? `Brgy. ${selected}, Tanauan City, Batangas` : '';
+    }
+
+    barangaySelect.addEventListener('change', () => {
+      const addr = getFormattedAddress();
+      const preview = document.getElementById('fullAddressPreview');
+      const text = document.getElementById('fullAddressText');
+      if (addr) {
+        text.textContent = addr;
+        preview.classList.remove('d-none');
+      } else {
+        preview.classList.add('d-none');
+      }
+    });
+
     function updateRoleHint() {
       const role = document.querySelector('input[name="role"]:checked').value;
       const hint = document.getElementById('roleHint');
@@ -184,6 +228,13 @@
         return;
       }
 
+      const fullAddress = getFormattedAddress();
+      if (!fullAddress) {
+        errBox.textContent = 'Please select your barangay in Tanauan City, Batangas.';
+        errBox.classList.remove('d-none');
+        return;
+      }
+
       const role = document.querySelector('input[name="role"]:checked').value;
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Creating account...';
@@ -194,8 +245,8 @@
           body: JSON.stringify({
             full_name: document.getElementById('fullName').value.trim(),
             email: document.getElementById('email').value.trim(),
-            phone: document.getElementById('phone').value.trim(),
-            barangay: document.getElementById('barangay').value.trim(),
+            phone,
+            barangay: fullAddress,
             role,
             password,
           }),

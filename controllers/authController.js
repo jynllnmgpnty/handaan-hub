@@ -4,6 +4,7 @@ const env = require('../config/env');
 const { query, withTransaction } = require('../config/db');
 const { AppError, asyncHandler } = require('../middleware/errorHandler');
 const { isValidEmail, sanitizeString } = require('../utils/validators');
+const { normalizeTanauanAddress } = require('../config/tanauanBarangays');
 const { logAudit, createNotification } = require('../services/auditService');
 
 function signToken(user) {
@@ -47,14 +48,18 @@ const register = asyncHandler(async (req, res) => {
   if (password.length < 8) {
     throw new AppError('Password must be at least 8 characters long.', 400);
   }
-  if (!barangay) {
-    throw new AppError('Barangay / location is required.', 400);
-  }
   if (role === 'admin') {
     throw new AppError('Admin accounts cannot be created through public registration.', 403);
   }
   if (!['host', 'lender'].includes(role)) {
     throw new AppError('Role must be either host or lender.', 400);
+  }
+  const normalizedAddress = normalizeTanauanAddress(barangay);
+  if (!normalizedAddress) {
+    throw new AppError(
+      'Registration is only available for residents of Tanauan City, Batangas. Please select a valid Tanauan City barangay.',
+      400
+    );
   }
 
   const existing = await query('SELECT id FROM users WHERE email = $1', [email]);
@@ -69,7 +74,7 @@ const register = asyncHandler(async (req, res) => {
       `INSERT INTO users (full_name, email, password_hash, phone, role, barangay, account_status)
        VALUES ($1, $2, $3, $4, $5, $6, 'active')
        RETURNING id, full_name, email, phone, role, barangay, account_status, created_at`,
-      [fullName, email, passwordHash, phone || null, role, barangay]
+      [fullName, email, passwordHash, phone || null, role, normalizedAddress]
     );
     const created = rows[0];
 
