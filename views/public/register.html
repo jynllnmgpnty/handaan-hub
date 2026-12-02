@@ -86,12 +86,25 @@
             </div>
 
             <div class="mb-3">
-              <label class="form-label fw-semibold small" for="barangay">Barangay (Tanauan City, Batangas only) *</label>
-              <div class="input-group input-icon-group">
-                <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
-                <select id="barangay" class="form-select" required>
-                  <option value="">Select your Tanauan City barangay…</option>
-                </select>
+              <label class="form-label fw-semibold small">Barangay (Tanauan City, Batangas only) *</label>
+              <input type="hidden" id="barangay" required />
+              <div class="hh-select" id="barangayDropdown">
+                <button type="button" class="hh-select-trigger" id="barangayTrigger" aria-expanded="false">
+                  <span class="d-flex align-items-center gap-2 min-w-0">
+                    <i class="bi bi-geo-alt text-pink"></i>
+                    <span id="barangayTriggerLabel" class="placeholder-text text-truncate">Select your Tanauan City barangay…</span>
+                  </span>
+                  <i class="bi bi-chevron-down hh-select-chevron"></i>
+                </button>
+                <div class="hh-select-menu" id="barangayMenu">
+                  <div class="hh-select-search">
+                    <div class="dash-search-wrap">
+                      <i class="bi bi-search"></i>
+                      <input type="text" id="barangaySearchInput" class="form-control form-control-sm" placeholder="Search 48 Tanauan barangays…" autocomplete="off" />
+                    </div>
+                  </div>
+                  <div class="hh-select-list" id="barangayOptionList"></div>
+                </div>
               </div>
               <div id="fullAddressPreview" class="small text-secondary mt-2 px-2 py-1 rounded border border-secondary border-opacity-25 d-none" style="background: #1b1d22;">
                 <i class="bi bi-check-circle-fill text-mint me-1"></i>
@@ -145,30 +158,71 @@
       'Tinurik', 'Trapiche', 'Ulango', 'Wawa',
     ];
 
-    const barangaySelect = document.getElementById('barangay');
-    TANAUAN_BARANGAYS.forEach((b) => {
-      const opt = document.createElement('option');
-      opt.value = b;
-      opt.textContent = `Brgy. ${b}`;
-      barangaySelect.appendChild(opt);
-    });
+    const barangayInput = document.getElementById('barangay');
+    const barangayDropdown = document.getElementById('barangayDropdown');
+    const barangayTrigger = document.getElementById('barangayTrigger');
+    const barangayTriggerLabel = document.getElementById('barangayTriggerLabel');
+    const barangaySearchInput = document.getElementById('barangaySearchInput');
+    const barangayOptionList = document.getElementById('barangayOptionList');
 
     function getFormattedAddress() {
-      const selected = barangaySelect.value;
+      const selected = barangayInput.value;
       return selected ? `Brgy. ${selected}, Tanauan City, Batangas` : '';
     }
 
-    barangaySelect.addEventListener('change', () => {
-      const addr = getFormattedAddress();
-      const preview = document.getElementById('fullAddressPreview');
-      const text = document.getElementById('fullAddressText');
-      if (addr) {
-        text.textContent = addr;
-        preview.classList.remove('d-none');
-      } else {
-        preview.classList.add('d-none');
+    function renderBarangayOptions(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const matches = TANAUAN_BARANGAYS.filter((b) => b.toLowerCase().includes(q));
+      if (!matches.length) {
+        barangayOptionList.innerHTML = '<div class="text-center small text-secondary py-3">No matching Tanauan City barangay</div>';
+        return;
       }
+      barangayOptionList.innerHTML = matches.map((b) => {
+        const isSel = barangayInput.value === b;
+        return `
+          <button type="button" class="hh-select-option ${isSel ? 'selected' : ''}" data-value="${HH.escapeHtml(b)}">
+            <span>Brgy. ${HH.escapeHtml(b)}</span>
+            <span class="sub">${isSel ? '<i class="bi bi-check-lg"></i>' : 'Tanauan City'}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function setDropdownOpen(open) {
+      barangayDropdown.classList.toggle('open', open);
+      barangayTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        barangaySearchInput.value = '';
+        renderBarangayOptions('');
+        setTimeout(() => barangaySearchInput.focus(), 10);
+      }
+    }
+
+    barangayTrigger.addEventListener('click', () => {
+      setDropdownOpen(!barangayDropdown.classList.contains('open'));
     });
+
+    barangaySearchInput.addEventListener('input', (e) => {
+      renderBarangayOptions(e.target.value);
+    });
+
+    barangayOptionList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.hh-select-option');
+      if (!btn) return;
+      const val = btn.dataset.value;
+      barangayInput.value = val;
+      barangayTriggerLabel.textContent = `Brgy. ${val}`;
+      barangayTriggerLabel.classList.remove('placeholder-text');
+      const addr = getFormattedAddress();
+      document.getElementById('fullAddressText').textContent = addr;
+      document.getElementById('fullAddressPreview').classList.remove('d-none');
+      setDropdownOpen(false);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!barangayDropdown.contains(e.target)) setDropdownOpen(false);
+    });
+
+    renderBarangayOptions('');
 
     function updateRoleHint() {
       const role = document.querySelector('input[name="role"]:checked').value;

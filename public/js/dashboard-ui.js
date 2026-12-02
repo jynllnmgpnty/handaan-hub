@@ -60,6 +60,34 @@
       logoutBtn.dataset.bound = '1';
       logoutBtn.addEventListener('click', HH.logout);
     }
+
+    // Show prominent service area notice for any existing user outside Tanauan City
+    const mainContent = document.querySelector('.dash-content');
+    const existingNotice = document.getElementById('hhAreaNoticeBanner');
+    const isOutsideTanauan = user.role !== 'admin' && !/tanauan/i.test(user.barangay || '');
+    if (isOutsideTanauan && mainContent) {
+      const html = `
+        <div class="d-flex align-items-start gap-3">
+          <span class="stat-tile-icon tone-red"><i class="bi bi-geo-alt-fill"></i></span>
+          <div>
+            <div class="fw-bold text-white">Outside Service Area — Tanauan City Only</div>
+            <div class="small">Your registered address (<strong>${esc(user.barangay || 'Not specified')}</strong>) is outside <strong>Tanauan City, Batangas</strong>. Handaan Hub is exclusively for Tanauan City residents.</div>
+          </div>
+        </div>
+        <button type="button" class="d-btn d-btn-danger" data-section="profile"><i class="bi bi-pencil"></i> Update Address</button>
+      `;
+      if (existingNotice) {
+        existingNotice.innerHTML = html;
+      } else {
+        const banner = document.createElement('div');
+        banner.id = 'hhAreaNoticeBanner';
+        banner.className = 'd-area-alert';
+        banner.innerHTML = html;
+        mainContent.prepend(banner);
+      }
+    } else if (existingNotice) {
+      existingNotice.remove();
+    }
   }
 
   /* -------------------------------------------------------------- Helpers */
