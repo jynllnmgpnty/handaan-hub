@@ -2,7 +2,7 @@
 
 **Tagline:** *Everything your handaan needs, from your barangay.*
 
-Handaan Hub is a barangay-level celebration equipment rental marketplace built for **IT 412 – Platform Technologies Final Project**. It connects **Hosts** (people or organizations planning fiestas, birthdays, weddings, wakes, school activities, or church events) with **Lenders** (households and local rental businesses) under **Admin** oversight.
+Handaan Hub is a barangay-level celebration equipment rental marketplace for Tanauan City, Batangas. It connects **Hosts** (people or organizations planning fiestas, birthdays, weddings, wakes, school activities, or church events) with **Lenders** (households and local rental businesses) under **Admin** oversight.
 
 ---
 

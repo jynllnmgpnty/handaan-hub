@@ -21,7 +21,7 @@
   <rect x="0" y="0" width="1600" height="96" fill="#0F172A"/>
   <rect x="0" y="92" width="1600" height="4" fill="#F4729B"/>
   <text x="56" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" letter-spacing="1">HANDAAN HUB — SYSTEM ARCHITECTURE DIAGRAM</text>
-  <text x="56" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#94A3B8">IT 412 Platform Technologies  •  Client (Browser / Postman)  →  Render PaaS (Node.js &amp; Express)  →  Supabase Managed PostgreSQL</text>
+  <text x="56" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#94A3B8">Client (Browser / Postman)  →  Render PaaS (Node.js &amp; Express)  →  Supabase Managed PostgreSQL</text>
 
   <!-- ==================== 1. CLIENT LAYER ==================== -->
   <rect x="44" y="132" width="360" height="580" rx="18" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="2" filter="url(#shadow)"/>

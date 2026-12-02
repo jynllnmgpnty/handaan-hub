@@ -1,6 +1,5 @@
 -- ============================================================================
 -- Handaan Hub - Supabase PostgreSQL Database Schema
--- IT 412 - Platform Technologies Final Project
 -- ============================================================================
 
 -- Enable UUID generation

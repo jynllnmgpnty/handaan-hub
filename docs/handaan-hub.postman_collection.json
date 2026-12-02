@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Handaan Hub REST API",
-    "description": "IT 412 Platform Technologies Final Project - Postman Collection for Handaan Hub",
+    "description": "Postman Collection for Handaan Hub REST API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
