@@ -183,8 +183,17 @@ const createEquipment = asyncHandler(async (req, res) => {
     ? `/uploads/${req.file.filename}`
     : sanitizeString(req.body.image_url || '', 500);
 
+  const CATEGORY_DEFAULT_IMAGES = {
+    1: '/images/equipment/monoblock-chairs.jpg',
+    2: '/images/equipment/party-tent.jpg',
+    3: '/images/equipment/videoke.jpg',
+    4: '/images/equipment/cooking-pot.jpg',
+    5: '/images/equipment/backdrop-arch.jpg',
+    6: '/images/equipment/misting-fan.jpg',
+  };
+
   if (!imageUrl) {
-    imageUrl = '/images/equipment/default-equipment.svg';
+    imageUrl = CATEGORY_DEFAULT_IMAGES[categoryId] || '/images/equipment/party-tent.jpg';
   }
 
   if (!equipmentName || equipmentName.length < 3) {
