@@ -522,3 +522,298 @@ INSERT INTO reviews (id, booking_id, host_id, lender_id, equipment_id, rating, c
     'Chafing dishes kept the food warm all afternoon. Smooth pickup in Brgy. Pagaspas!'
   )
 ON CONFLICT (booking_id) DO NOTHING;
+
+-- ============================================================================
+-- ADDITIONAL SEED DATA (Completed Bookings, Payments, Reviews, Pending Listings & Reports)
+-- ============================================================================
+INSERT INTO equipment (
+  id, lender_id, category_id, equipment_name, description, rental_price,
+  price_unit, available_quantity, barangay, image_url, listing_status
+) VALUES
+  (
+    '44444444-4444-4444-8444-444444444417',
+    '33333333-3333-4333-8333-333333333331',
+    1,
+    'Round 10-Seater Banquet Table with White Cloth',
+    'Heavy-duty 60-inch round banquet table with pressed white floor-length tablecloth for weddings and debuts.',
+    250.00,
+    'per day',
+    15,
+    'Brgy. Poblacion Barangay 1, Tanauan City, Batangas',
+    '/images/equipment/folding-table.jpg',
+    'pending'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444418',
+    '33333333-3333-4333-8333-333333333332',
+    2,
+    '20x30ft Fiesta Covered Tent with Side Curtains',
+    'Spacious white-and-blue fiesta tent with removable rain curtains and perimeter lighting hooks.',
+    1600.00,
+    'per day',
+    3,
+    'Brgy. Balele, Tanauan City, Batangas',
+    '/images/equipment/party-tent.jpg',
+    'pending'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444419',
+    '33333333-3333-4333-8333-333333333333',
+    3,
+    'Dual 18-Inch Subwoofer & Karaoke Package',
+    'Complete barangay fiesta sound package with twin subwoofers, wireless mics, and Bluetooth mixer.',
+    2200.00,
+    'per day',
+    2,
+    'Brgy. Bagumbayan, Tanauan City, Batangas',
+    '/images/equipment/sound-system.jpg',
+    'pending'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444420',
+    '33333333-3333-4333-8333-333333333331',
+    4,
+    'Twin Heavy-Duty LPG Kalan with Regulator Set',
+    'Two-burner cast-iron commercial fiesta stove set suitable for large kaldero and kawali cooking.',
+    350.00,
+    'per day',
+    6,
+    'Brgy. Pantay Matanda, Tanauan City, Batangas',
+    '/images/equipment/gas-stove.jpg',
+    'pending'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444421',
+    '33333333-3333-4333-8333-333333333332',
+    5,
+    'Warm White Fairy Light Canopy Curtain (10m)',
+    'Waterproof outdoor string light curtain with 8 lighting modes for evening garden receptions.',
+    420.00,
+    'per day',
+    8,
+    'Brgy. Laurel, Tanauan City, Batangas',
+    '/images/equipment/fairy-lights.jpg',
+    'pending'
+  )
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO bookings (
+  id, host_id, equipment_id, lender_id, start_date, end_date, quantity,
+  event_type, event_location, additional_instructions, rental_duration,
+  daily_price, total_amount, booking_status
+) VALUES
+  (
+    '55555555-5555-4555-8555-555555555507',
+    '22222222-2222-4222-8222-222222222221',
+    '44444444-4444-4444-8444-444444444402',
+    '33333333-3333-4333-8333-333333333331',
+    CURRENT_DATE - INTERVAL '14 days',
+    CURRENT_DATE - INTERVAL '13 days',
+    8,
+    'Baptismal Reception',
+    'Brgy. Darasa Multi-Purpose Hall, Tanauan City, Batangas',
+    'Please deliver before 8:00 AM.',
+    2,
+    120.00,
+    1920.00,
+    'Completed'
+  ),
+  (
+    '55555555-5555-4555-8555-555555555508',
+    '22222222-2222-4222-8222-222222222223',
+    '44444444-4444-4444-8444-444444444404',
+    '33333333-3333-4333-8333-333333333332',
+    CURRENT_DATE - INTERVAL '11 days',
+    CURRENT_DATE - INTERVAL '11 days',
+    2,
+    'Family Reunion',
+    'Brgy. Boot Lakeside Pavilion, Tanauan City, Batangas',
+    'Need weighted sandbags for lakeside breeze.',
+    1,
+    450.00,
+    900.00,
+    'Completed'
+  ),
+  (
+    '55555555-5555-4555-8555-555555555509',
+    '22222222-2222-4222-8222-222222222222',
+    '44444444-4444-4444-8444-444444444407',
+    '33333333-3333-4333-8333-333333333331',
+    CURRENT_DATE - INTERVAL '9 days',
+    CURRENT_DATE - INTERVAL '8 days',
+    3,
+    'Barangay Fiesta',
+    'Brgy. Trapiche Covered Court, Tanauan City, Batangas',
+    'For fiesta menudo and caldereta preparation.',
+    2,
+    220.00,
+    1320.00,
+    'Completed'
+  ),
+  (
+    '55555555-5555-4555-8555-555555555510',
+    '22222222-2222-4222-8222-222222222223',
+    '44444444-4444-4444-8444-444444444415',
+    '33333333-3333-4333-8333-333333333331',
+    CURRENT_DATE - INTERVAL '5 days',
+    CURRENT_DATE - INTERVAL '5 days',
+    1,
+    'Debut Celebration',
+    'Brgy. Sambat Event Lawn, Tanauan City, Batangas',
+    'Standby backup power for outdoor lights and sound.',
+    1,
+    1200.00,
+    1200.00,
+    'Completed'
+  )
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO payments (
+  id, booking_id, payer_id, payment_method, reference_number,
+  proof_of_payment_url, amount, payment_status, verified_by, verified_at
+) VALUES
+  (
+    '66666666-6666-4666-8666-666666666605',
+    '55555555-5555-4555-8555-555555555507',
+    '22222222-2222-4222-8222-222222222221',
+    'GCash',
+    'GCASH-2026-88412',
+    NULL,
+    1920.00,
+    'Verified',
+    '33333333-3333-4333-8333-333333333331',
+    NOW() - INTERVAL '14 days'
+  ),
+  (
+    '66666666-6666-4666-8666-666666666606',
+    '55555555-5555-4555-8555-555555555508',
+    '22222222-2222-4222-8222-222222222223',
+    'Maya',
+    'MAYA-2026-55901',
+    NULL,
+    900.00,
+    'Verified',
+    '33333333-3333-4333-8333-333333333332',
+    NOW() - INTERVAL '11 days'
+  ),
+  (
+    '66666666-6666-4666-8666-666666666607',
+    '55555555-5555-4555-8555-555555555509',
+    '22222222-2222-4222-8222-222222222222',
+    'Cash',
+    'CASH-TRAPICHE-02',
+    NULL,
+    1320.00,
+    'Verified',
+    '33333333-3333-4333-8333-333333333331',
+    NOW() - INTERVAL '9 days'
+  ),
+  (
+    '66666666-6666-4666-8666-666666666608',
+    '55555555-5555-4555-8555-555555555510',
+    '22222222-2222-4222-8222-222222222223',
+    'GCash',
+    'GCASH-2026-99310',
+    NULL,
+    1200.00,
+    'Verified',
+    '33333333-3333-4333-8333-333333333331',
+    NOW() - INTERVAL '5 days'
+  )
+ON CONFLICT (booking_id) DO NOTHING;
+
+INSERT INTO reviews (id, booking_id, host_id, lender_id, equipment_id, rating, comment) VALUES
+  (
+    '77777777-7777-4777-8777-777777777703',
+    '55555555-5555-4555-8555-555555555507',
+    '22222222-2222-4222-8222-222222222221',
+    '33333333-3333-4333-8333-333333333331',
+    '44444444-4444-4444-8444-444444444402',
+    5,
+    'Tables arrived spotless and sturdy. Reyes Family even helped arrange them inside the Brgy. Darasa hall.'
+  ),
+  (
+    '77777777-7777-4777-8777-777777777704',
+    '55555555-5555-4555-8555-555555555508',
+    '22222222-2222-4222-8222-222222222223',
+    '33333333-3333-4333-8333-333333333332',
+    '44444444-4444-4444-8444-444444444404',
+    4,
+    'Pop-up canopies were super quick to set up and held steady by the lake in Brgy. Boot.'
+  ),
+  (
+    '77777777-7777-4777-8777-777777777705',
+    '55555555-5555-4555-8555-555555555509',
+    '22222222-2222-4222-8222-222222222222',
+    '33333333-3333-4333-8333-333333333331',
+    '44444444-4444-4444-8444-444444444407',
+    5,
+    'Thick-gauge kalderos cooked our fiesta menudo evenly with zero scorching. Highly recommended!'
+  ),
+  (
+    '77777777-7777-4777-8777-777777777706',
+    '55555555-5555-4555-8555-555555555510',
+    '22222222-2222-4222-8222-222222222223',
+    '33333333-3333-4333-8333-333333333331',
+    '44444444-4444-4444-8444-444444444415',
+    5,
+    'Generator ran quietly all evening during our debut reception in Brgy. Sambat. Very reliable.'
+  )
+ON CONFLICT (booking_id) DO NOTHING;
+
+INSERT INTO reports (id, reporter_id, entity_type, entity_id, reason, status, admin_notes) VALUES
+  (
+    '88888888-8888-4888-8888-888888888801',
+    '22222222-2222-4222-8222-222222222221',
+    'equipment',
+    '44444444-4444-4444-8444-444444444405',
+    'One of the wireless microphones on the Platinum Videoke Machine had intermittent static during rehearsal; please ask lender to inspect before next rental.',
+    'open',
+    NULL
+  ),
+  (
+    '88888888-8888-4888-8888-888888888802',
+    '33333333-3333-4333-8333-333333333331',
+    'booking',
+    '55555555-5555-4555-8555-555555555505',
+    'Host has not uploaded payment confirmation 48 hours after booking approval for the PA Sound System.',
+    'open',
+    NULL
+  ),
+  (
+    '88888888-8888-4888-8888-888888888803',
+    '33333333-3333-4333-8333-333333333332',
+    'user',
+    '22222222-2222-4222-8222-222222222222',
+    'Requested last-minute delivery relocation outside original Tanauan City barangay drop-off point without prior notice.',
+    'open',
+    NULL
+  ),
+  (
+    '88888888-8888-4888-8888-888888888804',
+    '22222222-2222-4222-8222-222222222222',
+    'equipment',
+    '44444444-4444-4444-8444-444444444403',
+    'Listing shows 6 heavy-duty party tents available, but lender mentioned 2 frames are currently under repair.',
+    'reviewed',
+    'Contacted Reyes Family Party Rentals to confirm active tent inventory count.'
+  ),
+  (
+    '88888888-8888-4888-8888-888888888805',
+    '22222222-2222-4222-8222-222222222223',
+    'booking',
+    '55555555-5555-4555-8555-555555555501',
+    'Delivery arrived 30 minutes past the scheduled window due to Brgy. Darasa fiesta traffic.',
+    'resolved',
+    'Lender coordinated directly with host and waived the delivery fee. Issue resolved.'
+  ),
+  (
+    '88888888-8888-4888-8888-888888888806',
+    '22222222-2222-4222-8222-222222222222',
+    'equipment',
+    '44444444-4444-4444-8444-444444444413',
+    'Possible duplicate listing for gold banquet chairs in Brgy. Janopol Occidental.',
+    'dismissed',
+    'Verified as distinct inventory set with white seat cushions included. Report dismissed.'
+  )
+ON CONFLICT (id) DO NOTHING;
