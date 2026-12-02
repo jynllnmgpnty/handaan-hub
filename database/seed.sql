@@ -81,7 +81,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     120,
     'Brgy. Sambat, Tanauan City, Batangas',
-    '/images/equipment/monoblock-chairs.svg',
+    '/images/equipment/monoblock-chairs.jpg',
     'approved'
   ),
   (
@@ -94,7 +94,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     25,
     'Brgy. Sambat, Tanauan City, Batangas',
-    '/images/equipment/folding-table.svg',
+    '/images/equipment/folding-table.jpg',
     'approved'
   ),
   (
@@ -107,7 +107,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     6,
     'Brgy. Darasa, Tanauan City, Batangas',
-    '/images/equipment/party-tent.svg',
+    '/images/equipment/party-tent.jpg',
     'approved'
   ),
   (
@@ -120,7 +120,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     8,
     'Brgy. Ambulong, Tanauan City, Batangas',
-    '/images/equipment/canopy.svg',
+    '/images/equipment/canopy.jpg',
     'approved'
   ),
   (
@@ -133,7 +133,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     4,
     'Brgy. Ambulong, Tanauan City, Batangas',
-    '/images/equipment/videoke.svg',
+    '/images/equipment/videoke.jpg',
     'approved'
   ),
   (
@@ -146,7 +146,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     3,
     'Brgy. Trapiche, Tanauan City, Batangas',
-    '/images/equipment/sound-system.svg',
+    '/images/equipment/sound-system.jpg',
     'approved'
   ),
   (
@@ -159,7 +159,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     10,
     'Brgy. Sambat, Tanauan City, Batangas',
-    '/images/equipment/cooking-pot.svg',
+    '/images/equipment/cooking-pot.jpg',
     'approved'
   ),
   (
@@ -172,7 +172,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     5,
     'Brgy. Natatas, Tanauan City, Batangas',
-    '/images/equipment/gas-stove.svg',
+    '/images/equipment/gas-stove.jpg',
     'approved'
   ),
   (
@@ -185,7 +185,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     16,
     'Brgy. Pagaspas, Tanauan City, Batangas',
-    '/images/equipment/chafing-dish.svg',
+    '/images/equipment/chafing-dish.jpg',
     'approved'
   ),
   (
@@ -198,7 +198,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     4,
     'Brgy. Talaga, Tanauan City, Batangas',
-    '/images/equipment/backdrop-arch.svg',
+    '/images/equipment/backdrop-arch.jpg',
     'approved'
   ),
   (
@@ -211,7 +211,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     6,
     'Brgy. Banjo East, Tanauan City, Batangas',
-    '/images/equipment/misting-fan.svg',
+    '/images/equipment/misting-fan.jpg',
     'approved'
   ),
   (
@@ -224,7 +224,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     7,
     'Brgy. Balele, Tanauan City, Batangas',
-    '/images/equipment/fairy-lights.svg',
+    '/images/equipment/fairy-lights.jpg',
     'pending'
   )
 ON CONFLICT (id) DO NOTHING;
@@ -382,7 +382,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     60,
     'Brgy. Janopol Occidental, Tanauan City, Batangas',
-    '/images/equipment/monoblock-chairs.svg',
+    '/images/equipment/monoblock-chairs.jpg',
     'approved'
   ),
   (
@@ -395,7 +395,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     4,
     'Brgy. Janopol Occidental, Tanauan City, Batangas',
-    '/images/equipment/cooking-pot.svg',
+    '/images/equipment/cooking-pot.jpg',
     'approved'
   ),
   (
@@ -408,7 +408,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     2,
     'Brgy. Sambat, Tanauan City, Batangas',
-    '/images/equipment/default-equipment.svg',
+    '/images/equipment/misting-fan.jpg',
     'approved'
   ),
   (
@@ -421,7 +421,7 @@ INSERT INTO equipment (id, lender_id, category_id, equipment_name, description, 
     'per day',
     3,
     'Brgy. Boot, Tanauan City, Batangas',
-    '/images/equipment/backdrop-arch.svg',
+    '/images/equipment/led-marquee.jpg',
     'pending'
   )
 ON CONFLICT (id) DO NOTHING;
