@@ -167,6 +167,14 @@
               You are logged in as a Lender. Switch to a Host account to submit rental requests.
             </div>
           `;
+        } else if (user.role !== 'admin' && !/tanauan/i.test(user.barangay || '')) {
+          bookingPanelHtml = `
+            <div class="d-area-alert flex-column align-items-start mb-3">
+              <div class="fw-bold text-white"><i class="bi bi-geo-alt-fill me-1 text-danger"></i> Outside Service Area</div>
+              <div class="small">Your registered address (<strong>${HH.escapeHtml(user.barangay || 'Not specified')}</strong>) is outside <strong>Tanauan City, Batangas</strong>. Please update your address to a Tanauan City barangay before renting equipment.</div>
+            </div>
+            <a href="/host/dashboard#profile" class="d-btn d-btn-primary d-btn-lg w-100"><i class="bi bi-pencil"></i> Update Address in Profile</a>
+          `;
         } else {
           bookingPanelHtml = `
             <form id="bookingForm" class="needs-validation">

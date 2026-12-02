@@ -286,7 +286,7 @@
                     <div class="col-md-6"><label class="form-label" for="profName">Full / business name</label><input type="text" id="profName" class="form-control" required minlength="2" /></div>
                     <div class="col-md-6"><label class="form-label" for="profEmail">Email address</label><input type="email" id="profEmail" class="form-control" disabled /></div>
                     <div class="col-md-6"><label class="form-label" for="profPhone">Contact number</label><input type="text" id="profPhone" class="form-control" placeholder="0917-000-0000" /></div>
-                    <div class="col-md-6"><label class="form-label" for="profBarangay">Barangay / location</label><input type="text" id="profBarangay" class="form-control" required /></div>
+                    <div class="col-md-6"><label class="form-label" for="profBarangay">Barangay (Tanauan City, Batangas)</label><select id="profBarangay" class="form-select" required><option value="">Select your Tanauan City barangay…</option></select></div>
                     <div class="col-12 d-flex justify-content-end"><button type="submit" class="d-btn d-btn-primary d-btn-lg"><i class="bi bi-check2"></i> Save Changes</button></div>
                   </form>
                 </div>
@@ -659,6 +659,11 @@
     }
 
     function openEquipmentModal(id = null) {
+      if (me && me.role !== 'admin' && !/tanauan/i.test(me.barangay || '')) {
+        HH.showToast('You are outside Tanauan City. Please update your barangay in Profile before lending equipment.', 'danger');
+        HHUI.show('profile');
+        return;
+      }
       const form = document.getElementById('equipmentForm');
       form.reset();
       document.getElementById('eqId').value = id || '';

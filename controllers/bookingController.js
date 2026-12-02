@@ -5,6 +5,7 @@ const {
   calculateRentalDuration,
   sanitizeString,
 } = require('../utils/validators');
+const { normalizeTanauanAddress } = require('../config/tanauanBarangays');
 const { logAudit, createNotification } = require('../services/auditService');
 
 const ALLOWED_TRANSITIONS = {
@@ -118,6 +119,13 @@ const getBookingById = asyncHandler(async (req, res) => {
 });
 
 const createBooking = asyncHandler(async (req, res) => {
+  if (req.user.role !== 'admin' && !normalizeTanauanAddress(req.user.barangay)) {
+    throw new AppError(
+      'Your account address is outside Tanauan City, Batangas. Please update your address to a Tanauan City barangay in your Profile before renting equipment.',
+      403
+    );
+  }
+
   const equipmentId = sanitizeString(req.body.equipment_id, 60);
   const startDate = sanitizeString(req.body.start_date, 20);
   const endDate = sanitizeString(req.body.end_date, 20);

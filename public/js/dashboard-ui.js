@@ -71,7 +71,7 @@
           <span class="stat-tile-icon tone-red"><i class="bi bi-geo-alt-fill"></i></span>
           <div>
             <div class="fw-bold text-white">Outside Service Area — Tanauan City Only</div>
-            <div class="small">Your registered address (<strong>${esc(user.barangay || 'Not specified')}</strong>) is outside <strong>Tanauan City, Batangas</strong>. Handaan Hub is exclusively for Tanauan City residents.</div>
+            <div class="small">Your registered address (<strong>${esc(user.barangay || 'Not specified')}</strong>) is outside <strong>Tanauan City, Batangas</strong>. You cannot rent or lend equipment until you update your address to a Tanauan City barangay.</div>
           </div>
         </div>
         <button type="button" class="d-btn d-btn-danger" data-section="profile"><i class="bi bi-pencil"></i> Update Address</button>
@@ -516,9 +516,32 @@
       </div>`).join(''));
   }
 
+  const TANAUAN_BARANGAYS = [
+    'Altura Bata', 'Altura Matanda', 'Altura South', 'Ambulong', 'Bagbag', 'Bagumbayan',
+    'Balele', 'Bañadero', 'Banjo East', 'Banjo Laurel (Banjo West)', 'Bilog-bilog', 'Boot',
+    'Cale', 'Darasa', 'Gonzales', 'Hidalgo', 'Janopol Occidental', 'Janopol Oriental',
+    'Laurel', 'Luyos', 'Mabini', 'Malaking Pulo', 'Maria Paz', 'Maugat',
+    'Montaña (Ik-ik)', 'Natatas', 'Pagaspas', 'Pantay Bata', 'Pantay Matanda',
+    'Poblacion Barangay 1', 'Poblacion Barangay 2', 'Poblacion Barangay 3',
+    'Poblacion Barangay 4', 'Poblacion Barangay 5', 'Poblacion Barangay 6',
+    'Poblacion Barangay 7', 'Sala', 'Sambat', 'San Jose',
+    'Santol (Doña Jacoba Garcia)', 'Santor', 'Sulpoc', 'Suplang', 'Talaga',
+    'Tinurik', 'Trapiche', 'Ulango', 'Wawa',
+  ];
+
   /* -------------------------------------------------------------- Profile */
   function initProfile(user, onSaved) {
     let current = { ...user };
+
+    const brgyEl = document.getElementById('profBarangay');
+    if (brgyEl && brgyEl.tagName === 'SELECT' && brgyEl.options.length <= 1) {
+      TANAUAN_BARANGAYS.forEach((b) => {
+        const opt = document.createElement('option');
+        opt.value = `Brgy. ${b}, Tanauan City, Batangas`;
+        opt.textContent = `Brgy. ${b}, Tanauan City, Batangas`;
+        brgyEl.appendChild(opt);
+      });
+    }
 
     function paint(u) {
       setHtml('profAvatar', HH.avatarHtml(u.full_name, 'xl'));
@@ -534,8 +557,15 @@
       const map = { profName: u.full_name, profEmail: u.email, profPhone: u.phone || '', profBarangay: u.barangay };
       Object.entries(map).forEach(([id, val]) => {
         const el = document.getElementById(id);
-        if (el) el.value = val || '';
+        if (!el) return;
+        if (el.tagName === 'SELECT') {
+          const match = Array.from(el.options).find((o) => o.value.toLowerCase() === String(val || '').toLowerCase());
+          el.value = match ? match.value : '';
+        } else {
+          el.value = val || '';
+        }
       });
+      if (HH.syncSelects) HH.syncSelects();
     }
 
     paint(current);

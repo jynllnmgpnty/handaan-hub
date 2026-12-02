@@ -2,6 +2,7 @@ const bcrypt = require('bcryptjs');
 const { query } = require('../config/db');
 const { AppError, asyncHandler } = require('../middleware/errorHandler');
 const { sanitizeString, isValidUuid } = require('../utils/validators');
+const { normalizeTanauanAddress } = require('../config/tanauanBarangays');
 const { logAudit } = require('../services/auditService');
 
 const getProfile = asyncHandler(async (req, res) => {
@@ -24,6 +25,18 @@ const updateProfile = asyncHandler(async (req, res) => {
   }
   if (!barangay) {
     throw new AppError('Barangay / location is required.', 400);
+  }
+
+  let savedBarangay = barangay;
+  if (req.user.role !== 'admin') {
+    const normalized = normalizeTanauanAddress(barangay);
+    if (!normalized) {
+      throw new AppError(
+        'Please select a valid barangay in Tanauan City, Batangas.',
+        400
+      );
+    }
+    savedBarangay = normalized;
   }
 
   let newPasswordHash = null;
@@ -53,8 +66,16 @@ const updateProfile = asyncHandler(async (req, res) => {
          password_hash = COALESCE($4, password_hash)
      WHERE id = $5
      RETURNING id, full_name, email, phone, role, barangay, account_status, created_at, updated_at`,
-    [fullName, phone || null, barangay, newPasswordHash, req.user.id]
+    [fullName, phone || null, savedBarangay, newPasswordHash, req.user.id]
   );
+
+  // Clear any previous out-of-area notice once updated to a valid Tanauan City address
+  if (normalizeTanauanAddress(savedBarangay)) {
+    await query(
+      "UPDATE notifications SET is_read = true WHERE user_id = $1 AND title = 'Service Area Notice — Tanauan City Only'",
+      [req.user.id]
+    );
+  }
 
   await logAudit({
     userId: req.user.id,

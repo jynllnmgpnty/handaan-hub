@@ -1,6 +1,7 @@
 const { query, withTransaction } = require('../config/db');
 const { AppError, asyncHandler } = require('../middleware/errorHandler');
 const { isValidUuid, sanitizeString } = require('../utils/validators');
+const { normalizeTanauanAddress } = require('../config/tanauanBarangays');
 const { logAudit, createNotification } = require('../services/auditService');
 
 const getCategories = asyncHandler(async (_req, res) => {
@@ -172,6 +173,13 @@ const getEquipmentById = asyncHandler(async (req, res) => {
 });
 
 const createEquipment = asyncHandler(async (req, res) => {
+  if (req.user.role !== 'admin' && !normalizeTanauanAddress(req.user.barangay)) {
+    throw new AppError(
+      'Your account address is outside Tanauan City, Batangas. Please update your address to a Tanauan City barangay in your Profile before lending equipment.',
+      403
+    );
+  }
+
   const equipmentName = sanitizeString(req.body.equipment_name, 160);
   const description = sanitizeString(req.body.description, 2000);
   const categoryId = parseInt(req.body.category_id, 10);
@@ -286,6 +294,13 @@ const createEquipment = asyncHandler(async (req, res) => {
 });
 
 const updateEquipment = asyncHandler(async (req, res) => {
+  if (req.user.role !== 'admin' && !normalizeTanauanAddress(req.user.barangay)) {
+    throw new AppError(
+      'Your account address is outside Tanauan City, Batangas. Please update your address to a Tanauan City barangay in your Profile before managing listings.',
+      403
+    );
+  }
+
   const { id } = req.params;
   if (!isValidUuid(id)) {
     throw new AppError('Invalid equipment ID.', 400);
